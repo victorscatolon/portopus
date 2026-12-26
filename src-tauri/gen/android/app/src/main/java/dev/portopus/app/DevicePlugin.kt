@@ -36,7 +36,7 @@ import java.util.concurrent.Executors
 @InvokeArg class DeliverArgs { lateinit var path: String; lateinit var uri: String; var directory = false; var written = false }
 @InvokeArg class BarsArgs { lateinit var color: String; var dark = false }
 @InvokeArg class KeysArgs { var raw = false; var show = false }
-@InvokeArg class KeepArgs { var sessions = 0; var transfers = 0 }
+@InvokeArg class KeepArgs { var sessions = 0; var transfers = 0; var logins = 0 }
 @InvokeArg class NoticeArgs { lateinit var title: String; lateinit var body: String; lateinit var target: String }
 @InvokeArg class KeyArgs { lateinit var id: String; var key: String? = null }
 @InvokeArg class TextArgs { lateinit var text: String }
@@ -204,7 +204,7 @@ class DevicePlugin(private val first: Activity) : Plugin(first) {
     val args = invoke.parseArgs(KeepArgs::class.java)
     try {
       if (args.sessions + args.transfers > 0) askToNotify()
-      KeepAliveService.update(activity, args.sessions, args.transfers)
+      KeepAliveService.update(activity, args)
       invoke.resolve()
     } catch (e: Exception) {
       fail(invoke, e)
