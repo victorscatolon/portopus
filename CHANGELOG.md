@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-26
+
+### Fixed
+
+- **Android:** signing in to Google Drive, Dropbox or OneDrive, or getting an OAuth token in the API client, could end in a page of the
+  browser that never answered. The system paused the app while the browser was open.
+
 ## [0.6.0] - 2026-12-26
 
 Portopus now runs on **Android** 8 or newer, on 64-bit ARM. This is its first version there and it was only tried on an emulator, not on
@@ -197,7 +204,8 @@ The first published version.
 - Destructive database commands ask for a typed confirmation, and connections can be read-only.
 - Copied secrets are cleared from the clipboard.
 
-[Unreleased]: https://github.com/victorscatolon/portopus/compare/v0.6.0...develop
+[Unreleased]: https://github.com/victorscatolon/portopus/compare/v0.6.1...develop
+[0.6.1]: https://github.com/victorscatolon/portopus/releases/tag/v0.6.1
 [0.6.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.6.0
 [0.5.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.5.0
 [0.4.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.4.0
