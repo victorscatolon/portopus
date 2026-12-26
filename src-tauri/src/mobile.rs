@@ -16,6 +16,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 use tauri::ipc::{Channel, InvokeResponseBody};
@@ -30,6 +31,10 @@ const RELEASES: &str = "https://github.com/victorscatolon/portopus/releases";
 const WATCH: Duration = Duration::from_secs(1);
 
 static DEVICE: OnceLock<Device> = OnceLock::new();
+/// Logins that wait for an answer of the browser.
+static LOGINS: AtomicUsize = AtomicUsize::new(0);
+/// What the service was last told.
+static KEPT: Mutex<Option<Activity>> = Mutex::new(None);
 
 pub struct Device {
     plugin: PluginHandle<Wry>,
@@ -157,6 +162,7 @@ fn listen(app: &AppHandle) -> Result<()> {
 struct Activity {
     sessions: usize,
     transfers: usize,
+    logins: usize,
 }
 
 fn activity(state: &AppState) -> Activity {
@@ -172,28 +178,52 @@ fn activity(state: &AppState) -> Activity {
     Activity {
         sessions,
         transfers: transfers.into_iter().filter(|t| running(t.state)).count(),
+        logins: LOGINS.load(Ordering::Relaxed),
     }
+}
+
+/// While it exists, the app runs behind the browser: the system would freeze it, and the answer of the login would find nobody.
+pub struct Login(());
+
+impl Login {
+    /// Before the browser opens: with the app away, the system no longer lets the service start.
+    pub async fn start(state: &AppState) -> Self {
+        LOGINS.fetch_add(1, Ordering::Relaxed);
+        let login = Self(());
+        if let Err(e) = keep(activity(state)).await {
+            tracing::warn!("the login may not come back: {e}");
+        }
+        login
+    }
+}
+
+impl Drop for Login {
+    /// `keep_alive` notices it and ends the service.
+    fn drop(&mut self) {
+        LOGINS.fetch_sub(1, Ordering::Relaxed);
+    }
+}
+
+async fn keep(now: Activity) -> Result<()> {
+    device()?.ask::<Value>("keepAlive", now).await?;
+    *lock(&KEPT) = Some(now);
+    Ok(())
 }
 
 /// Keeps a service in the foreground while something is open.
 async fn keep_alive(app: AppHandle) {
-    let mut last = Activity::default();
     loop {
         tokio::time::sleep(WATCH).await;
         let Some(state) = app.try_state::<AppState>() else {
             continue;
         };
         let now = activity(&state);
-        if now == last {
+        if now == lock(&KEPT).unwrap_or_default() {
             continue;
         }
-        match device() {
-            Ok(device) => match device.ask::<Value>("keepAlive", now).await {
-                Ok(_) => last = now,
-                // Not allowed with the app out of the screen: tried again until it is.
-                Err(e) => tracing::debug!("the service did not change: {e}"),
-            },
-            Err(e) => tracing::warn!("{e}"),
+        // Not allowed with the app out of the screen: tried again until it is.
+        if let Err(e) = keep(now).await {
+            tracing::debug!("the service did not change: {e}");
         }
     }
 }

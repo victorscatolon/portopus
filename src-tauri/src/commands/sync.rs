@@ -29,6 +29,8 @@ pub async fn sync_join(app: App<'_>, config: SyncProviderConfig, password: Secre
 
 #[tauri::command]
 pub async fn sync_oauth(handle: AppHandle, app: App<'_>, service: OAuthService) -> Result<()> {
+    #[cfg(target_os = "android")]
+    let _login = crate::mobile::Login::start(&app).await;
     let open = move |url: &str| {
         handle
             .opener()

@@ -6,6 +6,7 @@
     <string name="unlock_password">Use the password</string>
     <string name="channel_open">Open connections</string>
     <string name="channel_news">Alerts</string>
+    <string name="keep_login">Waiting for the login in the browser</string>
     <plurals name="keep_sessions">
         <item quantity="one">%d open connection</item>
         <item quantity="other">%d open connections</item>
