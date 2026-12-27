@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-27
+
 ### Added
 
 - **Tools:** a page with a password generator, JWT viewer (with the check of HMAC signatures), URL parser, JSON formatter, Base64, URL
@@ -237,7 +239,8 @@ The first published version.
 - Destructive database commands ask for a typed confirmation, and connections can be read-only.
 - Copied secrets are cleared from the clipboard.
 
-[Unreleased]: https://github.com/victorscatolon/portopus/compare/v0.6.1...develop
+[Unreleased]: https://github.com/victorscatolon/portopus/compare/v0.7.0...develop
+[0.7.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.7.0
 [0.6.1]: https://github.com/victorscatolon/portopus/releases/tag/v0.6.1
 [0.6.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.6.0
 [0.5.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.5.0
