@@ -4,7 +4,7 @@ import type { BoardColumn } from "@/ipc/bindings/BoardColumn";
 import type { CardSummary } from "@/ipc/bindings/CardSummary";
 import type { Sprint } from "@/ipc/bindings/Sprint";
 import { tidyUrl, tokenPage } from "@/lib/boards/accounts";
-import { byColumn, byLane, difference, initials, isLate, labelColor, matches, ME, mergeCards, neighbours, noFilter, NOBODY, placeCard, putBack, sprintForNew } from "@/lib/boards/cards";
+import { byColumn, byLane, difference, initials, isLate, labelColor, matches, ME, mergeCards, neighbours, noFilter, NOBODY, placeCard, priorityKind, putBack, sprintForNew, typeKind } from "@/lib/boards/cards";
 import { isFilled } from "@/lib/boards/fields";
 import { targetOf } from "@/lib/boards/use-board";
 import { parseLayout } from "@/lib/workspace";
@@ -84,6 +84,10 @@ describe("a new card", () => {
 });
 
 describe("details", () => {
+  it("knows the usual types and priorities by their names, in the languages of the tools", () => {
+    expect(["Bug", "Erro em produção", "História", "User Story", "Epic", "Épico", "Sub-task", "Subtarefa", "Tarefa", "Feature", "Spike"].map(typeKind)).toEqual(["bug", "bug", "story", "story", "epic", "epic", "subtask", "subtask", "task", "feature", "other"]);
+    expect(["Highest", "1", "High", "Alta", "Medium", "Média", "4", "Lowest", "Someday"].map(priorityKind)).toEqual(["highest", "highest", "high", "high", "medium", "medium", "low", "lowest", null]);
+  });
   it("addresses lose the path of the page they were copied from", () => {
     expect(tidyUrl("jira", " shop.atlassian.net/jira/boards/7?a=1 ")).toBe("https://shop.atlassian.net");
     expect(tidyUrl("jira", "https://api.atlassian.com/ex/jira/abc-1/rest")).toBe("https://api.atlassian.com/ex/jira/abc-1");

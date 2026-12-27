@@ -176,7 +176,7 @@ defineExpose({ find: () => editor.value?.find(), toFile });
 <template>
   <UiEmpty v-if="kind === 'empty' && !previews" small :title="t('api.pane.response.empty')" :body="t(response.status === 204 || response.status === 304 ? 'api.pane.response.emptyExpected' : 'api.pane.response.emptyBody')" />
   <div v-else class="flex h-full min-h-0 flex-col">
-    <div class="flex h-[30px] shrink-0 items-center gap-0.5 border-b border-line px-2">
+    <div class="flex h-8 shrink-0 items-center gap-0.5 px-2 pb-1">
       <SegmentedTabs v-if="modes.length" v-model="mode" :items="modes" :label="t('api.pane.body.view.label')" />
       <span class="flex-1" /><UiSpinner v-if="loading" :size="12" class="mr-1 text-muted" />
       <template v-if="mode !== 'preview' && isText">
@@ -187,13 +187,13 @@ defineExpose({ find: () => editor.value?.find(), toFile });
       </template>
       <IconButton v-if="inCore && !released" class="size-6!" :icon="FileDown" :size="14" :label="t('api.pane.response.saveFile')" @click="toFile" />
     </div>
-    <div v-if="filterOpen && canFilter && mode !== 'preview'" class="shrink-0 border-b border-line px-2 py-1">
+    <div v-if="filterOpen && canFilter && mode !== 'preview'" class="shrink-0 px-2 pb-2">
       <input ref="filterBox" v-model="filter" type="text" class="field h-6! font-mono text-xs" spellcheck="false" autocomplete="off" :placeholder="response.language === 'json' ? '$.items[*].id' : '//item/@id'" :aria-label="t(response.language === 'json' ? 'api.pane.body.filterJson' : 'api.pane.body.filterXml')" :aria-invalid="!!filterError" @keydown.esc="toggleFilter" />
       <p v-if="filterError" role="alert" class="mt-1 text-xs text-danger">{{ filterError.message || t("api.pane.body.filterInvalid") }}</p>
     </div>
-    <p v-if="released && (response.textTruncated || !isText || mode === 'preview')" role="note" class="flex shrink-0 items-center gap-2 border-b border-line px-3 py-1 text-xs"><span class="min-w-0 flex-1">{{ t("api.errors.responseGone.title") }}</span><button v-if="onResend" type="button" class="btn h-[22px]! px-2! text-xs" @click="onResend">{{ t("api.pane.response.resend") }}</button></p>
-    <p v-if="response.truncated" role="note" class="shrink-0 border-b border-line px-3 py-1 text-xs text-danger">{{ t("api.pane.response.cut", { size: formatBytes(response.size) }) }}</p>
-    <p v-if="truncated && mode !== 'preview' && !filterError" role="note" class="flex shrink-0 items-center gap-2 border-b border-line px-3 py-1 text-xs text-muted"><span class="min-w-0 flex-1">{{ t("api.pane.response.partial", { n: formatNumber(text.length) }) }}</span><button v-if="inCore && !released && limit < 25_000_000" type="button" class="font-medium text-accent hover:underline" :disabled="loading" @click="more">{{ t("api.pane.response.more") }}</button></p>
+    <p v-if="released && (response.textTruncated || !isText || mode === 'preview')" role="note" class="strip mb-1 mt-0! text-xs"><span class="min-w-0 flex-1">{{ t("api.errors.responseGone.title") }}</span><button v-if="onResend" type="button" class="btn h-[22px]! px-2! text-xs" @click="onResend">{{ t("api.pane.response.resend") }}</button></p>
+    <p v-if="response.truncated" role="note" class="strip mb-1 mt-0! text-xs text-danger">{{ t("api.pane.response.cut", { size: formatBytes(response.size) }) }}</p>
+    <p v-if="truncated && mode !== 'preview' && !filterError" role="note" class="strip mb-1 mt-0! text-xs text-muted"><span class="min-w-0 flex-1">{{ t("api.pane.response.partial", { n: formatNumber(text.length) }) }}</span><button v-if="inCore && !released && limit < 25_000_000" type="button" class="font-medium text-accent hover:underline" :disabled="loading" @click="more">{{ t("api.pane.response.more") }}</button></p>
     <UiError v-if="error" class="m-3" :error="error" inline @retry="load" />
     <div v-else-if="mode === 'preview' && previews" class="min-h-0 flex-1 overflow-auto">
       <div v-if="kind === 'image' && !visualizer" class="grid min-h-full place-items-center p-4">

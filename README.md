@@ -62,6 +62,8 @@ The installers do not have a Windows or Apple certificate yet, so the system war
   comment, see your cards from every account, get news and start the branch of a card.
 - **Notes:** Markdown with links, backlinks, search, graph, canvas and bases, compatible with Obsidian vaults. Shell and SQL
   blocks run on your hosts and databases.
+- **Tools:** password generator, JWT viewer, URL parser, JSON, Base64, hashes, UUID and Unix time, all without leaving the
+  computer.
 - **AI agents:** an MCP server for Claude, ChatGPT, Cursor and others to use your hosts, databases, notes, APIs, dashboards and
   boards. You choose what they may read or change, approve the changes and see everything they do.
 - **Keys:** tokens, API keys and passwords by project, with search, one-time codes and a password generator.

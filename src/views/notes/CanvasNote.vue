@@ -67,13 +67,13 @@ onBeforeUnmount(off);
 <template>
   <div class="flex h-full flex-col">
     <UiError v-if="!loaded && error" :error="error" @retry="doc.reload()" />
-    <p v-if="strays" class="border-b border-line bg-panel px-3 py-1.5 text-muted">{{ t("notes.canvas.stray", { n: strays }, strays) }}</p>
+    <p v-if="strays" class="strip mt-0! mb-2 text-muted">{{ t("notes.canvas.stray", { n: strays }, strays) }}</p>
     <template v-if="invalid !== null">
-      <div role="alert" class="flex items-center gap-3 border-b border-line bg-danger-soft px-3 py-2">
+      <div role="alert" class="strip mt-0! mb-2 gap-3! border-transparent bg-danger-soft py-2!">
         <div class="min-w-0 flex-1"><p class="font-semibold">{{ t("notes.canvas.invalid") }}</p><p class="text-muted">{{ t("notes.canvas.invalidBody") }}</p><p class="mt-1 font-mono text-xs text-muted [overflow-wrap:anywhere]">{{ invalid }}</p></div>
         <button type="button" class="btn" @click="copySource"><Copy :size="13" aria-hidden="true" />{{ t("notes.canvas.copySource") }}</button>
       </div>
-      <pre tabindex="0" class="min-h-0 flex-1 overflow-auto whitespace-pre-wrap p-3 font-mono text-xs [overflow-wrap:anywhere]">{{ source }}</pre>
+      <pre tabindex="0" class="min-h-0 flex-1 overflow-auto whitespace-pre-wrap px-4 pb-4 pt-1 font-mono text-xs [overflow-wrap:anywhere]">{{ source }}</pre>
     </template>
     <div v-else-if="canvas && meta" class="min-h-0 flex-1">
       <CanvasBoard ref="board" :doc="canvas" :canvas-id="pane.noteId" :notebook-id="meta.notebookId" :name="meta.name" :visible="visible" :can-undo="steps.undo" :can-redo="steps.redo" @commit="commit" @undo="undo" @redo="redo" />

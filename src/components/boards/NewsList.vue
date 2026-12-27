@@ -23,10 +23,10 @@ const place = (n: NewsItem) => [n.card.card.key, n.card.place, names.value.size 
 <template>
   <AccountErrors />
   <div v-if="store.unread" class="mb-2 flex justify-end"><button type="button" class="btn" @click="store.markRead()">{{ t("boards.news.readAll") }}</button></div>
-  <ul v-if="store.news.length" class="border-t border-line">
-    <li v-for="n in store.news" :key="`${n.accountId} ${n.id}`" class="border-b border-line">
-      <button type="button" class="flex w-full items-start gap-3 rounded-sm px-1.5 py-2 text-left hover:bg-hover focus-visible:-outline-offset-2" :class="n.read && 'text-muted'" @click="store.open(n).catch(ui.fail)">
-        <component :is="ICONS[n.kind]" :size="15" class="mt-0.5 shrink-0" :class="n.read ? 'text-muted' : 'text-accent'" aria-hidden="true" />
+  <ul v-if="store.news.length" class="list-card">
+    <li v-for="n in store.news" :key="`${n.accountId} ${n.id}`">
+      <button type="button" class="list-open" :class="n.read && 'text-muted'" @click="store.open(n).catch(ui.fail)">
+        <span class="list-icon" :class="!n.read && 'text-accent!'"><component :is="ICONS[n.kind]" :size="16" aria-hidden="true" /></span>
         <span class="min-w-0 flex-1">
           <span class="block" :class="!n.read && 'font-semibold'"><span v-if="!n.read" class="sr-only">{{ t("boards.news.unread") }}. </span>{{ said(n) }}</span>
           <span class="block truncate">{{ n.card.card.title }}</span>

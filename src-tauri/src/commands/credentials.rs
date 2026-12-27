@@ -32,6 +32,12 @@ pub fn password_generate(options: PasswordOptions) -> Result<String> {
     Ok(generate_password(&options)?.expose().to_owned())
 }
 
+/// For a password that is not saved: it also leaves the clipboard after the chosen time.
+#[tauri::command]
+pub async fn password_copy(app: App<'_>, value: Secret) -> Result<()> {
+    copy_secret(&app, value).await
+}
+
 /// Reads the credentials the snippet refers to and puts everything in place.
 pub async fn fill(app: &App<'_>, call: &SnippetCall, shell: Shell) -> Result<Filled> {
     let mut secrets = BTreeMap::new();

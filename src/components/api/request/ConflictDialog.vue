@@ -21,7 +21,7 @@ const fields = computed(() => changedFields(props.other, props.mine).map((field)
           <p v-if="r.kind === 'skip'" class="col-span-2 py-0.5 text-center font-sans text-faint">{{ t("api.pane.conflict.equal", { n: r.count }, r.count) }}</p>
           <template v-else>
             <span class="selectable min-h-[1.6em] whitespace-pre-wrap px-1 [overflow-wrap:anywhere]" :class="r.kind === 'change' && r.old && 'bg-danger-soft'">{{ r.old?.text }}</span>
-            <span class="selectable min-h-[1.6em] whitespace-pre-wrap border-l border-line px-2 [overflow-wrap:anywhere]" :class="r.kind === 'change' && r.now && 'bg-accent-soft'">{{ r.now?.text }}</span>
+            <span class="selectable min-h-[1.6em] whitespace-pre-wrap border-l border-line px-2 [overflow-wrap:anywhere]" :class="r.kind === 'change' && r.now && 'bg-live-soft'">{{ r.now?.text }}</span>
           </template>
         </template>
       </div>

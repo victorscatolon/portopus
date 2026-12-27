@@ -64,7 +64,7 @@ async function open(requestId: string | null, collectionId = "a-shop", more: Par
   const tools = document.createElement("div");
   tools.id = "pane-tools-leaf";
   document.body.append(tools);
-  useVault().status = { state: "unlocked", keychainAvailable: true, keychainEnabled: true };
+  useVault().status = { state: "unlocked", keychainAvailable: true, keychainEnabled: true, autoUnlock: false };
   pane = mount(ApiPane, {
     props: { leafId: "leaf", pane: { kind: "api", collectionId, open: requestId ? [{ requestId }] : [], active: 0, ...more }, visible: true, active: true },
     global: { plugins: [i18n] },
@@ -298,7 +298,7 @@ describe("tabs", () => {
     button("New request").click();
     await until(() => expect(address()).toBeTruthy());
     await type("https://unsaved.example.com/x");
-    useVault().status = { state: "locked", keychainAvailable: true, keychainEnabled: true };
+    useVault().status = { state: "locked", keychainAvailable: true, keychainEnabled: true, autoUnlock: false };
     pane.unmount();
     document.body.innerHTML = "";
     await open(null);

@@ -21,7 +21,7 @@ const glyph = computed(() => Math.round(props.size * (props.driver === "mysql" ?
     v-tip="title"
     class="tile inline-flex shrink-0 items-center justify-center"
     :class="!brand && 'bg-hover text-muted'"
-    :style="{ width: `${size}px`, height: `${size}px`, borderRadius: `${Math.max(4, size * 0.24)}px`, ...(brand && { background: brand.color, color: onBrand(brand.color) }) }"
+    :style="{ width: `${size}px`, height: `${size}px`, borderRadius: `${Math.max(4, size * 0.28)}px`, ...(brand && { background: brand.color, color: onBrand(brand.color) }) }"
   >
     <svg v-if="brand" :width="glyph" :height="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path :d="brand.path" /></svg>
     <component :is="driver ? Database : Server" v-else :size="glyph" aria-hidden="true" />

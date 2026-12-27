@@ -13,7 +13,7 @@ const id = useId();
       v-model="model"
       :disabled="disabled"
       :aria-label="ariaLabel"
-      class="grid size-4 shrink-0 place-items-center rounded-sm border border-edge bg-raised disabled:opacity-45 data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-on-accent"
+      class="grid size-4 shrink-0 place-items-center rounded-sm border border-edge bg-raised disabled:opacity-45 data-[state=checked]:border-cta data-[state=checked]:bg-cta data-[state=checked]:text-on-cta"
     >
       <CheckboxIndicator>
         <Minus v-if="model === 'indeterminate'" :size="12" :stroke-width="3" aria-hidden="true" />

@@ -37,18 +37,18 @@ async function remove(s: Snippet) {
 }
 </script>
 <template>
-  <ViewPage :title="t('nav.snippets')" :empty="entities.loaded && !entities.lists.snippet.length">
+  <ViewPage heading under :title="t('nav.snippets')" :empty="entities.loaded && !entities.lists.snippet.length">
     <template #empty>
       <UiEmpty fill :icon="ScrollText" :title="t('snippet.empty')" :body="t('snippet.emptyBody')"><button type="button" class="btn btn-primary" @click="ui.open('snippet', { value: newSnippet() })"><Plus :size="14" aria-hidden="true" />{{ t("snippet.new") }}</button></UiEmpty>
     </template>
     <template #start><UiSearch v-model="search" :label="t('snippet.search')" /></template>
     <template #actions><button type="button" class="btn btn-primary" @click="ui.open('snippet', { value: newSnippet() })"><Plus :size="14" aria-hidden="true" />{{ t("snippet.new") }}</button></template>
-    <ul class="-mt-2">
-      <li v-for="s in list" :key="s.id" class="flex items-start gap-4 border-b border-line py-3">
-        <div class="min-w-0 flex-1">
+    <ul v-if="list.length" class="list-card">
+      <li v-for="s in list" :key="s.id" class="items-start! gap-x-4! gap-y-2! py-3 pl-4 @max-xl:flex-wrap">
+        <div class="min-w-0 flex-1 @max-xl:basis-full">
           <p class="font-semibold">{{ s.name }}<span v-if="s.tags.length" class="ml-2 text-xs font-normal text-faint">{{ s.tags.join(", ") }}</span></p>
           <p v-if="s.description" class="text-muted">{{ s.description }}</p>
-          <pre class="mt-1.5 max-h-24 overflow-hidden whitespace-pre-wrap rounded-sm bg-panel px-2 py-1 font-mono text-xs [overflow-wrap:anywhere]">{{ s.body }}</pre>
+          <pre class="mt-1.5 max-h-24 overflow-hidden whitespace-pre-wrap rounded-md bg-panel px-3 py-1.5 font-mono text-xs [overflow-wrap:anywhere]">{{ s.body }}</pre>
         </div>
         <div class="flex items-center gap-0.5">
           <UiMenu v-if="terminals.length" :items="insertItems(s)" align="end"><button type="button" class="btn btn-quiet">{{ t("snippet.insert") }}</button></UiMenu>
@@ -58,6 +58,6 @@ async function remove(s: Snippet) {
         </div>
       </li>
     </ul>
-    <UiEmpty v-if="!list.length" small :title="t('sidebar.nothing')" />
+    <UiEmpty v-else small :title="t('sidebar.nothing')" />
   </ViewPage>
 </template>

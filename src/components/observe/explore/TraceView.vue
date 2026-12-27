@@ -37,9 +37,9 @@ const openLogs = () => emit("go", { type: "logs", source: props.source, traceId:
 </script>
 <template>
   <div class="flex h-full flex-col">
-    <header class="shrink-0 border-b border-line px-4 py-2.5">
+    <header class="shrink-0 px-4 pb-3 pt-1">
       <div class="flex flex-wrap items-baseline gap-x-3">
-        <h2 class="selectable min-w-0 truncate text-base font-semibold">{{ root?.name ?? t("observe.explore.trace") }}</h2>
+        <h2 class="selectable min-w-0 truncate text-lg font-semibold">{{ root?.name ?? t("observe.explore.trace") }}</h2>
         <template v-if="root">
           <span class="font-semibold tabular-nums">{{ spanTime(bounds.duration) }}</span>
           <span class="text-xs text-muted">{{ fullMoment(bounds.start) }}</span>
@@ -56,6 +56,6 @@ const openLogs = () => emit("go", { type: "logs", source: props.source, traceId:
     <p v-if="busy && !trace" class="flex items-center gap-2 px-4 py-6 text-muted" role="status"><UiSpinner />{{ t("observe.explore.loadingTrace") }}</p>
     <UiError v-else-if="error" :error="error" :on-retry="load" />
     <UiEmpty v-else-if="trace && !trace.spans.length" :icon="Waypoints" :title="t('observe.explore.traceEmpty')" :body="t('observe.explore.traceEmptyBody')" />
-    <TraceWaterfall v-else-if="trace" class="min-h-0 flex-1" :trace="trace" @service="chosen = $event" />
+    <TraceWaterfall v-else-if="trace" class="min-h-0 flex-1 px-4 pb-4 max-sm:px-2 max-sm:pb-2" :trace="trace" @service="chosen = $event" />
   </div>
 </template>

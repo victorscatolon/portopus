@@ -254,8 +254,8 @@ function insert(text: string) {
 defineExpose({ focus, insert });
 </script>
 <template>
-  <div class="relative h-9 shrink-0" data-test="terminal-input">
-    <div v-if="searching" class="absolute inset-x-2 bottom-full z-30 mb-1 flex max-h-72 flex-col-reverse rounded-lg border border-line bg-raised shadow-pop" @focusout="(e) => !(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node) && (searching = false)">
+  <div class="relative h-12 shrink-0" data-test="terminal-input">
+    <div v-if="searching" class="absolute inset-x-2 bottom-full z-30 flex max-h-72 flex-col-reverse rounded-lg border border-line bg-raised shadow-pop" @focusout="(e) => !(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node) && (searching = false)">
       <input ref="searchInput" v-model="query" type="text" role="combobox" aria-expanded="true" aria-controls="input-history" class="field m-1.5 w-auto!" :placeholder="t('terminal.historySearch')" :aria-label="t('terminal.historySearch')" spellcheck="false" @keydown="onSearchKey" />
       <ul id="input-history" role="listbox" class="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto px-1.5 pt-1.5" :aria-label="t('terminal.history')">
         <li v-for="(command, i) in matches" :key="command" role="option" :aria-selected="i === index" class="truncate rounded-sm px-2 py-1 font-mono text-xs" :class="i === index && 'bg-accent-soft'" @pointermove="index = i" @mousedown.prevent="pick(command)">{{ command }}</li>
@@ -263,7 +263,7 @@ defineExpose({ focus, insert });
       </ul>
     </div>
     <!-- Grows over the terminal: changing the height of the terminal would make the shell draw everything again. -->
-    <div class="absolute inset-x-0 bottom-0 z-10 max-h-52 min-h-9 overflow-y-auto border-t border-line bg-raised py-1 pl-1.5" :class="!ready && 'opacity-60'">
+    <div class="absolute inset-x-2 bottom-2 z-10 max-h-52 min-h-10 overflow-y-auto rounded-[14px] border border-line bg-raised py-1.5 pl-2 focus-within:border-edge" :class="!ready && 'opacity-60'">
       <div ref="box" />
     </div>
   </div>

@@ -38,7 +38,7 @@ onBeforeUnmount(tabs.register(props.leafId, { focus: () => root.value?.focus({ p
 <template>
   <div ref="root" class="h-full outline-none" tabindex="-1">
     <UiEmpty v-if="!account && entities.loaded" :icon="SquareKanban" :title="t('boards.board.missing')" :body="t('boards.board.missingBody')" />
-    <CardPanel v-else-if="summary" ref="panel" class="mx-auto max-w-3xl" :ctx="ctx" :summary="summary" :can="can" :fixed-labels="account?.tool === 'trello'" @close="tabs.closeLeaf(leafId)" />
+    <CardPanel v-else-if="summary" ref="panel" class="max-w-[1120px]" :ctx="ctx" :summary="summary" :can="can" :fixed-labels="account?.tool === 'trello'" @close="tabs.closeLeaf(leafId)" />
     <UiError v-else-if="ctx.error" :error="ctx.error" @retry="ctx.refresh()" />
     <p v-else role="status" class="flex h-full items-center justify-center gap-2 text-muted"><UiSpinner />{{ t("common.loading") }}</p>
   </div>

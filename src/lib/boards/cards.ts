@@ -156,5 +156,26 @@ export function labelColor(color: string | null): string | null {
   return `var(--tag-${at.find(([to]) => hue < to)?.[1] ?? "pink"})`;
 }
 
+const has = (name: string, words: RegExp) => words.test(plain(name));
+export type TypeKind = "bug" | "story" | "epic" | "feature" | "subtask" | "task" | "other";
+/** The tools name the types as each team wants: what is known is guessed from the name, in English, Portuguese or Spanish. */
+export function typeKind(name: string): TypeKind {
+  if (has(name, /\b(bug|defect|defeito|defecto|erro|error|incident|incidente|falha)/)) return "bug";
+  if (has(name, /\bsub-?\s?(task|taref|tarea)/)) return "subtask";
+  if (has(name, /\b(story|historia)/)) return "story";
+  if (has(name, /\b(epic|epico|epica)\b/)) return "epic";
+  if (has(name, /\b(feature|funcionalidade|funcionalidad|improvement|melhoria|mejora)/)) return "feature";
+  return has(name, /\b(task|tarefa|tarea)/) ? "task" : "other";
+}
+export type PriorityKind = "highest" | "high" | "medium" | "low" | "lowest";
+/** The same for priorities. Azure DevOps numbers them, from 1. `null` when the name says nothing. */
+export function priorityKind(name: string): PriorityKind | null {
+  if (has(name, /^(1|highest|blocker|critical|critica|critico|urgent|urgente|mais alta|mas alta|muito alta)$/)) return "highest";
+  if (has(name, /^(2|high|major|alta|alto)$/)) return "high";
+  if (has(name, /^(3|medium|normal|media|medio)$/)) return "medium";
+  if (has(name, /^(4|low|minor|baixa|baixo|baja)$/)) return "low";
+  return has(name, /^(lowest|trivial|mais baixa|mas baja|muito baixa)$/) ? "lowest" : null;
+}
+
 export const dayOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export const isLate = (card: Pick<CardSummary, "due" | "status">, now = new Date()) => !!card.due && card.status.category !== "done" && card.due < dayOf(now);

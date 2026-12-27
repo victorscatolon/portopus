@@ -155,9 +155,9 @@ onBeforeUnmount(() => {
     <UiEmpty v-if="api.loaded && !collection" :title="t('api.shell.missing')" />
     <UiError v-else-if="failure" :error="failure" :on-retry="read" />
     <template v-else-if="showing">
-      <header class="shrink-0 border-b border-line">
-        <div class="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 py-1.5 pl-3 pr-2">
-          <p role="status" class="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 tabular-nums">
+      <header class="shrink-0">
+        <div class="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 py-1.5 pl-4 pr-2">
+          <p role="status" class="flex min-w-[min(100%,420px)] flex-1 flex-wrap items-baseline gap-x-3 tabular-nums">
             <span v-if="busy" class="truncate font-semibold">{{ now ? t("api.shell.runner.running", { name: now }) : t("conn.connecting") }}</span>
             <span v-else-if="summary?.cancelled" class="font-semibold">{{ t("api.shell.runner.cancelled") }}</span>
             <span class="text-muted">{{ t("api.shell.runner.progress", { done: steps.length, total }) }}</span>
@@ -178,9 +178,9 @@ onBeforeUnmount(() => {
             </template>
           </div>
         </div>
-        <UiProgress v-if="busy" class="rounded-none!" :done="steps.length" :total="total || null" :label="t('api.shell.runner.results')" />
+        <UiProgress v-if="busy" class="mx-4 mb-1" :done="steps.length" :total="total || null" :label="t('api.shell.runner.results')" />
       </header>
-      <p v-if="blocked" class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-panel px-3 py-1.5">
+      <p v-if="blocked" class="strip mb-1 mt-0! flex-wrap">
         {{ t("api.pane.scripts.blocked") }}<button v-if="!busy" type="button" class="btn btn-quiet h-6! px-2! text-xs" @click="ui.open('apiScripts', { collectionId: id })">{{ t("api.pane.scripts.review") }}</button>
       </p>
       <ApiError v-if="error" class="m-3" :error="error" />

@@ -74,31 +74,31 @@ const chosen = computed(() => (props.stamp >= 0 ? drawn.value.find((d) => d.bloc
 const name = (b: Block) => b.command.split("\n")[0] || t("blocks.unknown");
 </script>
 <template>
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 top-1 overflow-hidden" data-test="blocks" :data-stamp="stamp">
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 top-2 overflow-hidden" data-test="blocks" :data-stamp="stamp">
     <template v-for="d in drawn" :key="d.block.id">
       <div v-if="d.starts && d.top > 0" class="absolute inset-x-0 h-px bg-edge/40" :style="{ top: `${d.top}px` }" />
       <button
         type="button"
         tabindex="-1"
-        class="group pointer-events-auto absolute left-0 w-2.5"
+        class="group pointer-events-auto absolute left-0 w-4"
         :style="{ top: `${d.top + 1}px`, height: `${Math.max(2, d.height - 2)}px` }"
         :aria-label="t('blocks.select', { name: name(d.block) })"
         :title="`${name(d.block)}\n${status(d.block)}`"
         @click="emit('select', d.block === selected ? null : d.block)"
       >
         <span
-          class="absolute inset-y-0 left-0.5 w-[3px] rounded-full group-hover:w-[5px]"
-          :class="failed(d.block) ? 'bg-danger' : d.block.finishedAt === null ? 'bg-accent' : d.block === selected ? 'bg-accent' : 'bg-edge/50'"
+          class="absolute inset-y-0 left-1.5 w-[3px] rounded-full group-hover:w-[5px]"
+          :class="failed(d.block) ? 'bg-danger' : d.block.finishedAt === null ? 'bg-live' : d.block === selected ? 'bg-accent' : 'bg-edge/50'"
         />
-        <Bookmark v-if="d.block.bookmarked && d.starts" :size="10" class="absolute left-0 top-0.5 fill-accent text-accent" aria-hidden="true" />
+        <Bookmark v-if="d.block.bookmarked && d.starts" :size="10" class="absolute left-[3px] top-0.5 fill-accent text-accent" aria-hidden="true" />
       </button>
     </template>
-    <div v-if="chosen" class="absolute inset-x-0 bg-accent/10 shadow-[inset_0_0_0_1px_var(--accent)]" :style="{ top: `${chosen.top}px`, height: `${chosen.height}px` }" />
+    <div v-if="chosen" class="absolute inset-x-1 rounded-sm bg-accent/10 shadow-[inset_0_0_0_1px_var(--accent)]" :style="{ top: `${chosen.top}px`, height: `${chosen.height}px` }" />
     <button
       v-if="above && !(chosen && chosen.top === 0)"
       type="button"
       data-test="sticky-command"
-      class="pointer-events-auto absolute inset-x-0 top-0 flex h-6 items-center gap-2 border-b border-line bg-raised pl-3 pr-4 text-left text-xs shadow-pop"
+      class="pointer-events-auto absolute inset-x-0 top-0 flex h-6 items-center gap-2 border-b border-line bg-raised pl-4 pr-4 text-left text-xs shadow-pop"
       :title="t('blocks.goToStart')"
       @click="emit('scroll', above)"
     >

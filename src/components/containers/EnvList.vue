@@ -27,7 +27,7 @@ async function copy(name: string) {
 </script>
 <template>
   <UiEmpty v-if="!names.length" small :title="t('containers.env.empty')" />
-  <ul v-else class="px-3 py-1 text-xs">
+  <ul v-else class="px-4 py-1 text-xs">
     <li v-for="name in sorted" :key="name" class="flex min-h-7 items-start gap-2 border-b border-line py-0.5">
       <span class="selectable w-2/5 max-w-72 shrink-0 py-1 font-mono text-muted [overflow-wrap:anywhere]">{{ name }}</span>
       <span v-if="revealed?.name === name" class="selectable max-h-40 min-w-0 flex-1 overflow-y-auto whitespace-pre-wrap py-1 font-mono [overflow-wrap:anywhere]" data-test="env-value"><template v-if="revealed.text">{{ revealed.text }}</template><span v-else class="font-sans text-faint">{{ t("containers.env.blank") }}</span></span>

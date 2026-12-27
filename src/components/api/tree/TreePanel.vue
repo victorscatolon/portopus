@@ -228,7 +228,7 @@ defineExpose({ newFolder });
 </script>
 <template>
   <div class="flex h-full flex-col">
-    <div class="flex items-center gap-1 p-1.5">
+    <div class="flex items-center gap-1 px-2 py-1.5">
       <input v-model="filter" type="text" class="field h-6 text-xs" :placeholder="t('api.pane.tree.filter')" :aria-label="t('api.pane.tree.filterLabel')" spellcheck="false" @keydown.esc="filter = ''" @keydown.down.prevent="focusRow(0)" />
       <UiMenu :items="creators(null)" align="end"><IconButton :icon="Plus" :size="14" :label="t('api.pane.tree.new')" /></UiMenu>
     </div>
@@ -245,7 +245,7 @@ defineExpose({ newFolder });
       </details>
       <UiEmpty v-if="!tree.folders.length && !tree.requests.length" small :title="t('api.pane.tree.empty')" :body="t('api.pane.tree.emptyBody')"><button type="button" class="btn" @click="emit('create', 'http', null)">{{ t("api.pane.tree.newRequest") }}</button><button type="button" class="btn btn-quiet" @click="ui.open('apiImport', { collectionId })">{{ t("api.pane.tree.import") }}</button></UiEmpty>
       <UiContextMenu v-else :items="creators(null)">
-        <div ref="box" role="tree" :aria-label="t('api.pane.tree.label')" class="min-h-0 flex-1 overflow-y-auto px-1 pb-6" :class="requestDrag.active && requestDrag.place && !requestDrag.place.folderId && !requestDrag.place.before && 'bg-accent-soft/40'" @scroll="onScroll">
+        <div ref="box" role="tree" :aria-label="t('api.pane.tree.label')" class="min-h-0 flex-1 overflow-y-auto px-1.5 pb-6" :class="requestDrag.active && requestDrag.place && !requestDrag.place.folderId && !requestDrag.place.before && 'bg-accent-soft/40'" @scroll="onScroll">
           <div class="relative" :style="{ height: `${total}px` }">
             <UiContextMenu v-for="(row, i) in rows.slice(start, end)" :key="row.key" :items="menuFor(row)">
               <div

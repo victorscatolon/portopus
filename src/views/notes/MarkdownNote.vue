@@ -360,12 +360,12 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" class="flex h-full min-h-0 flex-col" :data-drop-panel="`note-${leafId}`" @keydown.capture="onSizeKey" @pointerover="onOver" @pointerleave="onOut" @keydown="onKey">
     <Teleport defer :to="`#pane-tools-${leafId}`">
-      <div role="group" :aria-label="t('notes.editor.size.label', { n: prefs.value.notesFontSize })" class="mr-1 flex items-center gap-0.5 border-r border-line pr-1">
+      <div role="group" :aria-label="t('notes.editor.size.label', { n: prefs.value.notesFontSize })" class="mr-1.5 flex items-center gap-0.5">
         <IconButton :icon="AArrowDown" :label="t('notes.editor.size.smaller')" :combo="displayCombo('Mod+-')" :disabled="prefs.value.notesFontSize <= NOTE_SIZE.min" @click="resizeText('-')" />
         <IconButton :icon="AArrowUp" :label="t('notes.editor.size.larger')" :combo="displayCombo('Mod+=')" :disabled="prefs.value.notesFontSize >= NOTE_SIZE.max" @click="resizeText('+')" />
       </div>
-      <div role="group" :aria-label="t('notes.editor.mode.label')" class="flex items-center gap-0.5">
-        <IconButton v-for="m in MODES" :key="m.id" :icon="m.icon" :size="14" :label="t(`notes.editor.mode.${m.id}`)" :aria-pressed="mode === m.id" @click="setMode(m.id)" />
+      <div role="group" :aria-label="t('notes.editor.mode.label')" class="mr-1 flex items-center gap-0.5 rounded-[10px] bg-hover p-0.5">
+        <IconButton v-for="m in MODES" class="h-[22px]! touch:h-8! hover:bg-raised/60 aria-pressed:bg-raised! aria-pressed:text-text!" :key="m.id" :icon="m.icon" :size="14" :label="t(`notes.editor.mode.${m.id}`)" :aria-pressed="mode === m.id" @click="setMode(m.id)" />
       </div>
     </Teleport>
     <p v-if="!ready && status === 'loading'" class="flex items-center gap-2 p-4 text-muted"><UiSpinner />{{ t("common.loading") }}</p>
@@ -374,7 +374,7 @@ onBeforeUnmount(() => {
       <p v-if="!body.trim()" class="text-muted">{{ t("notes.editor.empty") }}</p>
       <MarkdownView v-else ref="reader" class="mx-auto max-w-[54em]" :body="body" :note-id="noteId" :notebook-id="notebookId" tasks @toggle-task="toggleTask" />
     </div>
-    <footer v-if="ready" class="flex h-6 shrink-0 items-center gap-4 border-t border-line px-3 text-xs text-muted">
+    <footer v-if="ready" class="flex h-7 shrink-0 items-center gap-4 px-4 text-xs text-muted">
       <span role="status" :class="(status === 'conflict' || status === 'error') && 'font-semibold text-danger'">{{ t(`notes.editor.status.${status}`) }}</span><span class="flex-1" />
       <span v-if="mode !== 'read'" class="tabular-nums">{{ t("editor.position", cursor) }}</span>
       <span class="tabular-nums">{{ t("notes.editor.words", { n: totals.words }, totals.words) }}</span><span class="tabular-nums">{{ t("notes.editor.characters", { n: totals.characters }, totals.characters) }}</span>

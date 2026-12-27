@@ -9,3 +9,5 @@
   `upload(file, true)`.
 - A lock file tells live sessions from the leftovers of crashes. An edit that was saved and not uploaded is never deleted,
   neither on closing nor in the cleanup of the next start.
+- The preferences list the editors found in the usual folders of each system, and take any other program. The one associated
+  with the extension is never used: a `.bat` coming from a server would run.

@@ -4,11 +4,13 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { isAndroid } from "@/lib/platform";
+import SegmentedTabs from "@/components/api/fields/SegmentedTabs.vue";
 import IconButton from "@/components/ui/IconButton.vue";
+import UiAvatar from "@/components/ui/UiAvatar.vue";
 import UiError from "@/components/ui/UiError.vue";
-import UiField from "@/components/ui/UiField.vue";
 import UiSelect from "@/components/ui/UiSelect.vue";
 import UiSpinner from "@/components/ui/UiSpinner.vue";
+import UiTag from "@/components/ui/UiTag.vue";
 import type { AppError } from "@/ipc/bindings/AppError";
 import type { BoardCapabilities } from "@/ipc/bindings/BoardCapabilities";
 import type { Card } from "@/ipc/bindings/Card";
@@ -17,7 +19,7 @@ import type { CardChange } from "@/ipc/bindings/CardChange";
 import type { CardSummary } from "@/ipc/bindings/CardSummary";
 import type { NamedItem } from "@/ipc/bindings/NamedItem";
 import { boardCard, boardComment, boardLabels, boardPeople, boardPriorities, opCancel } from "@/ipc/commands";
-import { difference, laneOf } from "@/lib/boards/cards";
+import { difference, laneOf, priorityKind } from "@/lib/boards/cards";
 import { targetOf, type BoardContext } from "@/lib/boards/use-board";
 import { toAppError } from "@/lib/errors";
 import { formatDate } from "@/lib/format";
@@ -31,7 +33,10 @@ import CardChildren from "./CardChildren.vue";
 import CardHistory from "./CardHistory.vue";
 import CardMarkdown from "./CardMarkdown.vue";
 import CommentArea from "./CommentArea.vue";
+import DetailRow from "./DetailRow.vue";
 import PickList from "./PickList.vue";
+import PriorityIcon from "./PriorityIcon.vue";
+import TypeIcon from "./TypeIcon.vue";
 
 /** One card open beside the board. Each field is saved by itself. */
 const props = defineProps<{ ctx: BoardContext; summary: CardSummary; can: BoardCapabilities; /** The tool does not have free labels. */ fixedLabels: boolean }>();
@@ -126,6 +131,13 @@ const sprintOptions = computed(() => {
 const loadPeople = (text: string, op: string) => boardPeople(accountId, boardId, text, op);
 const loadLabels = (text: string, op: string) => boardLabels(accountId, boardId, text, op);
 
+const colorOf = (id: string) => props.summary.labels.find((l) => l.id === id)?.color ?? null;
+const priorityName = (id: string) => priorityOptions.value.find((p) => p.value === id)?.label;
+
+type Activity = "comments" | "history";
+const activity = ref<Activity>("comments");
+const activities = computed(() => [{ id: "comments" as const, label: t("boards.card.comments"), mark: card.value?.comments.length }, { id: "history" as const, label: t("boards.card.history") }]);
+
 // Description
 const draft = ref<{ text: string; before: string } | null>(null);
 const describing = useSubmit();
@@ -146,6 +158,8 @@ const saveDescription = () =>
   });
 
 // Comments
+/** The box to write is on top, so what was just said is next to it. */
+const newestFirst = computed(() => [...(card.value?.comments ?? [])].sort((a, b) => (b.createdMs ?? 0) - (a.createdMs ?? 0)));
 const commenting = useSubmit();
 const draftKey = `${accountId} ${cardId}`;
 const comment = computed({ get: () => store.drafts.get(draftKey) ?? "", set: (v) => (v ? store.drafts.set(draftKey, v) : store.drafts.delete(draftKey)) });
@@ -175,34 +189,41 @@ const open = () => props.summary.url && void openUrl(props.summary.url).catch(ui
 defineExpose({ dirty: () => draft.value !== null && draft.value.text !== draft.value.before });
 </script>
 <template>
-  <section class="flex h-full min-h-0 flex-col" :aria-label="summary.key || summary.title">
-    <header class="flex shrink-0 items-center gap-1 border-b border-line py-1 pl-4 pr-1.5">
-      <span class="selectable font-mono text-xs text-muted">{{ summary.key }}</span>
-      <span class="min-w-0 truncate pl-1 text-xs text-muted">{{ summary.cardType?.name }}</span>
-      <UiSpinner v-if="loading || busy" :size="13" class="ml-1" />
+  <section class="@container flex h-full min-h-0 flex-col" :aria-label="summary.key || summary.title">
+    <header class="flex shrink-0 items-center gap-1.5 pb-0.5 pl-4 pr-2 pt-2 text-xs text-muted">
+      <template v-if="summary.parent"><span class="min-w-0 max-w-[45%] truncate" :title="`${t('boards.card.parent')} ${summary.parent.name}`"><span class="sr-only">{{ t("boards.card.parent") }} </span>{{ summary.parent.name }}</span><span class="text-faint" aria-hidden="true">/</span></template>
+      <TypeIcon v-if="summary.cardType" :name="summary.cardType.name" />
+      <span class="selectable shrink-0 font-medium">{{ summary.key }}</span>
+      <UiSpinner v-if="loading || busy" :size="13" />
       <span class="flex-1" />
       <IconButton :icon="Flag" :size="14" :aria-pressed="summary.flagged" :disabled="busy" :class="summary.flagged && 'text-danger!'" :label="t(can.flag === 'native' ? (summary.flagged ? 'boards.card.unflag' : 'boards.card.flag') : summary.flagged ? 'boards.card.unflagLabel' : 'boards.card.flagLabel')" @click="save({ type: 'flag', on: !summary.flagged })" />
       <IconButton v-if="!isAndroid" :icon="GitBranch" :size="14" :label="t('boards.branch.open')" @click="ui.open('boardBranch', { accountId, boardId, card: summary })" />
       <IconButton v-if="summary.url" :icon="ExternalLink" :size="14" :label="t('boards.board.open')" @click="open" />
       <IconButton :icon="X" :size="15" :label="t('boards.card.close')" @click="emit('close')" />
     </header>
-    <div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">
-      <input v-if="editTitle !== null" v-model="editTitle" type="text" class="field h-8! text-base font-semibold" :aria-label="t('boards.card.title')" autofocus @vue:mounted="($event: any) => $event.el.focus()" @keydown.enter.prevent="saveTitle" @keydown.esc.stop="editTitle = null" @blur="saveTitle" />
-      <h2 v-else class="group flex items-start gap-1 text-base font-semibold"><span class="selectable min-w-0 [overflow-wrap:anywhere]">{{ summary.title }}</span><IconButton :icon="Pencil" :size="13" class="-my-1" :label="`${t('common.edit')}: ${t('boards.card.title')}`" @click="editTitle = summary.title" /></h2>
-      <p v-if="summary.parent" class="mt-0.5 text-xs text-muted">{{ t("boards.card.parent") }} {{ summary.parent.name }}</p>
-      <div class="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5">
-        <UiField v-slot="{ id }" :label="t('boards.card.status')"><UiSelect :id="id" :model-value="shownStatus" :options="statusOptions" :disabled="busy" @update:model-value="moveTo" /></UiField>
-        <UiField v-slot="{ id }" :label="t(can.manyAssignees ? 'boards.card.assignees' : 'boards.card.assignee')"><PickList :id="id" :many="can.manyAssignees" :model-value="summary.assignees" :disabled="busy" :label="t('boards.card.assignee')" :placeholder="t('boards.board.nobody')" :load="loadPeople" @update:model-value="save({ type: 'assignees', ...difference(summary.assignees, $event) })" /></UiField>
-        <UiField v-if="lanes.length && summary.columnId !== null" v-slot="{ id }" :label="t('boards.card.lane')"><UiSelect :id="id" :model-value="laneOf(summary, lanes) ?? ''" :options="lanes.map((l) => ({ value: l.id, label: l.name || t('boards.board.defaultLane') }))" :disabled="busy" @update:model-value="toLane" /></UiField>
-        <UiField v-if="can.priorities && priorityOptions.length" v-slot="{ id }" :label="t('boards.card.priority')"><UiSelect :id="id" :model-value="summary.priority?.id ?? ''" :options="priorityOptions" :placeholder="t('boards.card.noneF')" :disabled="busy" @update:model-value="save({ type: 'priority', id: $event })" /></UiField>
-        <UiField v-if="can.sprints && ctx.board?.sprints.length" v-slot="{ id }" :label="t('boards.card.sprint')"><UiSelect :id="id" :model-value="summary.sprintId ?? ''" :options="sprintOptions" :disabled="busy" @update:model-value="save({ type: 'sprint', id: $event || null })" /></UiField>
-        <UiField v-slot="{ id }" :label="t('boards.card.dueDate')"><input :id="id" type="date" class="field" :value="summary.due ?? ''" :disabled="busy" @change="save({ type: 'due', date: ($event.target as HTMLInputElement).value || null })" /></UiField>
-        <UiField v-slot="{ id }" :label="t('boards.card.labels')"><PickList :id="id" many :free="!fixedLabels" :model-value="summary.labels" :disabled="busy" :label="t('boards.card.labels')" :placeholder="t('boards.card.noneF')" :load="loadLabels" @update:model-value="save({ type: 'labels', ...difference(summary.labels, $event) })" /></UiField>
-      </div>
-      <UiError v-if="error && !card" class="mt-4" :error="error" :title="t('boards.card.failed')" inline @retry="load" />
-      <p v-else-if="!card" role="status" class="mt-6 flex items-center gap-2 text-muted"><UiSpinner />{{ t("common.loading") }}</p>
-      <template v-else>
-        <section class="mt-5" :aria-label="t('boards.card.description')">
+    <div class="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-1.5">
+      <input v-if="editTitle !== null" v-model="editTitle" type="text" class="field h-9! text-lg font-semibold" :aria-label="t('boards.card.title')" autofocus @vue:mounted="($event: any) => $event.el.focus()" @keydown.enter.prevent="saveTitle" @keydown.esc.stop="editTitle = null" @blur="saveTitle" />
+      <h2 v-else class="group flex items-start gap-1 text-lg font-semibold"><span class="selectable min-w-0 [overflow-wrap:anywhere]">{{ summary.title }}</span><IconButton :icon="Pencil" :size="13" class="opacity-0 focus-visible:opacity-100 group-hover:opacity-100" :label="`${t('common.edit')}: ${t('boards.card.title')}`" @click="editTitle = summary.title" /></h2>
+      <div class="mt-3 grid gap-x-8 gap-y-5 @3xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div class="min-w-0 @3xl:order-last">
+          <UiSelect class="w-auto! min-w-32 max-w-full border-transparent! font-semibold" :class="`tone-${summary.status.category}`" :label="t('boards.card.status')" :model-value="shownStatus" :options="statusOptions" :disabled="busy" @update:model-value="moveTo" />
+          <section class="box mt-3" :aria-label="t('boards.card.details')">
+            <h3 class="box-head font-semibold">{{ t("boards.card.details") }}</h3>
+            <div class="flex flex-col gap-1 py-2 pl-3.5 pr-1.5">
+              <DetailRow v-slot="{ id }" :label="t(can.manyAssignees ? 'boards.card.assignees' : 'boards.card.assignee')"><PickList :id="id" quiet :many="can.manyAssignees" :model-value="summary.assignees" :disabled="busy" :label="t('boards.card.assignee')" :placeholder="t('boards.board.nobody')" :load="loadPeople" @update:model-value="save({ type: 'assignees', ...difference(summary.assignees, $event) })"><template #item="{ item }"><span class="flex min-w-0 max-w-full items-center gap-1.5"><UiAvatar :name="item.name" :size="20" /><span class="min-w-0 truncate">{{ item.name }}</span></span></template></PickList></DetailRow>
+              <DetailRow v-if="can.priorities && priorityOptions.length" v-slot="{ id }" :label="t('boards.card.priority')"><UiSelect :id="id" quiet :label="t('boards.card.priority')" :model-value="summary.priority?.id ?? ''" :options="priorityOptions" :placeholder="t('boards.card.noneF')" :disabled="busy" @update:model-value="save({ type: 'priority', id: $event })"><template #icon="{ value }"><PriorityIcon v-if="priorityKind(priorityName(value) ?? '')" :name="priorityName(value)!" /></template></UiSelect></DetailRow>
+              <DetailRow v-slot="{ id }" :label="t('boards.card.labels')"><PickList :id="id" quiet many :free="!fixedLabels" :model-value="summary.labels" :disabled="busy" :label="t('boards.card.labels')" :placeholder="t('boards.card.noneF')" :load="loadLabels" @update:model-value="save({ type: 'labels', ...difference(summary.labels, $event) })"><template #item="{ item }"><UiTag :name="item.name || colorOf(item.id) || ''" :color="colorOf(item.id)" /></template></PickList></DetailRow>
+              <DetailRow v-if="can.sprints && ctx.board?.sprints.length" v-slot="{ id }" :label="t('boards.card.sprint')"><UiSelect :id="id" quiet :label="t('boards.card.sprint')" :model-value="summary.sprintId ?? ''" :options="sprintOptions" :disabled="busy" @update:model-value="save({ type: 'sprint', id: $event || null })" /></DetailRow>
+              <DetailRow v-if="lanes.length && summary.columnId !== null" v-slot="{ id }" :label="t('boards.card.lane')"><UiSelect :id="id" quiet :label="t('boards.card.lane')" :model-value="laneOf(summary, lanes) ?? ''" :options="lanes.map((l) => ({ value: l.id, label: l.name || t('boards.board.defaultLane') }))" :disabled="busy" @update:model-value="toLane" /></DetailRow>
+              <DetailRow v-slot="{ id }" :label="t('boards.card.dueDate')"><input :id="id" type="date" class="field border-transparent bg-transparent hover:bg-hover" :value="summary.due ?? ''" :disabled="busy" @change="save({ type: 'due', date: ($event.target as HTMLInputElement).value || null })" /></DetailRow>
+            </div>
+          </section>
+          <p v-if="card?.reporter" class="mt-2.5 px-1 text-xs text-muted">{{ t("boards.card.reporter", { name: card.reporter.name, date: formatDate(card.createdMs) }) }}</p>
+        </div>
+        <UiError v-if="error && !card" :error="error" :title="t('boards.card.failed')" inline @retry="load" />
+        <p v-else-if="!card" role="status" class="flex items-center gap-2 self-start text-muted"><UiSpinner />{{ t("common.loading") }}</p>
+        <div v-else class="min-w-0">
+        <section :aria-label="t('boards.card.description')">
           <header class="mb-1 flex items-center gap-1"><h3 class="font-semibold">{{ t("boards.card.description") }}</h3><IconButton v-if="card.description.editable && !draft" :icon="Pencil" :size="13" :label="t('boards.card.editDescription')" @click="editDescription" /></header>
           <form v-if="draft" class="flex flex-col gap-2" @submit.prevent="saveDescription">
             <textarea ref="area" v-model="draft.text" class="field" rows="10" :aria-label="t('boards.card.description')" @keydown.ctrl.enter.prevent="saveDescription" @keydown.meta.enter.prevent="saveDescription" @keydown.esc.stop />
@@ -218,25 +239,31 @@ defineExpose({ dirty: () => draft.value !== null && draft.value.text !== draft.v
         <CardChecklists v-if="can.checklists" v-model="checklists" :account-id="accountId" :card-id="cardId" />
         <CardChildren v-if="can.subtasks" v-model="children" :account-id="accountId" :board-id="boardId" :card-id="cardId" @open="openChild" />
         <CardAttachments v-model="attachments" :account-id="accountId" :board-id="boardId" :card-id="cardId" />
-        <section class="mt-5" :aria-label="t('boards.card.comments')">
-          <h3 class="mb-1 font-semibold">{{ t("boards.card.comments") }}</h3>
-          <p v-if="card.moreComments" class="mb-2 text-xs text-muted">{{ t("boards.card.moreComments") }}</p>
-          <p v-if="!card.comments.length" class="text-muted">{{ t("boards.card.noComments") }}</p>
-          <ul class="flex flex-col">
-            <li v-for="c in card.comments" :key="c.id" class="border-t border-line py-2">
-              <p class="text-xs text-muted"><span class="font-semibold text-text">{{ c.author.name }}</span><template v-if="c.mine"> ({{ t("boards.card.you") }})</template> · {{ formatDate(c.createdMs) }}<template v-if="c.edited"> · {{ t("boards.card.edited") }}</template></p>
-              <CardMarkdown :text="c.text.markdown" />
-            </li>
-          </ul>
-          <form class="mt-2 flex flex-col gap-2" @submit.prevent="send">
-            <CommentArea v-model="comment" :label="t('boards.card.commentLabel')" :people="loadPeople" @send="send" />
-            <UiError v-if="commenting.error.value" :error="commenting.error.value" inline />
-            <div class="flex items-center gap-2"><span class="flex-1 text-xs text-faint">{{ t("boards.card.commentHint") }}</span><button type="submit" class="btn" :disabled="commenting.busy.value || !comment.trim()"><UiSpinner v-if="commenting.busy.value" :size="13" />{{ t("boards.card.comment") }}</button></div>
-          </form>
+        <section class="mt-5" :aria-label="t('boards.card.activity')">
+          <h3 class="font-semibold">{{ t("boards.card.activity") }}</h3>
+          <SegmentedTabs v-model="activity" class="-ml-2.5 mb-3 mt-1.5" :items="activities" :label="t('boards.card.activity')" />
+          <template v-if="activity === 'comments'">
+            <form class="mb-4 flex flex-col gap-2" @submit.prevent="send">
+              <CommentArea v-model="comment" :label="t('boards.card.commentLabel')" :people="loadPeople" @send="send" />
+              <UiError v-if="commenting.error.value" :error="commenting.error.value" inline />
+              <div class="flex items-center gap-2"><span class="flex-1 text-xs text-faint">{{ t("boards.card.commentHint") }}</span><button type="submit" class="btn" :disabled="commenting.busy.value || !comment.trim()"><UiSpinner v-if="commenting.busy.value" :size="13" />{{ t("boards.card.comment") }}</button></div>
+            </form>
+            <p v-if="card.moreComments" class="mb-2 text-xs text-muted">{{ t("boards.card.moreComments") }}</p>
+            <p v-if="!card.comments.length" class="text-muted">{{ t("boards.card.noComments") }}</p>
+            <ul class="flex flex-col gap-4">
+              <li v-for="c in newestFirst" :key="c.id" class="flex gap-2.5">
+                <UiAvatar :name="c.author.name" />
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs text-muted"><span class="font-semibold text-text">{{ c.author.name }}</span><template v-if="c.mine"> ({{ t("boards.card.you") }})</template> · {{ formatDate(c.createdMs) }}<template v-if="c.edited"> · {{ t("boards.card.edited") }}</template></p>
+                  <CardMarkdown :text="c.text.markdown" />
+                </div>
+              </li>
+            </ul>
+          </template>
+          <CardHistory v-else :account-id="accountId" :board-id="boardId" :card-id="cardId" />
         </section>
-        <CardHistory :account-id="accountId" :board-id="boardId" :card-id="cardId" />
-        <p v-if="card.reporter" class="mt-4 text-xs text-muted">{{ t("boards.card.reporter", { name: card.reporter.name, date: formatDate(card.createdMs) }) }}</p>
-      </template>
+        </div>
+      </div>
     </div>
   </section>
 </template>

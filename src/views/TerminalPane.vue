@@ -393,7 +393,7 @@ function findOptions(): ISearchOptions {
   return {
     caseSensitive: caseSensitive.value,
     regex: regex.value,
-    decorations: { matchBackground: "#7a5a16", matchOverviewRuler: "#d98a12", activeMatchBackground: own?.selectionBackground ?? "#1f7a6d", activeMatchColorOverviewRuler: own?.cursor ?? "#4dbdab" },
+    decorations: { matchBackground: "#7a5a16", matchOverviewRuler: "#d98a12", activeMatchBackground: own?.selectionBackground ?? "#4b6175", activeMatchColorOverviewRuler: own?.cursor ?? "#ff6f4f" },
   };
 }
 function find(back = false, incremental = false) {
@@ -591,14 +591,14 @@ onBeforeUnmount(() => {
       <IconButton :icon="Search" :size="14" :label="t('terminal.find')" :combo="displayCombo(keymap.combos.find)" :on="finding" @click="finding ? closeFind() : openFind()" />
       <IconButton :icon="PanelRight" :size="14" :label="t('terminal.panel')" :combo="displayCombo(keymap.combos.terminalSnippets)" :on="panel !== null" @click="openPanel(panel ? null : lastPanel())" />
     </Teleport>
-    <div v-if="link.state === 'reconnecting'" role="status" class="flex items-center gap-2 border-b border-line bg-panel px-3 py-1.5"><UiSpinner />{{ t("terminal.reconnecting", { n: link.attempt }) }}</div>
-    <div v-if="synced" role="status" class="flex items-center gap-2 border-b border-line bg-prod-soft px-3 py-1 text-xs text-prod">
+    <div v-if="link.state === 'reconnecting'" role="status" class="strip"><UiSpinner />{{ t("terminal.reconnecting", { n: link.attempt }) }}</div>
+    <div v-if="synced" role="status" class="strip bg-prod-soft! text-xs text-prod">
       <RadioTower :size="13" aria-hidden="true" /><span class="flex-1">{{ t("terminal.synced") }}</span>
       <button type="button" class="btn btn-quiet h-6! text-xs" @click="terminals.synced.delete(tabId)">{{ t("terminal.syncStop") }}</button>
     </div>
     <div class="flex min-h-0 flex-1">
       <UiContextMenu :items="menu">
-        <div class="relative min-h-0 min-w-0 flex-1 py-1 pl-2.5" @contextmenu.capture="onMenu">
+        <div class="relative min-h-0 min-w-0 flex-1 py-2 pl-4" @contextmenu.capture="onMenu">
           <!-- Isolated: xterm raises its own layers, which would take the clicks of what is drawn over it. -->
           <div ref="box" class="isolate h-full touch-none" @pointerdown.capture="swiping('down')($event)" @pointermove.capture="swiping('move')($event)" @pointerup.capture="swiping('up')($event)" @pointercancel="swipe.cancel()" />
           <BlockLayer
@@ -614,9 +614,9 @@ onBeforeUnmount(() => {
             @scroll="blocks.scrollTo"
           />
           <BlockFilter v-if="filtering" :block="filtering" :tracker="blockTracker" :stamp="blockStamp" @close="((filtering = null), focus())" @row="term.scrollToLine($event)" />
-          <form v-if="finding" class="absolute right-4 top-2 z-10 flex items-center gap-0.5 rounded-lg border border-line bg-raised p-1 shadow-pop" @submit.prevent="find()" @contextmenu.stop>
-            <input ref="findInput" v-model="query" type="text" class="field w-48" :placeholder="t('terminal.findPlaceholder')" :aria-label="t('terminal.find')" spellcheck="false" @keydown.esc.stop="closeFind" @keydown.shift.enter.prevent="find(true)" />
-            <span class="min-w-14 px-1.5 text-center text-xs tabular-nums text-muted" aria-live="polite">{{ query ? `${matches.index + 1}/${matches.count}` : "" }}</span>
+          <form v-if="finding" class="absolute right-4 top-2 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-0.5 rounded-lg border border-line bg-raised p-1 shadow-pop" @submit.prevent="find()" @contextmenu.stop>
+            <input ref="findInput" v-model="query" type="text" class="field w-48 min-w-0" :placeholder="t('terminal.findPlaceholder')" :aria-label="t('terminal.find')" spellcheck="false" @keydown.esc.stop="closeFind" @keydown.shift.enter.prevent="find(true)" />
+            <span class="px-1.5 text-center text-xs tabular-nums text-muted" :class="query && 'min-w-14'" aria-live="polite">{{ query ? `${matches.index + 1}/${matches.count}` : "" }}</span>
             <IconButton :icon="CaseSensitive" :label="t('terminal.caseSensitive')" :aria-pressed="caseSensitive" @click="caseSensitive = !caseSensitive" />
             <IconButton :icon="Regex" :label="t('terminal.regex')" :aria-pressed="regex" @click="regex = !regex" />
             <IconButton :icon="ArrowUp" :label="t('terminal.previous')" @click="find(true)" />
@@ -624,10 +624,10 @@ onBeforeUnmount(() => {
             <IconButton :icon="X" :label="t('common.close')" @click="closeFind" />
           </form>
           <div v-if="phase === 'opening'" role="status" class="pointer-events-none absolute inset-x-0 bottom-3 grid place-items-center">
-            <span class="flex items-center gap-2 rounded-md border border-line bg-raised px-3 py-1.5"><UiSpinner />{{ t("terminal.opening", { name: container ?? host?.name ?? connection?.name ?? t("terminal.local") }) }}</span>
+            <span class="flex items-center gap-2 rounded-full border border-line bg-raised px-3.5 py-1.5 shadow-pop"><UiSpinner />{{ t("terminal.opening", { name: container ?? host?.name ?? connection?.name ?? t("terminal.local") }) }}</span>
           </div>
           <div v-if="sending" role="status" class="pointer-events-none absolute inset-x-0 bottom-3 grid place-items-center">
-            <span class="flex items-center gap-2 rounded-md border border-line bg-raised px-3 py-1.5"><UiSpinner />{{ t("terminal.sendingFiles", { n: sending, name: host?.name ?? "" }, sending) }}</span>
+            <span class="flex items-center gap-2 rounded-full border border-line bg-raised px-3.5 py-1.5 shadow-pop"><UiSpinner />{{ t("terminal.sendingFiles", { n: sending, name: host?.name ?? "" }, sending) }}</span>
           </div>
           <div v-if="drag.overPanel === leafId" class="pointer-events-none absolute inset-1 rounded-md shadow-[inset_0_0_0_2px_var(--accent)]" data-test="terminal-drop" />
         </div>
@@ -636,14 +636,14 @@ onBeforeUnmount(() => {
     </div>
     <InputEditor v-if="editing" ref="editor" :session="session?.id ?? null" :cwd="live?.cwd ?? null" :shell="live?.shell?.kind ?? 'other'" :ready="blocks.ready.value" @submit="submitEditor" @key="term.input($event)" @clipboard="pasteClipboard" />
     <KeyBar v-if="isAndroid && phase === 'open'" v-model="held" @key="pressKey" @keyboard="showKeyboard" />
-    <div v-if="phase === 'failed' && error" class="border-t border-line bg-bg p-3">
+    <div v-if="phase === 'failed' && error" class="p-2">
       <UiError :error="error" :title="onlyComputer ? t('device.computerOnly') : noPort ? t('remote.connection.noPort') : undefined" :action="onlyComputer ? t('device.computerOnlyBody') : noPort ? t('remote.connection.noPortBody') : undefined" inline @retry="reconnect">
         <button v-if="error.code === 'hostKeyChanged'" type="button" class="btn" @click="showKeyAlert">{{ t("hostKey.review") }}</button>
         <button v-if="host" type="button" class="btn" @click="ui.open('host', { value: host })">{{ t("host.edit") }}</button>
         <button v-if="connection" type="button" class="btn" @click="ui.open('terminalConnection', { value: connection, onSaved: reconnect })">{{ t(noPort ? "remote.connection.choosePort" : "remote.connection.edit") }}</button>
       </UiError>
     </div>
-    <div v-if="phase === 'ended'" role="status" class="flex items-center gap-2 border-t border-line bg-panel px-3 py-1.5">
+    <div v-if="phase === 'ended'" role="status" class="strip mb-2">
       <span class="flex-1">{{ exitCode === null ? t("terminal.ended") : t("terminal.endedCode", { code: exitCode }) }}</span>
       <button type="button" class="btn" @click="tabs.closeLeaf(leafId)">{{ t("common.close") }}</button>
       <button type="button" class="btn btn-primary" @click="reconnect">{{ t("terminal.reconnect") }}</button>

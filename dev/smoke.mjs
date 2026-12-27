@@ -1723,7 +1723,7 @@ const flows = {
     assert.deepEqual(sent.map((a) => a.type), ["reply", "resolve", "approve", "merge"]);
     assert.equal(sent[2].headSha, headSha);
     assert.deepEqual(sent[3], { type: "merge", headSha, squash: false, removeBranch: true, whenReady: false });
-    await p.getByText(/^Merged ·/).waitFor();
+    await p.locator("header").getByText("Merged", { exact: true }).waitFor();
   },
   async "git: a comment on a line of the changes stays under it"(p) {
     await rail(p, /^Git/);
@@ -1883,6 +1883,58 @@ const flows = {
     await p.getByRole("button", { name: "Resize Orders today" }).press("ArrowDown");
     const saved = (await until(p, "entity_save", before + 1)).slice(before).filter((s) => s.kind === "widget");
     assert.ok(saved.some((s) => s.value.title === "Orders today" && s.value.place.h === 3));
+  },
+  async "tools: a token, an address and a password"(p) {
+    await rail(p, "Tools");
+    await p.getByRole("group", { name: "Generate password" }).getByRole("button", { name: "Copy" }).click();
+    assert.equal((await until(p, "password_copy"))[0].value.length, 24);
+    const pick = (name) => p.getByRole("navigation", { name: "List of tools" }).getByRole("button", { name }).click();
+    await pick("JWT viewer");
+    const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+    await p.getByLabel("Token", { exact: true }).fill(token);
+    await p.getByText("John Doe").waitFor();
+    await p.getByLabel(/^Secret/).fill("your-256-bit-secret");
+    await p.getByText("The signature matches this secret.").waitFor();
+    await shot(p, "tools-jwt");
+    await pick("URL parser");
+    await p.getByLabel("Address", { exact: true }).fill("https://shop.example.com/orders?status=paid#top");
+    await p.getByRole("group", { name: "status" }).getByText("paid").waitFor();
+    await shot(p, "tools-url");
+    // What was typed stays while the page is open, and goes away with the vault.
+    await pick("JWT viewer");
+    assert.equal(await p.getByLabel("Token", { exact: true }).inputValue(), token);
+    const vault = (state) => p.evaluate((s) => globalThis.__mock.emit("vault:changed", { state: s, keychainAvailable: true, keychainEnabled: false, autoUnlock: false }), state);
+    await vault("locked");
+    await p.getByRole("heading", { name: /unlock/i }).waitFor();
+    await vault("unlocked");
+    assert.equal(await p.getByLabel("Token", { exact: true }).inputValue(), "");
+  },
+  async "tools: found by name in the palette"(p) {
+    await p.keyboard.press("Control+K");
+    await p.keyboard.type("unix time");
+    await p.getByRole("option", { name: /Date and Unix time/ }).click();
+    await p.getByLabel("Date or Unix time").fill("1700000000");
+    await p.getByText("2023-11-14T22:13:20.000Z").waitFor();
+  },
+  async "preferences: no password on this computer and the external editor"(p) {
+    await rail(p, "Preferences");
+    const idle = p.getByLabel("Lock after inactivity, in minutes");
+    assert.equal(await idle.isDisabled(), false);
+    await p.getByRole("switch", { name: "Don't ask for the password on this computer" }).click();
+    assert.deepEqual((await until(p, "vault_set_auto_unlock"))[0], { enabled: true });
+    await p.waitForFunction(() => document.querySelector("#set-security input[type=number]").disabled);
+    const saved = async (n) => (await until(p, "preferences_set", n)).at(-1).value.externalEditor;
+    await p.getByRole("combobox", { name: "External editor" }).click();
+    await p.getByRole("option", { name: "Notepad++" }).click();
+    assert.match(await saved(1), /notepad\+\+\.exe$/);
+    await p.getByRole("combobox", { name: "External editor" }).click();
+    await p.getByRole("option", { name: "System default" }).click();
+    assert.equal(await saved(2), null);
+    // The app opens without the vault screen, unless it was locked by hand.
+    await p.goto(`${BASE}?state=locked&auto`);
+    await p.locator("article").first().waitFor();
+    await p.keyboard.press("Control+Shift+X");
+    await p.getByRole("heading", { name: /unlock/i }).waitFor();
   },
   async "agents: allow items, ask about production and start"(p) {
     await rail(p, "AI agents");

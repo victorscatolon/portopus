@@ -68,7 +68,7 @@ try {
     Object.assign(cursor.style, { position: "fixed", zIndex: "2147483647", pointerEvents: "none", width: "22px", height: "28px", background: "#fff", clipPath: "polygon(0 0, 0 76%, 23% 58%, 40% 96%, 56% 89%, 40% 53%, 72% 53%)", filter: "none" });
     const caption = document.createElement("div");
     caption.id = "tour-caption";
-    Object.assign(caption.style, { position: "fixed", zIndex: "2147483646", pointerEvents: "none", left: "50%", bottom: "44px", transform: "translateX(-50%)", padding: "8px 22px", borderRadius: "8px", background: "#4dbdab", color: "#08201c", font: "700 24px 'IBM Plex Sans Variable', sans-serif" });
+    Object.assign(caption.style, { position: "fixed", zIndex: "2147483646", pointerEvents: "none", left: "50%", bottom: "44px", transform: "translateX(-50%)", padding: "9px 26px", borderRadius: "999px", background: "#ff6f4f", color: "#17212b", font: "600 24px Fredoka, sans-serif" });
     document.documentElement.append(cursor, caption);
   });
   await place(at.x, at.y);
@@ -116,7 +116,7 @@ try {
   await click(rail("APIs"));
   await caption("APIs");
   await frame(700);
-  await click(p.locator("button.flex-1:visible", { hasText: "Shop API" }).last(), { settle: 900 });
+  await click(p.locator("button.list-open:visible", { hasText: "Shop API" }).last(), { settle: 900 });
   const list = p.getByText("List orders", { exact: true }).first();
   if (!(await list.isVisible())) await click(p.getByText("Orders", { exact: true }).first());
   await click(list, { settle: 700 });

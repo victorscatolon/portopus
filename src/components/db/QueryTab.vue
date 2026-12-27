@@ -257,7 +257,7 @@ defineExpose({
 </script>
 <template>
   <div ref="box" class="flex h-full flex-col">
-    <div class="flex h-[34px] shrink-0 items-center gap-1 border-b border-line px-2">
+    <div class="flex h-9 shrink-0 items-center gap-1 px-2 pb-1">
       <button v-if="!busy" type="button" class="btn btn-primary h-[25px]!" :title="t('query.runHint')" @click="runCurrent"><Play :size="13" aria-hidden="true" />{{ t("query.run") }}</button>
       <button v-else type="button" class="btn h-[25px]!" :disabled="!run?.queryId" @click="stop"><CircleStop :size="13" class="text-danger" aria-hidden="true" />{{ t("query.stop") }}</button>
       <IconButton :icon="ChevronsRight" :label="t('query.runAll')" :combo="displayCombo('Mod+Shift+Enter')" :disabled="busy" @click="runAll" />
@@ -273,14 +273,14 @@ defineExpose({
     <div class="relative h-px shrink-0 bg-line"><div role="separator" aria-orientation="horizontal" tabindex="0" :aria-label="t('tabs.resize')" :aria-valuenow="Math.round(ratio * 100)" class="absolute inset-x-0 -top-[3px] z-10 h-[7px] cursor-row-resize hover:bg-accent/50 focus-visible:bg-accent/50" @pointerdown.prevent="resize" @keydown.up.prevent="ratio = Math.max(0.12, ratio - 0.04)" @keydown.down.prevent="ratio = Math.min(0.85, ratio + 0.04)" /></div>
     <div class="flex min-h-0 flex-col" :style="{ flex: `${1 - ratio} 1 0` }">
       <template v-if="plan !== null || planError">
-        <div class="flex h-[30px] shrink-0 items-center border-b border-line pl-3 pr-1"><span class="flex-1 font-semibold">{{ t("explain.plan") }}</span><IconButton :icon="X" :size="13" :label="t('common.close')" @click="((plan = null), (planError = null))" /></div>
+        <div class="flex h-9 shrink-0 items-center pl-3 pr-1.5"><span class="flex-1 font-semibold">{{ t("explain.plan") }}</span><IconButton :icon="X" :size="13" :label="t('common.close')" @click="((plan = null), (planError = null))" /></div>
         <UiError v-if="planError" class="m-3" :error="planError" inline />
         <pre v-else class="min-h-0 flex-1 overflow-auto px-3 py-2 font-mono text-xs leading-relaxed" tabindex="0">{{ plan }}</pre>
       </template>
       <template v-else-if="active">
-        <div class="flex h-[30px] shrink-0 items-center gap-1 border-b border-line px-1.5">
+        <div class="flex h-9 shrink-0 items-center gap-1 px-2">
           <div v-if="results.length > 1" role="tablist" :aria-label="t('results.list')" class="flex min-w-0 shrink gap-0.5 overflow-x-auto [scrollbar-width:none]">
-            <button v-for="(r, i) in results" :key="i" type="button" role="tab" :aria-selected="r === active" :title="r.sql" class="h-[22px] shrink-0 rounded-sm px-2 text-xs tabular-nums hover:bg-hover aria-selected:bg-accent-soft" :class="r.error && 'font-semibold text-danger'" @click="pickResult(i)">{{ i + 1 }}</button>
+            <button v-for="(r, i) in results" :key="i" type="button" role="tab" :aria-selected="r === active" :title="r.sql" class="seg tabular-nums" :class="r.error && 'font-semibold! text-danger!'" @click="pickResult(i)">{{ i + 1 }}</button>
           </div>
           <span role="status" class="min-w-0 truncate px-1.5 text-xs tabular-nums text-muted"><UiSpinner v-if="busy" :size="11" class="mr-1 inline" />{{ summary }}</span>
           <button v-if="active.hasMore && !busy" type="button" class="btn btn-quiet h-[22px]! px-2! text-xs text-accent" @click="moreActive">{{ t("results.loadMore") }}</button>
@@ -297,13 +297,13 @@ defineExpose({
             <IconButton class="size-6!" :icon="FileDown" :size="14" :label="t('export.title')" :disabled="busy" @click="exporting = { sql: active.sql, name: active.editable?.table.name ?? title }" />
           </template>
         </div>
-        <div v-if="filterOpen" class="flex shrink-0 items-center gap-1.5 border-b border-line px-2 py-1">
+        <div v-if="filterOpen" class="flex shrink-0 items-center gap-1.5 px-2 pb-2">
           <UiSelect v-model="draft.column" class="max-w-44" :options="filterColumns" :label="t('grid.column')" />
           <UiSelect :model-value="draft.op" class="max-w-36" :options="filterOps" :label="t('grid.condition')" @update:model-value="draft.op = $event as FilterOp" />
           <input v-if="needsValue" v-model="draft.value" data-filter-value type="text" class="field max-w-60 font-mono text-xs" :aria-label="t('grid.value')" :placeholder="t('grid.value')" @keydown.esc="toggleFilter" />
           <span class="truncate text-xs text-faint">{{ active.hasMore ? t("grid.filterLoaded") : "" }}</span>
         </div>
-        <div v-if="pausedElsewhere >= 0" role="status" class="flex shrink-0 items-center gap-2 border-b border-line bg-accent-soft px-3 py-1 text-xs"><span class="flex-1">{{ t("results.paused", { n: pausedElsewhere + 1 }) }}</span><button type="button" class="btn h-[22px]! text-xs" @click="more">{{ t("results.loadMore") }}</button></div>
+        <div v-if="pausedElsewhere >= 0" role="status" class="strip mb-2 mt-0! text-xs"><span class="flex-1">{{ t("results.paused", { n: pausedElsewhere + 1 }) }}</span><button type="button" class="btn h-[22px]! text-xs" @click="more">{{ t("results.loadMore") }}</button></div>
         <UiError v-if="active.error" class="m-3" :error="active.error" inline />
         <ResultGrid
           v-if="active.columns"

@@ -86,7 +86,7 @@ const save = () => {
         <UiSwitch v-model="form.clipboard" :label="t('remote.desktop.clipboard')" :hint="t('remote.desktop.clipboardHint')" />
         <UiSwitch v-if="rdp" v-model="form.audio" :label="t('remote.desktop.audio')" :hint="t('remote.desktop.audioHint')" />
       </div>
-      <p v-if="imported" role="status" class="rounded-md bg-accent-soft px-3 py-2">{{ t("remote.desktop.imported", { name: imported }) }}</p>
+      <p v-if="imported" role="status" class="rounded-md bg-live-soft px-3 py-2">{{ t("remote.desktop.imported", { name: imported }) }}</p>
       <UiError v-if="error" :error="error" inline />
     </form>
     <template #footer>

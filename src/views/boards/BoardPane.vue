@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { ArrowRight, CalendarRange, Copy, EllipsisVertical, ExternalLink, Flag, Link, PanelRightOpen, Plus, RefreshCw, SquareKanban, Star } from "@lucide/vue";
+import { ArrowRight, CalendarRange, Copy, EllipsisVertical, ExternalLink, Flag, Link, PanelRightOpen, Plus, RefreshCw, SquareKanban, Star, UserRound } from "@lucide/vue";
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, toRef, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import CardPanel from "@/components/boards/CardPanel.vue";
 import CardTile from "@/components/boards/CardTile.vue";
 import IconButton from "@/components/ui/IconButton.vue";
 import type { MenuItem } from "@/components/ui/types";
+import UiAvatar from "@/components/ui/UiAvatar.vue";
 import UiContextMenu from "@/components/ui/UiContextMenu.vue";
 import UiEmpty from "@/components/ui/UiEmpty.vue";
 import UiError from "@/components/ui/UiError.vue";
@@ -21,6 +22,7 @@ import { byColumn, byLane, destinations, isFiltering, laneOf, matches, ME, neigh
 import { useCardDrag } from "@/lib/boards/drag";
 import { targetOf, useBoard } from "@/lib/boards/use-board";
 import { copyText } from "@/lib/clipboard";
+import { vTip } from "@/lib/tooltip";
 import { formatDate } from "@/lib/format";
 import type { PaneSpec } from "@/lib/layout";
 import { useBoards } from "@/stores/boards";
@@ -61,6 +63,12 @@ const people = computed(() => [
 const labels = computed(() => [{ value: "", label: t("boards.board.anyLabel") }, ...distinct(ctx.cards.flatMap((c) => c.labels).map((l) => ({ id: l.id, name: l.name || l.color || l.id })))]);
 
 const types = computed(() => [{ value: "", label: t("boards.board.anyType") }, ...distinct(ctx.cards.flatMap((c) => c.cardType ?? []))]);
+
+/** Who has cards here, as faces: the user first. Whoever does not fit is in the list. */
+const FACES = 6;
+const faces = computed(() => distinct(ctx.cards.flatMap((c) => c.assignees)).sort((a, b) => Number(b.value === me.value) - Number(a.value === me.value)));
+const whoIs = (id: string) => filter.value.who === id || (filter.value.who === ME && id === me.value);
+const toggleWho = (id: string) => (filter.value.who = whoIs(id) ? "" : id);
 
 // Scope
 const scopeKey = computed(() => (ctx.scope.type === "sprint" ? ctx.scope.sprintId : ctx.scope.type === "board" ? "" : "\u0001backlog"));
@@ -248,10 +256,14 @@ onBeforeUnmount(unregister);
     <UiEmpty v-if="!link && entities.loaded" :icon="SquareKanban" :title="t('boards.board.missing')" :body="t('boards.board.missingBody')"><button type="button" class="btn" @click="useTabs().openSingleton('boards')">{{ t("boards.board.all") }}</button></UiEmpty>
     <template v-else-if="link">
       <h1 class="sr-only">{{ link.name }}</h1>
-      <div class="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-line px-3 py-1.5" role="toolbar" :aria-label="t('boards.board.tools')">
+      <div class="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 px-4 pb-2 pt-1" role="toolbar" :aria-label="t('boards.board.tools')">
         <UiSearch ref="search" v-model="filter.text" class="max-w-60" :label="t('boards.board.search')" />
+        <div v-if="faces.length" role="group" :aria-label="t('boards.board.who')" class="flex items-center -space-x-0.5 px-1">
+          <button v-for="f in faces.slice(0, FACES)" :key="f.value" v-tip="f.label" type="button" class="relative rounded-full ring-2 hover:z-10" :class="whoIs(f.value) ? 'z-10 ring-accent' : 'ring-bg'" :aria-label="f.label" :aria-pressed="whoIs(f.value)" @click="toggleWho(f.value)"><UiAvatar :name="f.label" :size="28" /></button>
+          <button v-tip="t('boards.board.nobody')" type="button" class="relative grid size-7 place-items-center rounded-full bg-hover text-muted ring-2 hover:z-10" :class="whoIs(NOBODY) ? 'z-10 ring-accent' : 'ring-bg'" :aria-label="t('boards.board.nobody')" :aria-pressed="whoIs(NOBODY)" @click="toggleWho(NOBODY)"><UserRound :size="15" aria-hidden="true" /></button>
+        </div>
         <UiSelect v-if="can.sprints && ctx.board?.sprints.length" class="w-auto! min-w-32 max-w-56" :model-value="scopeKey" :options="scopes" :label="t('boards.board.scope')" @update:model-value="chooseScope" />
-        <UiSelect v-model="filter.who" class="w-auto! min-w-28 max-w-48" :options="people" :label="t('boards.board.who')" />
+        <UiSelect v-if="faces.length > FACES" v-model="filter.who" class="w-auto! min-w-28 max-w-48" :options="people" :label="t('boards.board.who')" />
         <UiSelect v-if="labels.length > 1" v-model="filter.label" class="w-auto! min-w-28 max-w-48" :options="labels" :label="t('boards.board.label')" />
         <UiSelect v-if="types.length > 2 || filter.type" v-model="filter.type" class="w-auto! min-w-28 max-w-48" :options="types" :label="t('boards.newCard.type')" />
         <IconButton :icon="Flag" :size="14" :aria-pressed="filter.flagged" :label="t('boards.board.flagged')" @click="filter.flagged = !filter.flagged" />
@@ -266,24 +278,22 @@ onBeforeUnmount(unregister);
           <button type="button" class="btn btn-primary ml-1" :disabled="!columns.length" @click="newCard()"><Plus :size="14" aria-hidden="true" />{{ t("boards.board.newCard") }}</button>
         </div>
       </div>
-      <div v-if="ctx.error && ctx.readAt !== null" role="status" class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-danger-soft px-3 py-1.5 text-xs">
+      <div v-if="ctx.error && ctx.readAt !== null" role="status" class="strip mx-4 mb-2 mt-0! flex-wrap border-danger! bg-danger-soft! text-xs">
         <span class="font-medium">{{ t("boards.board.stale", { time: formatDate(ctx.readAt) }) }}</span><span class="text-muted">{{ t(`errors.${ctx.error.code}.action`) }}</span>
       </div>
-      <p v-if="ctx.truncated" role="status" class="shrink-0 border-b border-line bg-panel px-3 py-1.5 text-xs text-muted">{{ t("boards.board.truncated", { n: ctx.cards.length }) }}</p>
+      <p v-if="ctx.truncated" role="status" class="strip mx-4 mb-2 mt-0! text-xs text-muted">{{ t("boards.board.truncated", { n: ctx.cards.length }) }}</p>
       <div class="relative flex min-h-0 flex-1">
         <div v-if="ctx.error && ctx.readAt === null" class="min-w-0 flex-1 overflow-y-auto"><UiError :error="ctx.error" @retry="ctx.refresh()" /></div>
         <p v-else-if="ctx.readAt === null" role="status" class="flex flex-1 items-center justify-center gap-2 text-muted"><UiSpinner />{{ t("common.loading") }}</p>
         <UiEmpty v-else-if="!columns.length" fill class="flex-1" :icon="SquareKanban" :title="t('boards.board.noColumns')" :body="t('boards.board.noColumnsBody')" />
-        <div v-else ref="strip" class="flex min-w-0 flex-1 gap-2 overflow-x-auto p-2 outline-none" tabindex="-1" @keydown="shortcut">
+        <div v-else ref="strip" class="flex min-w-0 flex-1 gap-3 overflow-x-auto px-4 pb-3 pt-0.5 outline-none" tabindex="-1" @keydown="shortcut">
           <p class="sr-only">{{ t("boards.board.hint") }}</p>
-          <section v-for="c in columns" :key="c.id" :data-column="c.id" class="flex w-[272px] shrink-0 flex-col rounded-md border bg-panel" :class="marks(c) ? 'border-accent' : 'border-line'" :aria-label="c.name">
-            <header class="flex h-9 shrink-0 items-center gap-2 pl-3 pr-1">
-              <h2 class="min-w-0 truncate font-semibold">{{ c.name }}</h2>
-              <span class="shrink-0 text-xs tabular-nums" :class="limitOf(c) ? 'font-medium text-danger' : 'text-muted'"><span class="sr-only">{{ t("boards.board.count", { n: c.total }, c.total) }} {{ limitOf(c) }}</span><span aria-hidden="true" :title="limitOf(c) || undefined">{{ c.max === null ? c.total : `${c.total}/${c.max}` }}</span></span>
-              <span class="flex-1" />
-              <IconButton v-if="c.statuses.length" :icon="Plus" :size="14" :label="t('boards.board.newCardIn', { name: c.name })" @click="newCard(c.id)" />
+          <section v-for="c in columns" :key="c.id" :data-column="c.id" class="flex w-[272px] shrink-0 flex-col rounded-card border bg-panel" :class="marks(c) ? 'border-accent' : 'border-transparent'" :aria-label="c.name">
+            <header class="flex h-10 shrink-0 items-center gap-2 px-4">
+              <h2 class="min-w-0 truncate text-xs font-semibold uppercase tracking-wide text-muted">{{ c.name }}</h2>
+              <span class="shrink-0 rounded-full px-1.5 text-xs tabular-nums" :class="limitOf(c) ? 'bg-danger-soft font-medium text-danger' : 'bg-hover text-muted'"><span class="sr-only">{{ t("boards.board.count", { n: c.total }, c.total) }} {{ limitOf(c) }}</span><span aria-hidden="true" :title="limitOf(c) || undefined">{{ c.max === null ? c.total : `${c.total}/${c.max}` }}</span></span>
             </header>
-            <div data-scroll class="flex min-h-0 flex-1 flex-col overflow-y-auto px-1.5 pb-2">
+            <div data-scroll class="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pb-2">
               <section v-for="g in c.groups" :key="g.id ?? ''" :data-lane="g.id ?? undefined" :class="g.id === null ? 'flex-1' : 'pb-2'" :aria-label="g.id === null ? undefined : laneName(g.name)">
                 <h3 v-if="g.id !== null" class="flex h-7 items-center gap-1.5 px-1.5 text-xs text-muted" :class="marksLane(c, g) && 'text-accent!'"><span class="min-w-0 truncate font-medium">{{ laneName(g.name) }}</span><span class="tabular-nums">{{ g.cards.length }}</span></h3>
                 <ul class="flex flex-col gap-1.5">
@@ -298,9 +308,10 @@ onBeforeUnmount(unregister);
                 </ul>
               </section>
             </div>
+            <button v-if="c.statuses.length" type="button" class="mx-2 mb-2 flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-muted hover:bg-hover hover:text-text" :aria-label="t('boards.board.newCardIn', { name: c.name })" @click="newCard(c.id)"><Plus :size="15" aria-hidden="true" />{{ t("boards.board.newCard") }}</button>
           </section>
         </div>
-        <aside v-if="opened" class="absolute inset-0 z-10 bg-bg @3xl:static @3xl:w-[420px] @3xl:shrink-0 @3xl:border-l @3xl:border-line" @keydown.esc="openCard(null)">
+        <aside v-if="opened" class="absolute inset-0 z-10 bg-bg @3xl:static @3xl:mb-2 @3xl:mr-2 @3xl:w-[420px] @3xl:shrink-0 @3xl:overflow-hidden @3xl:rounded-[14px] @3xl:border @3xl:border-line @3xl:bg-raised" @keydown.esc="openCard(null)">
           <CardPanel :key="opened.id" ref="panel" :ctx="ctx" :summary="opened" :can="can" :fixed-labels="account?.tool === 'trello'" @close="openCard(null)" @open="openCard" />
         </aside>
       </div>

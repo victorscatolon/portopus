@@ -102,7 +102,7 @@ const good = (r: SnippetResult) => r.error === null && r.exitCode === 0;
       <ul class="flex flex-col gap-2">
         <li v-for="h in targets" :key="h.id" class="rounded-md border border-line bg-raised">
           <p class="flex h-[30px] items-center gap-2 px-2.5">
-            <template v-if="results.get(h.id)"><CircleCheck v-if="good(results.get(h.id)!)" :size="14" class="text-accent" aria-hidden="true" /><CircleX v-else :size="14" class="text-danger" aria-hidden="true" /></template>
+            <template v-if="results.get(h.id)"><CircleCheck v-if="good(results.get(h.id)!)" :size="14" class="text-live" aria-hidden="true" /><CircleX v-else :size="14" class="text-danger" aria-hidden="true" /></template>
             <UiSpinner v-else-if="busy" />
             <span class="flex-1 truncate font-semibold">{{ h.name }}</span>
             <span class="text-xs text-muted">{{ !results.get(h.id) ? t(busy ? "snippet.running" : "snippet.noAnswer") : results.get(h.id)!.error ? t("snippet.failed") : t("snippet.exit", { code: results.get(h.id)!.exitCode ?? "?" }) }}</span>

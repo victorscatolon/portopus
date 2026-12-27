@@ -37,18 +37,18 @@ function openMention(account: ForgeAccount, m: ForgeMention) {
 </script>
 <template>
   <AccountState v-for="x in troubled" :key="x.account.id" :account="x.account" :error="x.error" :at="forge.loadedAt(x.account.id)" :busy="forge.busy" @retry="forge.ask(x.account.id, false)" />
-  <p v-for="a in partial" :key="a.id" role="status" class="mb-3 rounded-md bg-panel px-3 py-2 text-muted">{{ t("forge.inbox.noMentions", { name: a.name }) }}</p>
-  <p v-for="a in expiring" :key="a.id" role="status" class="mb-3 flex flex-wrap items-center gap-x-2 rounded-md bg-panel px-3 py-2"><span class="font-semibold">{{ t("forge.renew.of", { name: a.name }) }}</span><TokenRenew :account="a" /></p>
+  <p v-for="a in partial" :key="a.id" role="status" class="mb-3 rounded-md border border-line bg-raised px-3 py-2 text-muted">{{ t("forge.inbox.noMentions", { name: a.name }) }}</p>
+  <p v-for="a in expiring" :key="a.id" role="status" class="mb-3 flex flex-wrap items-center gap-x-2 rounded-md border border-line bg-raised px-3 py-2"><span class="font-semibold">{{ t("forge.renew.of", { name: a.name }) }}</span><TokenRenew :account="a" /></p>
   <ViewSection v-for="g in groups" :key="g.group" :title="t(`forge.group.${g.group}`)" :body="t(`forge.group.${g.group}Body`)">
-    <ul class="border-t border-line"><PullRow v-for="i in g.items" :key="`${i.accountId} ${i.pull.reference.project} ${i.pull.reference.number}`" :pull="i.pull" :account="byId.get(i.accountId)!" :named="accounts.length > 1" /></ul>
+    <ul class="list-card"><PullRow v-for="i in g.items" :key="`${i.accountId} ${i.pull.reference.project} ${i.pull.reference.number}`" :pull="i.pull" :account="byId.get(i.accountId)!" :named="accounts.length > 1" /></ul>
   </ViewSection>
   <ViewSection v-if="mentions.length" :title="t('forge.group.mentions')" :body="t('forge.group.mentionsBody')">
-    <ul class="border-t border-line">
-      <li v-for="{ account, m } in mentions" :key="`${account.id} ${m.id}`" class="border-b border-line">
-        <button type="button" class="flex w-full items-start gap-3 rounded-sm px-1.5 py-2 text-left hover:bg-hover focus-visible:-outline-offset-2" @click="openMention(account, m)">
-          <component :is="m.target === 'issue' ? CircleDot : MessageSquare" :size="14" class="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-          <span class="min-w-0 flex-1"><span class="block truncate font-semibold">{{ m.title }}</span><span class="block truncate text-xs text-muted"><template v-if="accounts.length > 1">{{ account.name }} · </template><span class="font-mono">{{ m.project }}{{ m.number === null ? "" : m.target === "pull" ? numberOf(account.kind, m.number) : `#${m.number}` }}</span> · {{ m.author.name || m.author.username }}</span></span>
-          <span class="w-20 shrink-0 text-right text-xs text-muted">{{ timeAgo(m.createdAt) }}</span>
+    <ul class="list-card">
+      <li v-for="{ account, m } in mentions" :key="`${account.id} ${m.id}`">
+        <button type="button" class="list-line group" @click="openMention(account, m)">
+          <component :is="m.target === 'issue' ? CircleDot : MessageSquare" :size="16" class="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+          <span class="min-w-0 flex-1"><span class="block text-base [overflow-wrap:anywhere]"><span class="mr-1.5 text-muted">{{ m.project }}</span><span class="font-semibold group-hover:text-accent">{{ m.title }}</span></span><span class="mt-0.5 block truncate text-xs text-muted"><template v-if="accounts.length > 1">{{ account.name }} · </template><template v-if="m.number !== null">{{ m.target === "pull" ? numberOf(account.kind, m.number) : `#${m.number}` }} · </template>{{ m.author.name || m.author.username }}</span></span>
+          <span class="mt-0.5 w-20 shrink-0 text-right text-xs text-muted">{{ timeAgo(m.createdAt) }}</span>
         </button>
       </li>
     </ul>

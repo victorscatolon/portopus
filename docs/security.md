@@ -23,6 +23,9 @@ This describes what the code does today, including what it does not protect. To 
 - The recovery kit is a second way to open the data key. It is shown once, when the vault is created. Using it sets a new
   password and replaces the kit. **Without the password, the kit or keychain unlocking, the data cannot be recovered.**
 - Unlocking through the system keychain is optional: the keychain keeps a random key that opens the data key.
+- "Don't ask for the password on this computer" goes further, and is off by default: the app opens the vault through the keychain
+  by itself, and does not lock when idle. The choice is kept on the device and never synced. Locking by hand lasts until the
+  app is opened again. Android does not have it: there the key always asks for the fingerprint or face.
 - The vault locks after 15 minutes without activity by default; time suspended counts. The value is configurable, and 0 turns
   it off.
 - Query history is encrypted, limited to the last 5,000 items and never synced.
@@ -196,7 +199,8 @@ The format and what the provider can learn are in [sync-protocol.md](sync-protoc
 ## Limitations
 
 - **An unlocked vault is open.** A process running as the user can read the app's memory or drive its interface. With
-  keychain unlocking on, the vault is only as safe as the system session.
+  keychain unlocking on, the vault is only as safe as the system session. If the password is never asked for, that is the only
+  protection left.
 - **Locking does not disconnect.** It wipes the data key and hides the interface. Open terminals, database sessions, tunnels
   and transfers go on, and their credentials may still be in memory for reconnecting.
 - **A secret in a shell is out of the vault.** It may stay on the screen, in the shell's own history and, while a command runs, in

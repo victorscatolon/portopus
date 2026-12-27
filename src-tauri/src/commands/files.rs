@@ -6,6 +6,7 @@ use crate::external::open_in_editor;
 use crate::state::lock;
 use portopus_core::Result;
 use portopus_core::files::*;
+use portopus_core::model::Program;
 #[cfg(desktop)]
 use std::path::PathBuf;
 use tauri::ipc::Channel;
@@ -97,6 +98,15 @@ pub async fn file_edit_external(app: App<'_>, target: FileRef) -> Result<()> {
         }
     };
     blocking(move || open_in_editor(&path, editor.as_deref())).await
+}
+
+/// Text editors found on this computer.
+#[tauri::command]
+pub async fn file_editors() -> Result<Vec<Program>> {
+    #[cfg(desktop)]
+    return blocking(|| Ok(crate::external::installed_editors())).await;
+    #[cfg(mobile)]
+    Ok(Vec::new())
 }
 
 #[tauri::command]

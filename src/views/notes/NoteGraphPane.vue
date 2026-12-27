@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
         </div>
       </template>
     </div>
-    <aside v-if="filters" class="w-[min(260px,50%)] shrink-0 space-y-3 overflow-y-auto border-l border-line bg-panel p-3" :aria-label="t('notes.canvas.graph.filters')">
+    <aside v-if="filters" class="w-[min(260px,50%)] side-card mr-2! shrink-0 space-y-3 overflow-y-auto p-3.5" :aria-label="t('notes.canvas.graph.filters')">
       <UiField v-slot="{ id, describedby }" :label="t('notes.canvas.graph.query')" :hint="t('notes.canvas.graph.queryHint')"><input :id="id" ref="query" v-model="options.query" type="text" class="field" spellcheck="false" :aria-describedby="describedby" /></UiField>
       <UiField v-if="pane.noteId" v-slot="{ id }" :label="`${t('notes.canvas.graph.depth')}: ${options.depth}`"><input :id="id" v-model.number="options.depth" type="range" min="1" max="5" step="1" class="w-full accent-accent" /></UiField>
       <div class="flex flex-col gap-2">

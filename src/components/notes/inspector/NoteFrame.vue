@@ -29,14 +29,14 @@ async function resolve(keep: "mine" | "theirs") {
 <template>
   <div class="absolute inset-0 flex min-w-0">
     <div class="flex min-w-0 flex-1 flex-col">
-      <div v-if="status === 'conflict'" role="alert" class="flex shrink-0 flex-wrap items-center gap-2 border-b border-line bg-danger-soft px-3 py-1.5">
+      <div v-if="status === 'conflict'" role="alert" class="strip mt-0! mb-2 flex-wrap border-transparent bg-danger-soft">
         <TriangleAlert :size="15" class="shrink-0 text-danger" aria-hidden="true" />
         <span class="min-w-48 flex-1">{{ $t("notes.shell.pane.conflict") }}</span>
         <button type="button" class="btn" @click="comparing = true">{{ $t("notes.shell.pane.compare") }}</button>
         <button type="button" class="btn" @click="resolve('theirs')">{{ $t("notes.shell.pane.useTheirs") }}</button>
         <button type="button" class="btn" @click="resolve('mine')">{{ $t("notes.shell.pane.keepMine") }}</button>
       </div>
-      <div v-else-if="error && !loadFailed" role="alert" class="flex shrink-0 items-center gap-2 border-b border-line bg-danger-soft px-3 py-1.5">
+      <div v-else-if="error && !loadFailed" role="alert" class="strip mt-0! mb-2 border-transparent bg-danger-soft">
         <TriangleAlert :size="15" class="shrink-0 text-danger" aria-hidden="true" />
         <span class="min-w-0 flex-1">{{ $t("notes.shell.pane.error") }} <span class="text-muted">{{ $t(`errors.${error.code}.title`) }}</span></span>
         <button type="button" class="btn" @click="doc.flush()">{{ $t("common.retry") }}</button>
@@ -48,7 +48,7 @@ async function resolve(keep: "mine" | "theirs") {
     </div>
     <NoteInspector v-if="inspector && meta" :leaf-id="leafId" :doc="doc" :visible="visible" />
     <UiDialog v-if="comparing && theirs !== null" :title="$t('notes.shell.pane.compare')" :description="$t('notes.shell.pane.conflict')" :width="1000" @close="comparing = false">
-      <div class="h-[56vh] overflow-y-auto rounded-md border border-line">
+      <div class="h-[56vh] overflow-y-auto rounded-[14px] border border-line">
         <TextDiff split :old="theirs" :now="body" :old-label="$t('notes.shell.pane.theirs')" :now-label="$t('notes.shell.pane.mine')" />
       </div>
       <template #footer>

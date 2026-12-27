@@ -56,11 +56,15 @@ export default {
   role: { label: "Relação comigo", author: "Criados por mim", reviewer: "Para eu revisar", assignee: "Atribuídos a mim", any: "Todos" },
   state: { label: "Estado", open: "Abertos", merged: "Com merge", closed: "Fechados" },
   is: { open: "Aberto", merged: "Com merge", closed: "Fechado" },
-  pull: { draft: "Rascunho", conflicts: "Conflitos", comments: "Comentários", search: "Buscar pelo título", project: "grupo/projeto", none: "Nada encontrado", noneBody: "Tente outro filtro.", more: "Mostrar mais" },
+  pull: { opened: "aberto {when} por {name}", review: { approved: "Aprovado", changes: "Pediram mudanças", required: "Falta revisão" }, draft: "Rascunho", conflicts: "Conflitos", comments: "Comentários", search: "Buscar pelo título", project: "grupo/projeto", none: "Nada encontrado", noneBody: "Tente outro filtro.", more: "Mostrar mais" },
   run: { pending: "Esperando", running: "Rodando", success: "Passou", failed: "Falhou", canceled: "Cancelada", skipped: "Pulada", manual: "Manual" },
   review: { pending: "não revisou", commented: "comentou", approved: "aprovou", changesRequested: "pediu mudanças" },
   detail: {
     parts: "Partes", talk: "Conversa", changes: "Alterações", pipeline: "Pipeline", history: "Mostrar atividade", noBody: "Sem descrição.", discard: "Descartar o texto que você não enviou?", discardConfirm: "Descartar", approvalsLeft: "Falta {n} aprovação | Faltam {n} aprovações", approved: "Aprovado",
+    openedAt: "abriu {when}", commentedAt: "comentou {when}", author: "Autor", status: "Situação do merge", noApproval: "Nenhuma aprovação exigida", seePipeline: "Ver a pipeline",
+    into: { open: "{author} quer fazer merge em {target} a partir de {source}", merged: "{author} · em {target} a partir de {source}", closed: "{author} queria fazer merge em {target} a partir de {source}" },
+    checks: { pending: "A pipeline está esperando", running: "A pipeline está rodando", success: "A pipeline passou", failed: "A pipeline falhou", canceled: "A pipeline foi cancelada", skipped: "A pipeline foi pulada", manual: "A pipeline espera um job manual" },
+    conflicts: "Há conflitos com {branch}", checking: "Verificando conflitos com {branch}", noConflicts: "Sem conflitos com {branch}", openThreads: "{n} conversa aberta | {n} conversas abertas",
     mergeable: "Pronto para merge", blocked: "Ainda não pode receber merge: {why}",
   },
   blocker: {
@@ -89,7 +93,7 @@ export default {
   },
   issueRole: { assignee: "Atribuídas a mim", author: "Criadas por mim", any: "Todas" },
   issueState: { open: "Abertas", closed: "Fechadas" },
-  issue: { open: "Aberta", closed: "Fechada", close: "Fechar issue", reopen: "Reabrir issue", assignees: "Responsáveis", nobody: "Ninguém", labels: "Etiquetas", noLabels: "Nenhuma" },
+  issue: { opened: "abriu esta issue {when}", openedBy: "aberta {when} por {name}", open: "Aberta", closed: "Fechada", close: "Fechar issue", reopen: "Reabrir issue", assignees: "Responsáveis", nobody: "Ninguém", labels: "Etiquetas", noLabels: "Nenhuma" },
   project: {
     search: "Buscar projetos", none: "Nenhum projeto com esse nome entre os que você segue ou participa.", starred: "Com estrela", back: "Voltar aos projetos", parts: "Partes do projeto", pulls: "Pull requests", issues: "Issues", pipelines: "Pipelines", branches: "Branches",
     allPipelines: "Todas as pipelines", noPipelines: "Este projeto ainda não rodou nenhuma pipeline.",

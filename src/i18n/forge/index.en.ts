@@ -56,11 +56,15 @@ export default {
   role: { label: "Relation with me", author: "Written by me", reviewer: "For me to review", assignee: "Assigned to me", any: "All" },
   state: { label: "State", open: "Open", merged: "Merged", closed: "Closed" },
   is: { open: "Open", merged: "Merged", closed: "Closed" },
-  pull: { draft: "Draft", conflicts: "Conflicts", comments: "Comments", search: "Search by title", project: "group/project", none: "Nothing found", noneBody: "Try another filter.", more: "Show more" },
+  pull: { opened: "opened {when} by {name}", review: { approved: "Approved", changes: "Changes requested", required: "Review required" }, draft: "Draft", conflicts: "Conflicts", comments: "Comments", search: "Search by title", project: "group/project", none: "Nothing found", noneBody: "Try another filter.", more: "Show more" },
   run: { pending: "Waiting", running: "Running", success: "Passed", failed: "Failed", canceled: "Canceled", skipped: "Skipped", manual: "Manual" },
   review: { pending: "not reviewed", commented: "commented", approved: "approved", changesRequested: "requested changes" },
   detail: {
     parts: "Parts", talk: "Conversation", changes: "Changes", pipeline: "Pipeline", history: "Show activity", noBody: "No description.", discard: "Discard the text you did not send?", discardConfirm: "Discard", approvalsLeft: "{n} approval missing | {n} approvals missing", approved: "Approved",
+    openedAt: "opened {when}", commentedAt: "commented {when}", author: "Author", status: "Merge status", noApproval: "No approval required", seePipeline: "See the pipeline",
+    into: { open: "{author} wants to merge into {target} from {source}", merged: "{author} · into {target} from {source}", closed: "{author} wanted to merge into {target} from {source}" },
+    checks: { pending: "The pipeline is waiting", running: "The pipeline is running", success: "The pipeline passed", failed: "The pipeline failed", canceled: "The pipeline was canceled", skipped: "The pipeline was skipped", manual: "The pipeline waits for a manual job" },
+    conflicts: "There are conflicts with {branch}", checking: "Checking for conflicts with {branch}", noConflicts: "No conflicts with {branch}", openThreads: "{n} open conversation | {n} open conversations",
     mergeable: "Ready to merge", blocked: "Cannot be merged yet: {why}",
   },
   blocker: {
@@ -89,7 +93,7 @@ export default {
   },
   issueRole: { assignee: "Assigned to me", author: "Written by me", any: "All" },
   issueState: { open: "Open", closed: "Closed" },
-  issue: { open: "Open", closed: "Closed", close: "Close issue", reopen: "Reopen issue", assignees: "Assignees", nobody: "Nobody", labels: "Labels", noLabels: "None" },
+  issue: { opened: "opened this issue {when}", openedBy: "opened {when} by {name}", open: "Open", closed: "Closed", close: "Close issue", reopen: "Reopen issue", assignees: "Assignees", nobody: "Nobody", labels: "Labels", noLabels: "None" },
   project: {
     search: "Search projects", none: "No project with this name among the ones you follow or take part in.", starred: "Starred", back: "Back to the projects", parts: "Parts of the project", pulls: "Pull requests", issues: "Issues", pipelines: "Pipelines", branches: "Branches",
     allPipelines: "All pipelines", noPipelines: "This project has not run a pipeline yet.",

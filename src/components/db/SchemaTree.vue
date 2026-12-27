@@ -155,11 +155,11 @@ function onKey(e: KeyboardEvent, i: Item) {
 </script>
 <template>
   <div class="flex h-full flex-col">
-    <div class="flex items-center gap-1 p-1.5">
+    <div class="flex items-center gap-1 px-2 py-1.5">
       <input v-model="filter" type="text" class="field h-6 text-xs" :placeholder="t('tree.filter')" :aria-label="t('tree.filter')" spellcheck="false" @keydown.esc="filter = ''" />
       <IconButton :icon="RefreshCw" :size="13" :label="t('files.refresh')" @click="refresh" />
     </div>
-    <div ref="tree" role="tree" :aria-label="t('tree.label')" class="min-h-0 flex-1 overflow-auto px-1 pb-3">
+    <div ref="tree" role="tree" :aria-label="t('tree.label')" class="min-h-0 flex-1 overflow-auto px-1.5 pb-3">
       <template v-for="l in lines" :key="l.type === 'item' ? l.item.key : `${l.type}:${l.key}`">
         <UiContextMenu v-if="l.type === 'item'" :items="menuFor(l.item)">
           <div
@@ -178,7 +178,7 @@ function onKey(e: KeyboardEvent, i: Item) {
               <UiSpinner v-if="branches.get(l.item.key)?.loading" :size="11" />
               <ChevronRight v-else-if="l.item.node.hasChildren" :size="12" class="text-faint transition-transform" :class="open.has(l.item.key) && 'rotate-90'" aria-hidden="true" />
             </span>
-            <component :is="ICONS[l.item.node.kind]" :size="13" :stroke-width="1.75" class="shrink-0" :class="isTable(l.item) ? 'text-accent' : 'text-faint'" aria-hidden="true" />
+            <component :is="ICONS[l.item.node.kind]" :size="13" :stroke-width="1.75" class="shrink-0" :class="isTable(l.item) ? 'text-muted' : 'text-faint'" aria-hidden="true" />
             <span class="shrink-0" :class="FOLDERS.has(l.item.node.kind) && 'text-muted'">{{ labelOf(l.item.node) }}</span>
             <span v-if="l.item.node.detail" class="truncate pl-1 font-mono text-2xs text-faint" :title="l.item.node.detail">{{ l.item.node.detail }}</span>
           </div>

@@ -337,6 +337,7 @@ pub async fn lock_if_idle(state: &AppState) {
         let idle = now_ms().saturating_sub(state.last_touch.load(Ordering::Relaxed));
         if p.lock_after_minutes > 0
             && idle >= u64::from(p.lock_after_minutes) * 60_000
+            && !state.store.auto_unlock().await.unwrap_or(false)
             && !state.mcp.keeps_unlocked().await
         {
             state.store.lock();

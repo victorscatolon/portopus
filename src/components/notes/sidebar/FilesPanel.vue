@@ -364,7 +364,7 @@ const icon = (row: TreeRow) =>
             :aria-level="row.depth + 1"
             :aria-selected="selection.has(row.key)"
             :aria-expanded="row.type === 'folder' ? row.open : undefined"
-            class="absolute inset-x-0 flex h-[26px] touch:h-10 items-center gap-1.5 rounded-sm pr-1.5"
+            class="absolute inset-x-0 flex h-[26px] touch:h-10 items-center gap-1.5 rounded-[9px] pr-1.5"
             :class="[
               treeDrag.over && treeDrag.over === folderOf(row) ? 'bg-accent-soft' : selection.has(row.key) ? 'bg-hover' : 'hover:bg-hover',
               row.key === activeKey && 'font-semibold',

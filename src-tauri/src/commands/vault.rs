@@ -49,6 +49,11 @@ pub async fn vault_set_keychain(app: App<'_>, enabled: bool) -> Result<()> {
 }
 
 #[tauri::command]
+pub async fn vault_set_auto_unlock(app: App<'_>, enabled: bool) -> Result<()> {
+    app.store.set_auto_unlock(enabled).await
+}
+
+#[tauri::command]
 pub fn vault_touch(app: App<'_>) {
     app.touch();
 }

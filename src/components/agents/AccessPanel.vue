@@ -62,17 +62,17 @@ const setNew = (value: boolean) => mcp.save({ ...(mcp.config ?? props.config), n
     <UiSwitch v-if="area === 'dashboards'" class="mb-4 max-w-[760px]" :model-value="config.newDashboards" :label="t('agents.newDashboards')" :hint="t('agents.newDashboardsHint')" @update:model-value="setNew" />
     <UiEmpty v-if="!items.length" small :icon="AREA_ICONS[area]" :title="t(`agents.emptyArea.${area}`)" />
     <template v-else>
-      <div class="flex flex-wrap items-center gap-3 border-b border-line py-2">
+      <div class="mb-2.5 flex flex-wrap items-center gap-3 pr-3.5">
         <UiSearch v-model="search" :label="t('agents.search', { area: t(`agents.area.${area}`).toLowerCase() })" />
         <div v-if="shown.length > 1" class="ml-auto flex items-center gap-2"><span class="text-xs text-muted">{{ t("agents.all") }}</span><AccessChoice :model-value="common" :area="area" :label="t('agents.access.of', { name: t('agents.all') })" @update:model-value="set(shown, $event)" /></div>
       </div>
       <p v-if="!shown.length" class="py-5 text-center text-muted" role="status">{{ t("agents.noMatch") }}</p>
-      <ul v-else>
-        <li v-for="i in shown" :key="i.id" class="flex min-h-9 items-center gap-2.5 border-b border-line py-1">
-          <component :is="AREA_ICONS[area]" :size="15" class="shrink-0 text-faint" aria-hidden="true" />
+      <ul v-else class="list-card">
+        <li v-for="i in shown" :key="i.id" class="gap-3! py-2 pl-3.5 @max-lg:flex-wrap">
+          <span class="list-icon"><component :is="AREA_ICONS[area]" :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
           <div class="min-w-0 flex-1">
-            <p class="flex min-w-0 items-center gap-2"><span class="min-w-0 truncate font-medium">{{ i.name }}</span><EnvBadge :env="i.env" /></p>
-            <p v-if="i.detail || i.readOnly" class="truncate text-xs text-faint"><span class="font-mono">{{ i.detail }}</span><template v-if="i.readOnly">{{ i.detail ? " · " : "" }}{{ t("agents.readOnlyConnection") }}</template></p>
+            <p class="flex min-w-0 items-center gap-2"><span class="min-w-0 truncate font-semibold">{{ i.name }}</span><EnvBadge :env="i.env" /></p>
+            <p v-if="i.detail || i.readOnly" class="truncate text-xs text-muted"><span class="font-mono">{{ i.detail }}</span><template v-if="i.readOnly">{{ i.detail ? " · " : "" }}{{ t("agents.readOnlyConnection") }}</template></p>
           </div>
           <AccessChoice :model-value="accessOf(area, i.id)" :area="area" :read-only="i.readOnly" :label="t('agents.access.of', { name: i.name })" @update:model-value="set([i], $event)" />
         </li>

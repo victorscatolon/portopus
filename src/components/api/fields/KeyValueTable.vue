@@ -113,7 +113,7 @@ const COLUMNS = computed(() => (props.fixed ? "minmax(90px,1fr) minmax(120px,2fr
       <textarea :value="bulk" class="field font-mono text-xs leading-relaxed" :rows="Math.min(16, Math.max(6, bulk.split('\n').length + 1))" spellcheck="false" autocomplete="off" :aria-label="label" :placeholder="t('api.pane.table.bulkHint')" @input="onBulk(($event.target as HTMLTextAreaElement).value)" />
       <p class="mt-1 text-xs text-faint">{{ t("api.pane.table.bulkHelp") }}</p>
     </div>
-    <div v-else role="table" :aria-label="label" class="border-y border-line">
+    <div v-else role="table" :aria-label="label" class="mx-3 overflow-hidden rounded-md border border-line">
       <div role="row" class="sr-only"><span v-if="!fixed" role="columnheader">{{ t("api.pane.table.enabled") }}</span><span v-for="c in (['key', 'value', 'description'] as const)" :key="c" role="columnheader">{{ t(`api.pane.table.${c}`) }}</span></div>
       <div
         v-for="(row, i) in rows"

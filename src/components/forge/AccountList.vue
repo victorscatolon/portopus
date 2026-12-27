@@ -18,11 +18,11 @@ const stateOf = (a: ForgeAccount) => {
 };
 </script>
 <template>
-  <ul class="border-t border-line">
-    <li v-for="a in accounts" :key="a.id" class="flex items-center gap-3 border-b border-line py-2">
-      <component :is="KIND_ICONS[a.kind]" :size="18" :stroke-width="1.5" class="shrink-0 text-muted" aria-hidden="true" />
+  <ul class="list-card">
+    <li v-for="a in accounts" :key="a.id" class="gap-3! py-2.5 pl-3.5">
+      <span class="list-icon"><component :is="KIND_ICONS[a.kind]" :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
       <div class="min-w-0 flex-1">
-        <p class="flex items-baseline gap-2"><span class="truncate font-semibold">{{ a.name }}</span><span class="shrink-0 text-xs text-muted">{{ KIND_NAMES[a.kind] }}</span></p>
+        <p class="flex items-baseline gap-2"><span class="truncate text-base font-semibold">{{ a.name }}</span><span class="shrink-0 text-xs text-muted">{{ KIND_NAMES[a.kind] }}</span></p>
         <p class="truncate font-mono text-xs text-muted">{{ a.url }}</p>
       </div>
       <span class="flex shrink-0 flex-col items-end text-xs"><span :class="stateOf(a) === 'refused' || stateOf(a) === 'failed' ? 'text-danger' : 'text-muted'">{{ t(`forge.health.${stateOf(a)}`) }}</span><TokenRenew :account="a" /></span>

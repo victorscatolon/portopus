@@ -118,7 +118,7 @@ onMounted(async () => {
     await saveSession().catch(() => undefined);
     return true;
   });
-  await vault.refresh();
+  await vault.open();
 });
 onBeforeUnmount(() => {
   off?.();

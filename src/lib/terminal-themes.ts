@@ -4,12 +4,12 @@ import { PALETTES } from "./terminal-palettes";
 import { appTheme } from "@/lib/app-themes";
 
 const dark: ITheme = {
-  background: "#0f1516",
+  background: "#17212b",
   foreground: "#dbe4e4",
-  cursor: "#4dbdab",
-  cursorAccent: "#0f1516",
-  selectionBackground: "#2b5a54",
-  black: "#1f2a2c",
+  cursor: "#ff6f4f",
+  cursorAccent: "#17212b",
+  selectionBackground: "#3f5163",
+  black: "#2a3844",
   red: "#ee7f76",
   green: "#8fc77f",
   yellow: "#e2b45c",
@@ -27,12 +27,12 @@ const dark: ITheme = {
   brightWhite: "#f1f6f6",
 };
 const light: ITheme = {
-  background: "#f5f8f8",
-  foreground: "#152022",
-  cursor: "#0a6e61",
-  cursorAccent: "#f5f8f8",
-  selectionBackground: "#bcdcd6",
-  black: "#152022",
+  background: "#fafbfa",
+  foreground: "#17212b",
+  cursor: "#c2391b",
+  cursorAccent: "#fafbfa",
+  selectionBackground: "#ffd3c7",
+  black: "#17212b",
   red: "#b0261f",
   green: "#2f6b22",
   yellow: "#7a5200",

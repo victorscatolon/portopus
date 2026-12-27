@@ -196,10 +196,10 @@ defineExpose({ focus: () => address.value?.focus(), find: () => response.value?.
     <UiError v-else-if="s.error" :error="s.error" @retry="tab.load()" />
     <template v-else>
       <AddressBar ref="address" v-model="request" :variables="variables" :busy="busy" :cancelling="tab.sending.state.cancelling" :dirty="tab.dirty.value || s.requestId === null" :saving="s.saving" :menu="menu" @send="send()" @cancel="cancel" @save="emit('save')" />
-      <div v-if="s.conflict" role="alert" class="flex shrink-0 items-center gap-2 border-t border-line bg-danger-soft px-3 py-1 text-xs"><span class="min-w-0 flex-1">{{ t("api.pane.conflict.notice") }}</span><button type="button" class="btn h-[22px]! px-2! text-xs" @click="emit('conflict')">{{ t("api.pane.conflict.review") }}</button></div>
-      <div ref="box" class="flex min-h-0 flex-1 border-t border-line" :class="beside ? 'flex-row' : 'flex-col'">
+      <div v-if="s.conflict" role="alert" class="strip mb-1 mt-1! border-danger! bg-danger-soft! text-xs"><span class="min-w-0 flex-1">{{ t("api.pane.conflict.notice") }}</span><button type="button" class="btn h-[22px]! px-2! text-xs" @click="emit('conflict')">{{ t("api.pane.conflict.review") }}</button></div>
+      <div ref="box" class="flex min-h-0 flex-1" :class="beside ? 'flex-row' : 'flex-col'">
         <section class="flex min-h-0 min-w-0 flex-col" :style="{ flex: `${ratio} 1 0` }" :aria-label="t('api.pane.request.title')">
-          <div class="flex h-[32px] shrink-0 items-center border-b border-line px-2"><SegmentedTabs v-model="section" :items="sections" :label="t('api.pane.request.sections')" :panel="`${id}-section`" /></div>
+          <div class="flex h-9 shrink-0 items-center px-2"><SegmentedTabs v-model="section" :items="sections" :label="t('api.pane.request.sections')" :panel="`${id}-section`" /></div>
           <div :id="`${id}-section`" role="tabpanel" class="min-h-0 flex-1">
             <ParamsPanel v-if="section === 'params'" v-model="request" :variables="variables" />
             <div v-else-if="section === 'auth'" class="h-full overflow-y-auto"><AuthEditor v-model="request.auth" :variables="variables" :inherited="inherited" can-get-token :getting-token="tokenOp !== null" :device-code="deviceCode" @get-token="getToken" @cancel-token="cancelToken" /></div>

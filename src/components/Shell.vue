@@ -110,12 +110,12 @@ onMounted(() => addEventListener("keydown", onKey, { capture: true }));
 onBeforeUnmount(() => removeEventListener("keydown", onKey, { capture: true }));
 </script>
 <template>
-  <div class="grid h-full" :class="compact ? 'grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]' : 'grid-cols-[44px_auto_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto]'">
+  <div class="grid h-full" :class="compact ? 'grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]' : 'grid-cols-[56px_auto_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] bg-panel'">
     <div v-if="compact && ui.drawer" class="fixed inset-0 z-40 bg-scrim" data-test="drawer-scrim" @click="ui.drawer = false" />
     <!-- Beside the content, its parts are cells of the grid; on a narrow screen it comes over everything. -->
     <div
       v-show="!compact || ui.drawer"
-      :class="compact ? 'fixed inset-y-0 left-0 z-40 grid w-[min(88vw,360px)] grid-cols-[48px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] bg-panel shadow-pop' : 'contents'"
+      :class="compact ? 'fixed inset-y-0 left-0 z-40 grid w-[min(88vw,360px)] grid-cols-[56px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] bg-panel shadow-pop' : 'contents'"
       data-test="drawer"
     >
       <NavRail />
@@ -124,11 +124,12 @@ onBeforeUnmount(() => removeEventListener("keydown", onKey, { capture: true }));
       <NotesSidebar v-if="vault.ready && ui.sidebarMode === 'notes'" v-show="ui.sidebarOpen" class="col-start-2 row-start-1" />
       <StatusBar :class="compact ? 'col-span-2' : 'col-span-3 row-start-2'" />
     </div>
-    <div class="flex min-h-0" :class="[!compact && 'col-start-3 row-start-1', !compact && prefs.value.verticalTabs ? 'flex-row' : 'flex-col']">
+    <div class="flex min-h-0" :class="[!compact && 'col-start-3 row-start-1 pr-2', !compact && prefs.value.verticalTabs ? 'flex-row' : 'flex-col']">
       <CompactBar v-if="compact" />
       <TabBar v-else :vertical="prefs.value.verticalTabs" />
-      <div class="flex min-h-0 min-w-0 flex-1 flex-col">
-        <PaneArea />
+      <!-- The work is a sheet over the window, as the screens of portopus.dev; the transfers are another. -->
+      <div class="flex min-h-0 min-w-0 flex-1 flex-col" :class="!compact && ['gap-2', prefs.value.verticalTabs && 'mt-2']">
+        <div class="flex min-h-0 flex-1 flex-col" :class="!compact && 'overflow-hidden rounded-lg border border-line bg-bg'"><PaneArea /></div>
         <TransferDock v-if="ui.dockOpen" />
       </div>
     </div>

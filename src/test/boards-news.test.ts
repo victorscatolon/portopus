@@ -55,7 +55,7 @@ beforeEach(() => {
   const entities = useEntities();
   Object.assign(entities.lists, boardEntities());
   entities.loaded = true;
-  useVault().status = { state: "unlocked", keychainAvailable: false, keychainEnabled: false };
+  useVault().status = { state: "unlocked", keychainAvailable: false, keychainEnabled: false, autoUnlock: false };
 });
 afterEach(() => {
   open.splice(0).forEach((close) => close());
@@ -168,7 +168,7 @@ describe("the news", () => {
     await store.refresh();
     expect(store.errorOf("ba-jira")?.code).toBe("network");
     expect(store.cards).toHaveLength(1);
-    useVault().status = { state: "locked", keychainAvailable: false, keychainEnabled: false };
+    useVault().status = { state: "locked", keychainAvailable: false, keychainEnabled: false, autoUnlock: false };
     await nextTick();
     expect([store.cards.length, store.news.length]).toEqual([0, 0]);
   });

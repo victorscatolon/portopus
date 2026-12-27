@@ -50,16 +50,22 @@ const VIEWS: Record<PaneKind, Component> = {
   service: defineAsyncComponent(() => import("@/views/observe/ServicePane.vue")),
   credentials: defineAsyncComponent(() => import("@/views/CredentialsView.vue")),
   identities: defineAsyncComponent(() => import("@/views/IdentitiesView.vue")),
+  tools: defineAsyncComponent(() => import("@/views/ToolsView.vue")),
   agents: defineAsyncComponent(() => import("@/views/AgentsView.vue")),
   sync: defineAsyncComponent(() => import("@/views/SyncView.vue")),
   settings: defineAsyncComponent(() => import("@/views/SettingsView.vue")),
 };
 const vault = useVault();
-/** These show content of the vault; `NotePane` takes care of the texts. */
-const shown = computed(() => vault.ready || !["noteGraph", "noteFile", "apis", "api", "apiRun", "containers", "agents", "dashboard", "board", "card", "explore", "service", "git", "pull", "issue"].includes(props.leaf.pane.kind));
+/** These show content of the vault, or what was typed in a tool; `NotePane` takes care of the texts. */
+const shown = computed(() => vault.ready || !["noteGraph", "noteFile", "apis", "api", "apiRun", "containers", "agents", "dashboard", "board", "card", "explore", "service", "git", "pull", "issue", "tools"].includes(props.leaf.pane.kind));
 /** Only one pane fits: the others of the tab are one tap away. */
 const others = computed(() => (compact.value ? leaves(tabs.tabs.find((x) => leaves(x.root).some((l) => l.id === props.leaf.id))?.root ?? tabs.active.root) : []));
 const at = computed(() => others.value.findIndex((l) => l.id === props.leaf.id));
+/** These say their title in the page. */
+const HEADED = new Set<PaneKind>(["terminals", "apis", "containers", "git", "pull", "issue", "boards", "dashboards", "service", "agents", "credentials", "identities", "tools", "snippets", "tunnels", "sync", "settings"]);
+/** The work begins right under the header, without a divider. */
+const OPEN = new Set<PaneKind>(["database", "api", "apiRun", "board", "card", "dashboard", "explore", "note", "noteGraph", "noteFile"]);
+const headed = computed(() => HEADED.has(props.leaf.pane.kind));
 const isDeck = computed(() => props.leaf.pane.kind === "deck");
 </script>
 <template>
@@ -69,9 +75,9 @@ const isDeck = computed(() => props.leaf.pane.kind === "deck");
     @pointerdown.capture="tabs.focusLeaf(leaf.id)"
     @focusin="visible && !active && tabs.focusLeaf(leaf.id)"
   >
-    <header v-if="!isDeck" class="flex h-[30px] touch:h-10 shrink-0 items-center gap-2 border-b border-line pl-3 pr-1" :class="!active && !alone && 'text-muted'">
+    <header v-if="!isDeck" class="flex h-9 touch:h-10 shrink-0 items-center gap-2 pl-4 pr-1.5" :class="[!active && !alone && 'text-muted', !headed && !OPEN.has(leaf.pane.kind) && info.env !== 'production' && 'border-b border-line']">
       <StateDot v-if="info.hostId" :state="connections.stateOf(info.hostId)" />
-      <span v-if="!compact" class="shrink-0 font-semibold">{{ info.title }}</span>
+      <span v-if="!compact && !headed" class="shrink-0 font-semibold">{{ info.title }}</span>
       <span class="min-w-0 truncate font-mono text-xs text-muted">{{ info.subtitle }}</span>
       <EnvBadge :env="info.env" />
       <div class="min-w-0 flex-1" />
@@ -82,7 +88,7 @@ const isDeck = computed(() => props.leaf.pane.kind === "deck");
       <IconButton :icon="X" :size="14" :label="$t('tabs.closePane')" :combo="displayCombo(keymap.combos.closePane)" @click="tabs.closeLeaf(leaf.id)" />
     </header>
     <div v-if="info.env === 'production'" class="prod-strip" role="note" :aria-label="$t('env.productionNote')" />
-    <div class="relative min-h-0 flex-1">
+    <div class="relative min-h-0 flex-1" :class="(headed || OPEN.has(leaf.pane.kind)) && info.env === 'production' && 'pt-1.5'">
       <component :is="VIEWS[leaf.pane.kind]" v-if="shown" :leaf-id="leaf.id" :pane="leaf.pane" :visible="visible" :active="active && visible" />
     </div>
   </section>

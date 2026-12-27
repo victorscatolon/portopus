@@ -5,6 +5,41 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-27
+
+### Added
+
+- **Tools:** a page with a password generator, JWT viewer (with the check of HMAC signatures), URL parser, JSON formatter, Base64, URL
+  and hexadecimal encoding, hashes, UUID and ULID, and Unix time. Everything runs on the computer, nothing typed there is saved, and each
+  tool is also found by name in the command palette.
+- A preference to stop asking for the password on this computer: the vault opens with the app, through the system keychain, and does not
+  lock when idle. It is off by default and is not synced.
+- The external editor is chosen from the ones found on the computer, such as VS Code, Notepad++ or Sublime Text, or any other program.
+
+### Changed
+
+- The light and dark themes have the colours of portopus.dev, and the window is lighter: fewer dividers, the work on a sheet, and rounder
+  buttons, fields and cards. The other themes keep their colours.
+- The pages in the rail are grouped by what they are for: servers, projects, notes and tools, and access. Agents, sync and preferences stay in
+  sight at the bottom, also in a low window. Dashboards have an icon of their own, no longer close to the one of the deck.
+- The deck has new cards: the logo of a host lights up while it is connected, and files, databases and screens are icons beside the terminal.
+- The terminal, its panel and input, the file panels and the transfers follow the same look. A paused transfer no longer has the colour of a
+  running one, and the file panel in use has its path outlined.
+- Databases and APIs follow it too: the structure and the requests are a card beside the work, queries and requests are round tabs, and the
+  collections are listed like the terminals. Tabs that only choose a part of a page are neutral, so coral is left for actions. In a narrow
+  window the list of environments goes above the form, which was cut.
+- Containers follow it too: each project is a card, with the details beside it.
+- **Git is now laid out like GitHub:** the lists have the states and filters on top of the rows, with labels, checks, reviewers and comments in each one. A
+  pull request is a conversation on a line, with reviewers, assignees and labels at the side and, at the end, what is still missing to merge.
+- **Boards are now laid out like Jira:** cards show type, key, priority and person as icons, clicking a face filters by person, and a new card starts at the
+  foot of its column. An open card has its fields in "Details" and, in a tab of its own, in a column at the side. Comments come newest first, next to the
+  box to write, and the history is a tab beside them. A finished subtask has its colour again.
+- Dashboards, notes and AI agents follow the look too. Each widget is a card, and logs, errors and traces are lists under their own bar. In a note, the
+  properties, code and callouts are rounded blocks, and the links and outline are a card beside the text. What an agent can read is marked in green and what it
+  can change in coral.
+- Keys, identities, snippets, tunnels, sync and preferences follow it too, each with its title and its rows in one card. An open tunnel lights up, and the
+  preferences are in one card for each subject. The vault opens on a card of its own, with the octopus on top.
+
 ## [0.6.1] - 2026-12-26
 
 ### Fixed
@@ -204,7 +239,8 @@ The first published version.
 - Destructive database commands ask for a typed confirmation, and connections can be read-only.
 - Copied secrets are cleared from the clipboard.
 
-[Unreleased]: https://github.com/victorscatolon/portopus/compare/v0.6.1...develop
+[Unreleased]: https://github.com/victorscatolon/portopus/compare/v0.7.0...develop
+[0.7.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.7.0
 [0.6.1]: https://github.com/victorscatolon/portopus/releases/tag/v0.6.1
 [0.6.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.6.0
 [0.5.0]: https://github.com/victorscatolon/portopus/releases/tag/v0.5.0

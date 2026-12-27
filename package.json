@@ -1,7 +1,7 @@
 {
   "name": "portopus",
   "private": true,
-  "version": "0.6.1",
+  "version": "0.7.0",
   "license": "MIT",
   "homepage": "https://portopus.dev",
   "repository": {
@@ -49,6 +49,7 @@
     "@codemirror/view": "^6.44.4",
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/fredoka": "^6.0.0",
     "@lezer/common": "^1.5.7",
     "@lezer/highlight": "^1.2.5",
     "@lezer/markdown": "1.8.3",

@@ -5,6 +5,10 @@ import type { VaultStatus } from "@/ipc/bindings/VaultStatus";
 import * as ipc from "@/ipc/commands";
 import { toAppError } from "@/lib/errors";
 import { flushNoteDocs } from "@/lib/notes/doc";
+import { isAndroid } from "@/lib/platform";
+
+/** Survives a reload of the window, but not closing the app. */
+const BY_HAND = "vault-locked-by-hand";
 
 export const useVault = defineStore("vault", () => {
   const status = ref<VaultStatus | null>(null);
@@ -21,16 +25,24 @@ export const useVault = defineStore("vault", () => {
       loadError.value = toAppError(e);
     }
   }
+  /** When the app opens. If the keychain fails, the password is asked for as usual. */
+  async function open() {
+    const now = await ipc.vaultStatus().catch(() => null);
+    if (!isAndroid && now?.state === "locked" && now.autoUnlock && !sessionStorage.getItem(BY_HAND)) await ipc.vaultUnlockKeychain().catch(() => undefined);
+    await refresh();
+  }
   async function create(password: string) {
     pendingKit.value = await ipc.vaultCreate(password);
     await refresh();
   }
   async function unlock(password: string) {
     await ipc.vaultUnlock(password);
+    sessionStorage.removeItem(BY_HAND);
     await refresh();
   }
   async function unlockKeychain() {
     await ipc.vaultUnlockKeychain();
+    sessionStorage.removeItem(BY_HAND);
     await refresh();
   }
   async function recover(kit: string, password: string) {
@@ -41,10 +53,16 @@ export const useVault = defineStore("vault", () => {
     // A save that hangs does not keep the vault open: the text stays in memory until it opens again.
     await Promise.race([flushNoteDocs(), new Promise((done) => setTimeout(done, 3000))]);
     await ipc.vaultLock();
+    sessionStorage.setItem(BY_HAND, "1");
     await refresh();
   }
   async function setKeychain(enabled: boolean) {
     await ipc.vaultSetKeychain(enabled);
+    await refresh();
+  }
+
+  async function setAutoUnlock(enabled: boolean) {
+    await ipc.vaultSetAutoUnlock(enabled);
     await refresh();
   }
 
@@ -57,5 +75,5 @@ export const useVault = defineStore("vault", () => {
     void ipc.vaultTouch().catch(() => undefined);
   }
 
-  return { status, loadError, pendingKit, ready, refresh, create, unlock, unlockKeychain, recover, lock, setKeychain, touch };
+  return { status, loadError, pendingKit, ready, refresh, open, create, unlock, unlockKeychain, recover, lock, setKeychain, setAutoUnlock, touch };
 });

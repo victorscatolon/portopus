@@ -78,7 +78,7 @@ function startResize(e: PointerEvent) {
 }
 </script>
 <template>
-  <aside class="relative flex min-h-0 flex-col border-r border-line bg-panel" :style="{ width: compact ? 'auto' : `${width}px` }" :aria-label="t('notes.shell.title')">
+  <aside class="relative flex min-h-0 flex-col bg-panel" :style="{ width: compact ? 'auto' : `${width}px` }" :aria-label="t('notes.shell.title')">
     <UiEmpty v-if="notes.loaded && !notes.current" fill class="px-4!" :icon="NotebookText" :title="t('notes.shell.notebook.emptyTitle')" :body="t('notes.shell.notebook.emptyBody')">
       <button type="button" class="btn btn-primary" @click="newNotebook()"><Plus :size="14" aria-hidden="true" />{{ t("notes.shell.notebook.new") }}</button>
       <button type="button" class="btn" @click="ui.open('import', { areas: ['notes'] })"><FileInput :size="14" aria-hidden="true" />{{ t("import.action") }}</button>
@@ -93,7 +93,7 @@ function startResize(e: PointerEvent) {
           </button>
         </UiMenu>
       </div>
-      <div ref="strip" role="tablist" class="mb-1.5 flex border-b border-line px-1.5" :aria-label="t('notes.shell.title')" @keydown.right.prevent="step(1)" @keydown.left.prevent="step(-1)">
+      <div ref="strip" role="tablist" class="mb-1.5 flex gap-0.5 px-2" :aria-label="t('notes.shell.title')" @keydown.right.prevent="step(1)" @keydown.left.prevent="step(-1)">
         <button
           v-for="x in TABS"
           :key="x.id"
@@ -103,8 +103,8 @@ function startResize(e: PointerEvent) {
           :aria-selected="notes.tab === x.id"
           :tabindex="notes.tab === x.id ? 0 : -1"
           :aria-label="t(`notes.shell.tab.${x.id}`)"
-          class="-mb-px grid h-7 flex-1 place-items-center border-b-2 focus-visible:-outline-offset-2"
-          :class="notes.tab === x.id ? 'border-accent text-text' : 'border-transparent text-muted hover:text-text'"
+          class="grid h-7 flex-1 place-items-center rounded-[9px] focus-visible:-outline-offset-2"
+          :class="notes.tab === x.id ? 'bg-hover text-text' : 'text-muted hover:text-text'"
           @click="notes.tab = x.id"
         >
           <component :is="x.icon" :size="15" :stroke-width="1.75" aria-hidden="true" />

@@ -74,16 +74,16 @@ function byKey(e: KeyboardEvent, from: number) {
 <template>
   <form class="@container h-full" @submit.prevent="on && !invalid && $emit('start')">
     <div class="flex h-full flex-col overflow-y-auto @2xl:flex-row @2xl:overflow-hidden">
-      <section class="flex min-w-0 flex-col @2xl:min-h-0 @2xl:flex-1 @2xl:border-r @2xl:border-line">
-        <header class="flex h-9 shrink-0 items-center gap-2 border-b border-line px-3">
+      <section class="flex min-w-0 flex-col @2xl:min-h-0 @2xl:flex-1">
+        <header class="flex h-9 shrink-0 items-center gap-2 px-4">
           <UiCheck v-if="rows.length" :model-value="all" :aria-label="t('common.selectAll')" @update:model-value="rows = rows.map((r) => ({ ...r, on: all !== true }))" />
           <h2 class="font-semibold">{{ t("api.shell.runner.requests") }}</h2>
           <span class="text-xs tabular-nums text-muted">{{ t("api.shell.runner.progress", { done: on, total: rows.length }) }}</span>
         </header>
         <UiEmpty v-if="!rows.length" :icon="ListChecks" small :title="t('api.shell.runner.empty')" :body="t('api.shell.runner.emptyBody')" />
         <template v-else>
-          <ul ref="list" class="@2xl:min-h-0 @2xl:flex-1 @2xl:overflow-y-auto">
-            <li v-for="(r, i) in rows" :key="r.id" class="flex h-7 items-center gap-2 pl-3 pr-1.5" :class="moving === r.id ? 'bg-accent-soft' : 'hover:bg-hover'">
+          <ul ref="list" class="@2xl:min-h-0 @2xl:flex-1 @2xl:overflow-y-auto px-2">
+            <li v-for="(r, i) in rows" :key="r.id" class="flex h-7 items-center gap-2 rounded-sm pl-2 pr-1.5" :class="moving === r.id ? 'bg-accent-soft' : 'hover:bg-hover'">
               <UiCheck :model-value="r.on" :aria-label="t('api.shell.runner.choose', { name: r.request.name })" @update:model-value="rows = rows.map((x) => (x.id === r.id ? { ...x, on: $event === true } : x))" />
               <span class="w-10 shrink-0 font-mono text-2xs font-semibold" :class="methodClass(r.request.method)">{{ methodLabel(r.request.method) }}</span>
               <span class="min-w-0 truncate" :class="!r.on && 'text-muted'" :title="r.request.name">{{ r.request.name }}</span>
@@ -91,10 +91,10 @@ function byKey(e: KeyboardEvent, from: number) {
               <button type="button" class="icon-btn size-6! cursor-grab touch-none text-faint" :aria-label="t('api.shell.runner.handle', { name: r.request.name })" @pointerdown.prevent="grab($event, r.id)" @keydown="byKey($event, i)"><GripVertical :size="14" aria-hidden="true" /></button>
             </li>
           </ul>
-          <p class="shrink-0 px-3 py-2 text-xs text-faint">{{ t("api.shell.runner.requestsHint") }}</p>
+          <p class="shrink-0 px-4 py-2 text-xs text-faint">{{ t("api.shell.runner.requestsHint") }}</p>
         </template>
       </section>
-      <section class="flex shrink-0 flex-col gap-4 px-4 py-3 @2xl:w-[300px] @2xl:overflow-y-auto" :aria-label="t('api.shell.runner.options')">
+      <section class="side-card mr-2 flex shrink-0 flex-col gap-4 p-4 @2xl:w-[300px] @2xl:overflow-y-auto" :aria-label="t('api.shell.runner.options')">
         <UiField v-slot="{ id }" :label="t('env.label')"><UiSelect :id="id" :model-value="form.environmentId ?? ''" :options="environments" @update:model-value="set({ environmentId: $event || null })" /></UiField>
         <div class="grid grid-cols-2 gap-3">
           <UiField v-slot="{ id, invalid: wrong, describedby }" :label="t('api.shell.runner.iterations')" :error="bad('iterations')"><input :id="id" :value="form.iterations" type="number" :min="LIMITS.iterations[0]" :max="LIMITS.iterations[1]" class="field tabular-nums" :aria-invalid="wrong" :aria-describedby="describedby" @input="set({ iterations: number($event) })" /></UiField>

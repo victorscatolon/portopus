@@ -35,7 +35,7 @@ async function choose() {
 }
 </script>
 <template>
-  <div class="flex max-w-[620px] flex-col gap-5">
+  <div class="flex max-w-[660px] flex-col gap-5 rounded-card border border-line bg-raised p-5">
     <UiField v-slot="{ id, describedby }" :label="t('agents.options.approval')" :hint="t('agents.options.approvalHint')">
       <UiSelect :id="id" :aria-describedby="describedby" :model-value="config.approval" :options="approvals" @update:model-value="change({ approval: $event as McpApproval })" />
     </UiField>

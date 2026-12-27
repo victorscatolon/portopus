@@ -59,7 +59,7 @@ export default {
     toSprint: "Send to {name}", mention: "People to mention", checklist: "Checklist", checklistNew: "New checklist", checklistAdd: "New item in {name}", checklistItem: "New item",
     children: "Subtasks", childNew: "New subtask", attachments: "Attachments", noAttachments: "No attachments.", attach: "Attach a file", attachmentSaved: "Attachment saved",
     attachmentOpen: "Open {name}", attachmentShow: "Show {name}", attachmentHide: "Hide {name}", attachmentSave: "Save {name}",
-    history: "History", noHistory: "No changes.", moreHistory: "Only the most recent changes. See all of them in the browser.",
+    activity: "Activity", details: "Details", history: "History", noHistory: "No changes.", moreHistory: "Only the most recent changes. See all of them in the browser.",
     failed: "Could not open the card", discard: "Discard the edited description?", discardConfirm: "Discard",
   },
   history: {

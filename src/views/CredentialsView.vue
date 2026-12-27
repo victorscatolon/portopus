@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <ViewPage :title="t('nav.credentials')" flush :empty="entities.loaded && !all.length && !projects.length">
+  <ViewPage heading under :title="t('nav.credentials')" flush :empty="entities.loaded && !all.length && !projects.length">
     <template #empty>
       <UiEmpty fill :icon="KeySquare" :title="t('credential.empty')" :body="t('credential.emptyBody')">
         <button type="button" class="btn btn-primary" @click="create"><Plus :size="14" aria-hidden="true" />{{ t("credential.new") }}</button>
@@ -104,9 +104,9 @@ onBeforeUnmount(() => {
       <button type="button" class="btn" @click="ui.open('import', { areas: ['credentials'] })"><FileInput :size="14" aria-hidden="true" />{{ t("import.action") }}</button>
       <button type="button" class="btn btn-primary" @click="create"><Plus :size="14" aria-hidden="true" />{{ t("credential.new") }}</button>
     </template>
-    <div class="flex min-h-0 flex-1">
-      <nav class="hidden w-56 shrink-0 flex-col border-r border-line bg-panel @2xl:flex" :aria-label="t('project.list')">
-        <div class="flex h-9 shrink-0 items-center pl-3 pr-1.5">
+    <div class="flex min-h-0 flex-1 pt-2">
+      <nav class="side-card mb-4! ml-6! mt-0! hidden w-56 shrink-0 flex-col @2xl:flex" :aria-label="t('project.list')">
+        <div class="flex h-10 shrink-0 items-center pl-3.5 pr-2">
           <h2 class="flex-1 text-xs font-semibold text-muted">{{ t("project.list") }}</h2>
           <IconButton :icon="FolderPlus" :size="14" :label="t('project.new')" @click="createProject" />
         </div>
@@ -115,8 +115,8 @@ onBeforeUnmount(() => {
             <UiContextMenu :items="p.group ? projectMenu(p.group) : []" :disabled="!p.group">
               <button
                 type="button"
-                class="flex h-7 w-full items-center gap-1.5 rounded-sm pr-2 text-left focus-visible:-outline-offset-2"
-                :class="p.value === selected ? 'bg-accent-soft font-medium' : 'hover:bg-hover'"
+                class="flex h-7 w-full items-center gap-1.5 rounded-[9px] pr-2 text-left focus-visible:-outline-offset-2"
+                :class="p.value === selected ? 'bg-hover font-semibold' : 'hover:bg-hover/50'"
                 :style="{ paddingLeft: `${6 + p.depth * 14}px` }"
                 :aria-current="p.value === selected ? 'true' : undefined"
                 @click="chosen = p.value"
@@ -130,8 +130,8 @@ onBeforeUnmount(() => {
         </ul>
       </nav>
       <div class="flex min-w-0 flex-1 flex-col">
-        <div class="flex shrink-0 items-center gap-1 px-4 pb-1 pt-2.5" :class="!project && '@2xl:hidden'">
-          <h2 class="hidden min-w-0 truncate font-semibold @2xl:block">{{ paths.get(selected) }}</h2>
+        <div class="flex shrink-0 items-center gap-1 px-4 pb-2 @2xl:pr-6" :class="!project && '@2xl:hidden'">
+          <h2 class="hidden min-w-0 truncate pl-1 font-semibold @2xl:block">{{ paths.get(selected) }}</h2>
           <UiSelect class="min-w-0 flex-1 @2xl:hidden" :model-value="selected" :options="options" :label="t('project.label')" @update:model-value="chosen = $event" />
           <span class="hidden flex-1 @2xl:block" />
           <IconButton v-if="!project" :icon="FolderPlus" :size="14" :label="t('project.new')" @click="createProject" />
@@ -141,8 +141,8 @@ onBeforeUnmount(() => {
             <IconButton :icon="Trash2" :size="14" :label="t('project.delete')" @click="deleteProject(project.group)" />
           </template>
         </div>
-        <div class="min-h-0 flex-1 overflow-y-auto px-4 pb-8">
-          <ul v-if="list.length" :aria-label="t('nav.credentials')">
+        <div class="min-h-0 flex-1 overflow-y-auto px-4 pb-8 @2xl:pr-6">
+          <ul v-if="list.length" class="list-card" :aria-label="t('nav.credentials')">
             <CredentialRow v-for="c in list" :key="c.id" :credential="c" :project="projectOf(c)" :today="today" :shown="shown" />
           </ul>
           <UiEmpty v-else-if="searching" small :title="t('sidebar.nothing')">

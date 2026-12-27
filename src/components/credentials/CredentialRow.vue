@@ -39,13 +39,13 @@ async function copyUsername() {
 const toggleFavorite = () => entities.save("credential", { ...props.credential, favorite: !props.credential.favorite });
 </script>
 <template>
-  <li class="border-b border-line py-2.5" :aria-label="credential.name">
+  <li class="flex-col items-stretch! gap-0! py-3 pl-4" :aria-label="credential.name">
     <div class="flex flex-wrap items-start gap-x-4 gap-y-1.5">
       <div class="min-w-0 flex-1 basis-60">
         <div class="flex min-w-0 flex-wrap items-center gap-x-2">
           <p class="max-w-full truncate font-semibold" :title="credential.name">{{ credential.name }}</p>
           <span class="shrink-0 text-xs text-muted">{{ t(`credential.kinds.${credential.kind}`) }}</span>
-          <span v-if="expiry && expiry.state !== 'later'" class="inline-flex shrink-0 items-center gap-1 rounded-sm px-1.5 text-xs font-medium" :class="expiry.state === 'expired' ? 'bg-danger-soft text-danger' : 'bg-hover'" :title="expiry.date">
+          <span v-if="expiry && expiry.state !== 'later'" class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 text-xs font-medium" :class="expiry.state === 'expired' ? 'bg-danger-soft text-danger' : 'bg-hover'" :title="expiry.date">
             <component :is="expiry.state === 'expired' ? CalendarX : CalendarClock" :size="12" aria-hidden="true" />{{ expiry.text }}
           </span>
         </div>
@@ -73,7 +73,7 @@ const toggleFavorite = () => entities.save("credential", { ...props.credential, 
         <IconButton :icon="Trash2" :size="14" :label="t('credential.deleteNamed', { name: credential.name })" @click="deleteCredential(credential)" />
       </div>
     </div>
-    <div v-if="credential.fields.length || credential.totpSecretId" class="mt-1.5 flex flex-wrap gap-1.5">
+    <div v-if="credential.fields.length || credential.totpSecretId" class="mt-2 flex flex-wrap gap-1.5">
       <CredentialTotp v-if="credential.totpSecretId" :secret-id="credential.totpSecretId" :name="credential.name" :shown="shown" />
       <span v-for="f in credential.fields" :key="f.id" role="group" class="secret-chip" :aria-label="f.label">
         <span class="max-w-52 truncate text-muted" :title="f.label">{{ f.label }}</span>
@@ -84,7 +84,7 @@ const toggleFavorite = () => entities.save("credential", { ...props.credential, 
         <span v-else class="px-1.5 text-faint">{{ t("credential.noValue") }}</span>
       </span>
     </div>
-    <div v-if="revealed" class="mt-1.5 rounded-md bg-panel px-2 py-1.5" data-test="revealed">
+    <div v-if="revealed" class="mt-2 rounded-md bg-panel px-3 py-2" data-test="revealed">
       <p class="text-xs text-muted">{{ revealed.label }}</p>
       <pre class="max-h-48 overflow-auto whitespace-pre-wrap break-all font-mono text-xs">{{ revealed.text }}</pre>
     </div>
@@ -97,9 +97,9 @@ const toggleFavorite = () => entities.save("credential", { ...props.credential, 
   min-width: 0;
   max-width: 100%;
   height: 28px;
-  padding-left: 8px;
+  padding: 0 2px 0 11px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 999px;
   font-size: 12px;
 }
 </style>

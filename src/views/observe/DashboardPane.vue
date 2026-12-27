@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, EllipsisVertical, FileOutput, LayoutDashboard, LayoutGrid, Pencil, Plus, RefreshCw, Settings2, Trash2 } from "@lucide/vue";
+import { Check, EllipsisVertical, FileOutput, ChartColumn, LayoutGrid, Pencil, Plus, RefreshCw, Settings2, Trash2 } from "@lucide/vue";
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import WidgetCard from "@/components/observe/WidgetCard.vue";
@@ -162,7 +162,7 @@ const add = () => ui.open("observeWidget", { value: newWidget(props.pane.dashboa
 const menu = computed<MenuItem[]>(() => [
   { label: t("observe.dashboard.settings"), icon: Settings2, run: () => ui.open("dashboardEdit", { value: dashboard.value! }) },
   { label: t("observe.dashboard.export"), icon: FileOutput, run: () => void exportDashboard(dashboard.value!).catch(ui.fail) },
-  { label: t("observe.dashboard.all"), icon: LayoutDashboard, run: () => useTabs().openSingleton("dashboards") },
+  { label: t("observe.dashboard.all"), icon: ChartColumn, run: () => useTabs().openSingleton("dashboards") },
   { separator: true },
   { label: t("common.delete"), icon: Trash2, danger: true, run: () => void deleteDashboard(dashboard.value!).catch(ui.fail) },
 ]);
@@ -177,10 +177,10 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <div class="@container flex h-full flex-col">
-    <UiEmpty v-if="!dashboard && entities.loaded" :icon="LayoutDashboard" :title="t('observe.dashboard.missing')" :body="t('observe.dashboard.missingBody')" />
+    <UiEmpty v-if="!dashboard && entities.loaded" :icon="ChartColumn" :title="t('observe.dashboard.missing')" :body="t('observe.dashboard.missingBody')" />
     <template v-if="dashboard">
       <h1 class="sr-only">{{ dashboard.name }}</h1>
-      <div class="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-line px-3 py-1.5" role="toolbar" :aria-label="t('observe.dashboard.controls')">
+      <div class="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 px-4 pb-2 pt-1" role="toolbar" :aria-label="t('observe.dashboard.controls')">
         <UiSelect class="w-auto! min-w-36" :model-value="String(minutes)" :options="periods" :label="t('observe.dashboard.period')" @update:model-value="change({ rangeMinutes: Number($event) })" />
         <UiSelect class="w-auto! min-w-36" :model-value="String(secs)" :options="intervals" :label="t('observe.dashboard.refreshEvery')" @update:model-value="change({ refreshSecs: Number($event) })" />
         <IconButton :icon="RefreshCw" :label="t('observe.dashboard.refresh')" @click="refresh" />
@@ -195,9 +195,9 @@ onBeforeUnmount(() => {
           <UiMenu :items="menu" align="end"><IconButton :icon="EllipsisVertical" :label="t('observe.dashboard.more')" /></UiMenu>
         </div>
       </div>
-      <p v-if="editing" class="shrink-0 border-b border-line bg-panel px-3 py-1 text-xs text-muted">{{ t(movable ? "observe.dashboard.arrangeHint" : "observe.dashboard.arrangeNarrow") }}</p>
+      <p v-if="editing" class="strip mx-4! mb-2 mt-0! text-xs text-muted">{{ t(movable ? "observe.dashboard.arrangeHint" : "observe.dashboard.arrangeNarrow") }}</p>
     </template>
-    <div ref="root" class="min-h-0 flex-1 overflow-y-auto p-3 outline-none" tabindex="-1">
+    <div ref="root" class="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-0.5 outline-none" tabindex="-1">
       <UiEmpty v-if="dashboard && !saved.length" :icon="Pencil" :title="t('observe.dashboard.emptyTitle')" :body="t('observe.dashboard.emptyBody')">
         <button type="button" class="btn btn-primary" @click="add"><Plus :size="14" aria-hidden="true" />{{ t("observe.dashboard.addWidget") }}</button>
       </UiEmpty>

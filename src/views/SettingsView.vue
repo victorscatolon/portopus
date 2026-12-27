@@ -11,10 +11,12 @@ import UiSelect from "@/components/ui/UiSelect.vue";
 import UiSwitch from "@/components/ui/UiSwitch.vue";
 import ViewPage from "@/components/ViewPage.vue";
 import type { Preferences } from "@/ipc/bindings/Preferences";
-import { apiHistoryClear, vaultChangePassword } from "@/ipc/commands";
+import type { Program } from "@/ipc/bindings/Program";
+import { apiHistoryClear, fileEditors, vaultChangePassword } from "@/ipc/commands";
 import { APP_THEMES } from "@/lib/app-themes";
 import { comboFromEvent, displayCombo, isValidCombo } from "@/lib/combo";
 import { NOTE_SIZE } from "@/lib/notes/text-size";
+import { baseName } from "@/lib/paths";
 import { compact, isAndroid } from "@/lib/platform";
 import { TERMINAL_THEMES, terminalTheme, themeName } from "@/lib/terminal-themes";
 import { useSubmit } from "@/lib/use-form";
@@ -48,9 +50,22 @@ function setNumber(key: NumKey, e: Event) {
   if (value !== p.value[key]) void set({ [key]: value });
 }
 const text = (e: Event) => (e.target as HTMLInputElement).value.trim();
-async function pickEditor() {
-  const path = await open({ multiple: false, title: t("settings.externalEditor") });
-  if (path) await set({ externalEditor: path });
+/** No path is this. */
+const OTHER = "\u0001";
+const editors = ref<Program[]>([]);
+if (!isAndroid) void fileEditors().then((found) => (editors.value = found), () => undefined);
+const editorOptions = computed(() => {
+  const own = p.value.externalEditor;
+  return [
+    { value: "", label: t("settings.editorDefault") },
+    ...editors.value.map((e) => ({ value: e.path, label: e.name })),
+    ...(own && !editors.value.some((e) => e.path === own) ? [{ value: own, label: baseName(own) }] : []),
+    { value: OTHER, label: t("settings.editorOther") },
+  ];
+});
+async function chooseEditor(value: string) {
+  const path = value === OTHER ? await open({ multiple: false, title: t("settings.externalEditor") }) : value || null;
+  if (path || value !== OTHER) await set({ externalEditor: path });
 }
 
 async function clearApiHistory() {
@@ -129,9 +144,12 @@ function follow(e: Event) {
 }
 </script>
 <template>
-  <div ref="page" class="flex h-full" @scroll.capture="follow">
-    <nav v-if="!compact" class="w-44 shrink-0 border-r border-line bg-panel px-2 py-3" :aria-label="t('settings.sections')"><button v-for="s in SECTIONS" :key="s" type="button" class="block h-7 w-full rounded-sm px-2 text-left focus-visible:-outline-offset-2" :class="s === section ? 'bg-accent-soft font-medium' : 'text-muted hover:bg-hover hover:text-text'" :aria-current="s === section ? 'true' : undefined" @click="jump(s)">{{ t(`settings.${s}`) }}</button></nav>
-    <ViewPage class="min-w-0 flex-1" :title="t('nav.settings')" layout="text">
+  <div ref="page" class="h-full" @scroll.capture="follow">
+    <ViewPage heading under flush :title="t('nav.settings')">
+      <div class="flex min-h-0 flex-1 pt-4">
+    <nav v-if="!compact" class="hidden w-48 shrink-0 overflow-y-auto pb-3 pl-4 pr-2 @2xl:block" :aria-label="t('settings.sections')"><button v-for="s in SECTIONS" :key="s" type="button" class="block h-[30px] w-full rounded-[9px] px-2.5 text-left focus-visible:-outline-offset-2" :class="s === section ? 'bg-hover font-semibold' : 'text-muted hover:bg-hover hover:text-text'" :aria-current="s === section ? 'true' : undefined" @click="jump(s)">{{ t(`settings.${s}`) }}</button></nav>
+    <div class="min-w-0 flex-1 overflow-y-auto px-4 pb-12">
+    <div class="flex max-w-[760px] flex-col gap-4">
       <section id="set-general" class="group-set">
         <h2>{{ t("settings.general") }}</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -164,7 +182,7 @@ function follow(e: Event) {
       <section id="set-files" class="group-set">
         <h2>{{ t("settings.files") }}</h2>
         <UiField v-slot="{ id }" class="max-w-64" :label="t('settings.parallel')"><input :id="id" :value="p.transferParallelism" type="number" min="1" max="16" class="field" @change="setNumber('transferParallelism', $event)" /></UiField>
-        <UiField v-if="!isAndroid" v-slot="{ id }" :label="t('settings.externalEditor')" optional :hint="t('settings.externalEditorHint')"><div class="flex gap-2"><input :id="id" :value="p.externalEditor ?? ''" type="text" class="field font-mono text-xs" spellcheck="false" @change="set({ externalEditor: text($event) || null })" /><button type="button" class="btn" @click="pickEditor">{{ t("common.browse") }}</button></div></UiField>
+        <UiField v-if="!isAndroid" v-slot="{ id }" class="max-w-96" :label="t('settings.externalEditor')" :hint="p.externalEditor || t('settings.externalEditorHint')"><UiSelect :id="id" :model-value="p.externalEditor ?? ''" :options="editorOptions" @update:model-value="chooseEditor" /></UiField>
       </section>
       <section id="set-databases" class="group-set"><h2>{{ t("settings.databases") }}</h2><UiField v-slot="{ id }" class="max-w-64" :label="t('settings.pageSize')" :hint="t('settings.pageSizeHint')"><input :id="id" :value="p.queryPageSize" type="number" min="50" max="10000" step="50" class="field" @change="setNumber('queryPageSize', $event)" /></UiField></section>
       <section id="set-apis" class="group-set">
@@ -183,10 +201,11 @@ function follow(e: Event) {
       <section id="set-security" class="group-set">
         <h2>{{ t("settings.security") }}</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <UiField v-slot="{ id }" :label="t('settings.lockAfter')" :hint="t('settings.zeroOff')"><input :id="id" :value="p.lockAfterMinutes" type="number" min="0" max="1440" class="field" @change="setNumber('lockAfterMinutes', $event)" /></UiField>
+          <UiField v-slot="{ id }" :label="t('settings.lockAfter')" :hint="t(vault.status?.autoUnlock ? 'settings.lockAfterOff' : 'settings.zeroOff')"><input :id="id" :value="p.lockAfterMinutes" :disabled="vault.status?.autoUnlock" type="number" min="0" max="1440" class="field" @change="setNumber('lockAfterMinutes', $event)" /></UiField>
           <UiField v-slot="{ id }" :label="t('settings.clearClipboard')" :hint="t('settings.zeroOff')"><input :id="id" :value="p.clearClipboardSeconds" type="number" min="0" max="600" class="field" @change="setNumber('clearClipboardSeconds', $event)" /></UiField>
           <UiField v-slot="{ id }" :label="t('settings.syncInterval')" :hint="t('settings.zeroOff')"><input :id="id" :value="p.syncIntervalMinutes" type="number" min="0" max="1440" class="field" @change="setNumber('syncIntervalMinutes', $event)" /></UiField>
         </div>
+        <UiSwitch v-if="!isAndroid" :model-value="vault.status?.autoUnlock ?? false" :disabled="!vault.status?.keychainAvailable" :label="t('settings.autoUnlock')" :hint="t('settings.autoUnlockHint')" @update:model-value="vault.setAutoUnlock($event).catch(ui.fail)" />
         <UiSwitch :model-value="vault.status?.keychainEnabled ?? false" :disabled="!vault.status?.keychainAvailable" :label="t(isAndroid ? 'device.biometrics' : 'settings.keychain')" :hint="keychainHint" @update:model-value="vault.setKeychain($event).catch(ui.fail)" />
         <form class="border-t border-line pt-4" @submit.prevent="changePassword">
           <h3 class="mb-2 font-medium">{{ t("settings.changePassword") }}</h3>
@@ -202,12 +221,12 @@ function follow(e: Event) {
       <section id="set-shortcuts" class="group-set">
         <div class="flex items-center"><h2 class="flex-1">{{ t("settings.shortcuts") }}</h2><button type="button" class="btn btn-quiet" :disabled="!Object.keys(keymap.overrides).length" @click="keymap.reset().catch(ui.fail)">{{ t("settings.resetAll") }}</button></div>
         <p class="text-muted">{{ t("settings.shortcutsHint") }}</p>
-        <ul class="border-t border-line">
-          <li v-if="!isAndroid" class="flex min-h-9 items-center gap-2 border-b border-line py-1">
+        <ul class="-mb-2">
+          <li v-if="!isAndroid" class="flex min-h-10 items-center gap-2 border-b border-line py-1.5">
             <span class="flex-1">{{ t("settings.globalShortcut") }}<span class="block text-xs text-muted">{{ t("settings.globalShortcutHint") }}</span></span>
             <button type="button" data-capture-keys class="btn min-w-36 font-mono text-xs" :class="recordingGlobal && 'border-accent! bg-accent-soft!'" :aria-label="t('settings.changeShortcut', { name: t('settings.globalShortcut') })" @click="recordingGlobal = !recordingGlobal" @keydown="recordGlobal" @blur="recordingGlobal = false">{{ recordingGlobal ? t("settings.press") : displayCombo(p.globalShortcut) || t("settings.unassigned") }}</button>
           </li>
-          <li v-for="a in ACTIONS" :key="a" class="flex h-9 items-center gap-2 border-b border-line">
+          <li v-for="a in ACTIONS" :key="a" class="flex h-10 items-center gap-2 border-b border-line last:border-0">
             <span class="flex-1">{{ t(`actions.${a}`) }}</span>
             <span v-if="keymap.conflictOf(a)" class="text-xs text-danger">{{ t("settings.shortcutConflict", { name: t(`actions.${keymap.conflictOf(a)}`) }) }}</span>
             <IconButton v-if="a in keymap.overrides" :icon="RotateCcw" :size="13" :label="t('settings.resetOne')" @click="keymap.assign(a, defaultCombo(a)).catch(ui.fail)" />
@@ -216,6 +235,9 @@ function follow(e: Event) {
         </ul>
       </section>
       <section id="set-about" class="group-set"><h2>{{ t("settings.about") }}</h2><AboutSection /></section>
+    </div>
+    </div>
+      </div>
     </ViewPage>
   </div>
 </template>
@@ -223,17 +245,14 @@ function follow(e: Event) {
 .group-set {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 0 22px;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 8px;
-}
-.group-set:first-child {
-  padding-top: 0;
-  border-top: 0;
+  gap: 16px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--raised);
 }
 .group-set h2 {
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
 }
 </style>

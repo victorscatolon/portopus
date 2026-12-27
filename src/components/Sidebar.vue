@@ -24,7 +24,7 @@ import { useFilter } from "@/stores/filter";
 import { useUi } from "@/stores/ui";
 import BrandIcon from "./BrandIcon.vue";
 import EnvBadge from "./EnvBadge.vue";
-import StateDot from "./StateDot.vue";
+import HostMark from "./HostMark.vue";
 import IconButton from "./ui/IconButton.vue";
 import type { MenuItem } from "./ui/types";
 import UiContextMenu from "./ui/UiContextMenu.vue";
@@ -329,11 +329,11 @@ function startResize(e: PointerEvent) {
 }
 </script>
 <template>
-  <aside class="relative flex min-h-0 flex-col border-r border-line bg-panel" :style="{ width: compact ? 'auto' : `${width}px` }" :aria-label="$t('sidebar.label')">
-    <div class="flex items-center gap-1 p-2">
+  <aside class="sidebar relative flex min-h-0 flex-col bg-panel" :style="{ width: compact ? 'auto' : `${width}px` }" :aria-label="$t('sidebar.label')">
+    <div class="flex items-center gap-1 px-2 pb-2 pt-2.5">
       <div class="relative flex-1">
-        <Search :size="13" class="pointer-events-none absolute left-2 top-[7.5px] text-faint" aria-hidden="true" />
-        <input id="sidebar-search" v-model="filter.text" type="text" class="field pl-7" :placeholder="$t('sidebar.search')" :aria-label="$t('sidebar.search')" @keydown.esc="filter.text = ''" @keydown.down.prevent="focusRow(rows[0]?.key)" />
+        <Search :size="13" class="pointer-events-none absolute left-2.5 top-[7.5px] touch:top-[13px] text-faint" aria-hidden="true" />
+        <input id="sidebar-search" v-model="filter.text" type="text" class="field rounded-full! border-line! pl-8!" :placeholder="$t('sidebar.search')" :aria-label="$t('sidebar.search')" @keydown.esc="filter.text = ''" @keydown.down.prevent="focusRow(rows[0]?.key)" />
         <button v-if="filter.text" type="button" class="icon-btn absolute right-0.5 top-px" :aria-label="$t('common.clear')" @click="filter.text = ''"><X :size="13" aria-hidden="true" /></button>
       </div>
       <UiMenu :items="addItems" align="end">
@@ -350,7 +350,7 @@ function startResize(e: PointerEvent) {
           :aria-expanded="'open' in row ? row.open : undefined"
           :tabindex="row.key === tabStop ? 0 : -1"
           data-keep-keys="Alt+Up Alt+Down"
-          class="group relative flex h-[26px] items-center gap-1.5 touch:h-10 rounded-sm pr-1 hover:bg-hover focus-visible:-outline-offset-2"
+          class="group relative flex h-7 items-center gap-2 touch:h-10 rounded-[9px] pr-1.5 hover:bg-hover focus-visible:-outline-offset-2"
           :class="[row.type === 'section' && 'mt-2 text-xs font-semibold text-muted first:mt-0', isTarget(row, 'into') && 'bg-accent-soft', row.key === dragged?.key && 'opacity-50']"
           :style="{ paddingLeft: `${4 + Math.max(0, row.depth - 1) * 12 + (isLeaf(row) ? 6 : 0)}px` }"
           @click="onClick(row)"
@@ -369,8 +369,7 @@ function startResize(e: PointerEvent) {
             <template v-else><span class="flex-1">{{ row.label }}</span><span class="pr-1 font-normal tabular-nums text-faint">{{ row.count }}</span></template>
           </template>
           <template v-else-if="row.type === 'host'">
-            <StateDot :state="connections.stateOf(row.host.id)" />
-            <BrandIcon :os="row.host.os" />
+            <HostMark :os="row.host.os" :state="connections.stateOf(row.host.id)" />
             <span class="min-w-0 flex-1 truncate">{{ row.host.name }}</span>
             <span class="hidden shrink-0 group-hover:flex group-focus-within:flex">
               <IconButton v-if="isSsh(row.host)" class="size-[22px]!" tabindex="-1" :icon="SquareTerminal" :size="13" :label="$t('host.terminal')" @click.stop="openTerminal(row.host.id)" />
@@ -381,7 +380,7 @@ function startResize(e: PointerEvent) {
           <template v-else-if="row.type === 'remote'">
             <component :is="remoteIcon(row.item)" :size="14" :stroke-width="1.75" class="mx-0.5 shrink-0 text-muted" aria-hidden="true" />
             <span class="min-w-0 truncate">{{ row.item.name }}</span>
-            <span v-if="tagColor(row.item.value.color)" class="size-2 shrink-0 rounded-[2px]" :style="{ background: tagColor(row.item.value.color)! }" />
+            <span v-if="tagColor(row.item.value.color)" class="size-2 shrink-0 rounded-full" :style="{ background: tagColor(row.item.value.color)! }" />
             <span class="flex-1" />
             <EnvBadge :env="entities.envThrough(row.item.value)" />
           </template>
@@ -395,7 +394,7 @@ function startResize(e: PointerEvent) {
           <template v-else>
             <BrandIcon :driver="row.db.driver" />
             <span class="min-w-0 truncate">{{ row.db.name }}</span>
-            <span v-if="tagColor(row.db.color)" class="size-2 shrink-0 rounded-[2px]" :style="{ background: tagColor(row.db.color)! }" />
+            <span v-if="tagColor(row.db.color)" class="size-2 shrink-0 rounded-full" :style="{ background: tagColor(row.db.color)! }" />
             <span class="flex-1" />
             <EnvBadge :env="entities.dbEnv(row.db.id)" />
           </template>
@@ -420,3 +419,8 @@ function startResize(e: PointerEvent) {
     <Teleport to="body"><div v-if="dragged" class="pointer-events-none fixed z-[70] max-w-60 truncate rounded-md border border-line bg-raised px-2 py-1 text-xs shadow-pop" :style="{ left: `${dragged.x + 12}px`, top: `${dragged.y + 10}px` }">{{ dragged.label }}</div></Teleport>
   </aside>
 </template>
+<style scoped>
+.sidebar {
+  --mark-ground: var(--panel);
+}
+</style>

@@ -28,8 +28,8 @@ const list = computed(() => {
         <button type="button" class="chip" :aria-pressed="onlyMarked" @click="onlyMarked = !onlyMarked">{{ t("blocks.marked") }}</button>
         <button type="button" class="chip" :aria-pressed="onlyFailed" @click="onlyFailed = !onlyFailed">{{ t("blocks.failed") }}</button>
       </div>
-      <ul class="min-h-0 flex-1 overflow-y-auto border-t border-line">
-        <li v-for="b in list" :key="b.id" class="group flex items-start border-b border-line pr-1 hover:bg-hover">
+      <ul class="min-h-0 flex-1 overflow-y-auto px-1.5 pb-1.5">
+        <li v-for="b in list" :key="b.id" class="group flex items-start rounded-md pr-1 hover:bg-hover">
           <button type="button" class="min-w-0 flex-1 px-2.5 py-1.5 text-left focus-visible:-outline-offset-2" :title="b.command" @click="emit('scroll', b.block)">
             <span class="line-clamp-2 whitespace-pre-wrap break-all font-mono text-xs">{{ b.command || t("blocks.unknown") }}</span>
             <span class="mt-0.5 block text-2xs" :class="b.exitCode ? 'text-danger' : 'text-muted'">

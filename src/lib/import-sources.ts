@@ -1,4 +1,4 @@
-import { Braces, Database, FileKey, FileTerminal, FolderSync, KeySquare, LayoutDashboard, NotebookText, ShieldCheck } from "@lucide/vue";
+import { Braces, Database, FileKey, FileTerminal, FolderSync, KeySquare, ChartColumn, NotebookText, ShieldCheck } from "@lucide/vue";
 import type { Component } from "vue";
 import type { ImportSource } from "@/ipc/bindings/ImportSource";
 
@@ -16,7 +16,7 @@ export const IMPORT_SOURCES: { id: ImportId; area: ImportArea; icon: Component }
   { id: "winscp", area: "hosts", icon: FolderSync },
   { id: "dbeaver", area: "databases", icon: Database },
   { id: "apiFiles", area: "apis", icon: Braces },
-  { id: "dashboardFile", area: "dashboards", icon: LayoutDashboard },
+  { id: "dashboardFile", area: "dashboards", icon: ChartColumn },
   { id: "obsidian", area: "notes", icon: NotebookText },
   { id: "dotenv", area: "credentials", icon: FileKey },
   { id: "bitwarden", area: "credentials", icon: ShieldCheck },

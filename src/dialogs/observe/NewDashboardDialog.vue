@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Activity, Database, LayoutDashboard, Server } from "@lucide/vue";
+import { Activity, Database, ChartColumn, Server } from "@lucide/vue";
 import { computed, onBeforeUnmount, reactive, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import RefPicker from "@/components/observe/RefPicker.vue";
@@ -25,7 +25,7 @@ const { t } = useI18n();
 const entities = useEntities();
 const ui = useUi();
 const { busy, error, submit } = useSubmit();
-const ICONS = { empty: LayoutDashboard, host: Server, service: Activity, database: Database };
+const ICONS = { empty: ChartColumn, host: Server, service: Activity, database: Database };
 const template = ref<Template>("empty");
 const touched = ref(false);
 const form = reactive({ name: "", host: null as SourceRef | null, database: null as SourceRef | null, check: null as SourceRef | null, telemetry: null as SourceRef | null, service: "" });

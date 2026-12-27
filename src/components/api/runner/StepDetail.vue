@@ -36,13 +36,13 @@ watch(() => props.step, () => {
 </script>
 <template>
   <section class="flex h-full min-h-0 flex-col" :aria-label="step.name">
-    <header class="flex h-9 shrink-0 items-center gap-3 border-b border-line pl-3 pr-1.5">
+    <header class="flex h-10 shrink-0 items-center gap-3 pl-4 pr-1.5">
       <h3 class="min-w-0 truncate font-semibold">{{ step.name }}</h3>
       <StatusLine v-if="result.response" :response="result.response" />
       <span class="flex-1" />
       <button type="button" class="btn btn-quiet h-6! shrink-0 px-2! text-xs" @click="$emit('open')">{{ t("api.shell.runner.openRequest") }}</button>
     </header>
-    <SegmentedTabs v-model="view" class="shrink-0 border-b border-line px-2 py-1" :items="tabs" :label="step.name" />
+    <SegmentedTabs v-model="view" class="shrink-0 px-2 pb-1.5" :items="tabs" :label="step.name" />
     <div class="min-h-0 flex-1 overflow-y-auto">
       <div v-if="view === 'failure' && result.failure" class="p-3">
         <ApiError v-if="result.failure.error" :error="result.failure.error" />
