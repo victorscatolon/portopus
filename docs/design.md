@@ -71,9 +71,9 @@ and of its empty state. Names of hosts and other data are never in Fredoka. All 
 ## Pages
 
 - Every page uses `ViewPage.vue`: a tool bar with the search or one sentence on the left and the actions on the right, the main
-  one last. Lists use the whole width; forms and settings (`layout="text"`) stay in a 760 px column in the middle.
+  one last. Lists use the whole width; forms and settings (`layout="text"`) stay in a 760 px column, on the left under the title.
 - Parts of a page use `ViewSection.vue`, with their own actions in the title.
-- `heading` shows the title in the page, over the tool bar, without a divider. The deck, Terminal, APIs, Containers, Git, Boards, Dashboards, a monitored service and AI agents use it; the other pages will follow. With
+- `heading` shows the title in the page, over the tool bar, without a divider. Every page of the rail uses it. With
   `under`, and in `HEADED` of `PaneFrame.vue`, the pane header above does not repeat the title.
 - The title of a pull request or an issue is data: it is large, but in the font of the interface. Its pane is in `HEADED` too.
 - Dense tables (containers, images) keep rows of 30 px without dividers, in one card for each group, under a header that stays.
@@ -97,6 +97,9 @@ and of its empty state. Names of hosts and other data are never in Fredoka. All 
   its head. Charts keep the colours of the series, never coral or mint.
 - **Notes**: the text has the whole sheet, without dividers above or below. Properties, code and callouts are blocks with rounded corners. A callout is a soft
   tint of its colour (8%, so that links inside keep the AA contrast), without a stripe at the side. The mode of the editor is neutral.
+- **Preferences** are one card for each subject, with the list of subjects beside them.
+- What is on lights its icon: the `.list-icon` of an open tunnel is `live-soft` with `live`, as the port of a host.
+- **The vault** is a card (`bg`, radius 24) on the ground (`panel`), with the symbol sitting on its edge. It is the only place where the symbol is large.
 - **AI agents**: access has the colour of what it allows: none is neutral, read is mint and write is coral.
 
 ## Behaviour

@@ -61,7 +61,7 @@ const shown = computed(() => vault.ready || !["noteGraph", "noteFile", "apis", "
 const others = computed(() => (compact.value ? leaves(tabs.tabs.find((x) => leaves(x.root).some((l) => l.id === props.leaf.id))?.root ?? tabs.active.root) : []));
 const at = computed(() => others.value.findIndex((l) => l.id === props.leaf.id));
 /** These say their title in the page. */
-const HEADED = new Set<PaneKind>(["terminals", "apis", "containers", "git", "pull", "issue", "boards", "dashboards", "service", "agents"]);
+const HEADED = new Set<PaneKind>(["terminals", "apis", "containers", "git", "pull", "issue", "boards", "dashboards", "service", "agents", "credentials", "identities", "snippets", "tunnels", "sync", "settings"]);
 /** The work begins right under the header, without a divider. */
 const OPEN = new Set<PaneKind>(["database", "api", "apiRun", "board", "card", "dashboard", "explore", "note", "noteGraph", "noteFile"]);
 const headed = computed(() => HEADED.has(props.leaf.pane.kind));

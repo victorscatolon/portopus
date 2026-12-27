@@ -24,6 +24,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Dashboards, notes and AI agents follow the look too. Each widget is a card, and logs, errors and traces are lists under their own bar. In a note, the
   properties, code and callouts are rounded blocks, and the links and outline are a card beside the text. What an agent can read is marked in green and what it
   can change in coral.
+- Keys, identities, snippets, tunnels, sync and preferences follow it too, each with its title and its rows in one card. An open tunnel lights up, and the
+  preferences are in one card for each subject. The vault opens on a card of its own, with the octopus on top.
 
 ## [0.6.1] - 2026-12-26
 

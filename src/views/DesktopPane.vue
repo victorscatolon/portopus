@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" tabindex="-1" class="flex flex-col bg-bg outline-none" :class="fullscreen ? 'fixed inset-0 z-40' : 'h-full'" :data-desktop="phase">
     <div v-if="fullscreen && connection?.environment === 'production'" class="prod-strip" role="note" :aria-label="t('env.productionNote')" />
-    <div v-if="insecure && phase === 'open'" role="status" class="flex items-center gap-2 border-b border-line bg-panel px-3 py-1 text-xs">
+    <div v-if="insecure && phase === 'open'" role="status" class="strip mb-2 text-xs">
       <LockOpen :size="14" class="shrink-0 text-danger" aria-hidden="true" />
       <span class="min-w-0 flex-1">{{ t("desktop.pane.insecure") }}</span>
       <IconButton :icon="X" :size="13" :label="t('common.dismiss')" @click="((insecure = false), focus())" />
@@ -271,7 +271,7 @@ onBeforeUnmount(() => {
         :class="barOpen && 'translate-y-0!'"
         data-test="desktop-bar"
       >
-        <div class="flex items-center gap-2 rounded-b-md border border-t-0 border-line bg-panel py-0.5 pl-3 pr-1">
+        <div class="flex items-center gap-2 rounded-b-[14px] border border-t-0 border-line bg-raised py-0.5 pl-3 pr-1">
           <span class="max-w-60 truncate font-semibold">{{ name }}</span>
           <div :id="`desktop-bar-${leafId}`" />
         </div>

@@ -34,7 +34,7 @@ withDefaults(defineProps<{
       </header>
       <slot v-if="flush" />
       <div v-else class="min-h-0 flex-1 overflow-y-auto">
-        <div class="pb-12 pt-4" :class="[heading ? 'px-6 @max-2xl:px-4' : 'px-4', layout === 'text' && 'mx-auto max-w-[760px]']"><slot /></div>
+        <div class="pb-12 pt-4" :class="[heading ? 'px-6 @max-2xl:px-4' : 'px-4', layout === 'text' && (heading ? 'max-w-[808px]' : 'mx-auto max-w-[760px]')]"><slot /></div>
       </div>
     </template>
   </div>

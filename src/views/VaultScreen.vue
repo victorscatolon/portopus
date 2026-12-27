@@ -98,13 +98,12 @@ async function saveKit() {
 }
 </script>
 <template>
-  <main class="grid h-full grid-rows-[1fr_auto_1.4fr] justify-items-center overflow-auto bg-bg px-6">
+  <main class="grid h-full grid-rows-[1fr_auto_1.4fr] justify-items-center overflow-auto bg-panel px-4">
     <div />
-    <div class="w-full max-w-[380px] py-8" :class="mode === 'kit' && 'max-w-[480px]'">
-      <div class="mb-6 flex items-center gap-2 text-muted">
-        <img :src="symbol" class="h-6" alt="" />
-        <span class="font-semibold text-text">Portopus</span>
-      </div>
+    <div class="w-full py-8" :class="mode === 'kit' ? 'max-w-[520px]' : 'max-w-[420px]'">
+      <!-- It sits on the card. -->
+      <img :src="symbol" class="relative mx-auto -mb-1.5 h-16" alt="Portopus" />
+      <div class="rounded-[24px] border border-line bg-bg p-7 max-sm:p-5">
 
       <div v-if="mode === 'loading'">
         <UiError v-if="vault.loadError" :error="vault.loadError" inline @retry="vault.refresh" />
@@ -112,43 +111,44 @@ async function saveKit() {
       </div>
 
       <section v-else-if="mode === 'kit'">
-        <h1 class="text-xl font-semibold">{{ t("vault.kitTitle") }}</h1>
+        <h1 class="font-display text-title">{{ t("vault.kitTitle") }}</h1>
         <p class="mt-2 text-muted">{{ t("vault.kitBody") }}</p>
-        <pre class="my-4 whitespace-pre-wrap break-all rounded-md border border-edge bg-raised p-4 font-mono text-base leading-relaxed" data-test="kit">{{ vault.pendingKit }}</pre>
+        <pre class="my-4 whitespace-pre-wrap break-all rounded-[14px] border border-line bg-raised p-4 font-mono text-base leading-relaxed" data-test="kit">{{ vault.pendingKit }}</pre>
         <div class="flex gap-2">
           <button type="button" class="btn" @click="saveKit">{{ t("vault.kitSave") }}</button>
           <button type="button" class="btn" @click="copyKit">{{ t("common.copy") }}</button>
         </div>
         <p class="mt-4 border-t border-line pt-4">{{ t("vault.kitWarning") }}</p>
         <UiCheck v-model="saved" class="mt-3" :label="t('vault.kitConfirm')" />
-        <button type="button" class="btn btn-primary mt-4 w-full" :disabled="!saved" @click="vault.pendingKit = null">{{ t("vault.continue") }}</button>
+        <button type="button" class="btn btn-primary mt-4 h-9! w-full" :disabled="!saved" @click="vault.pendingKit = null">{{ t("vault.continue") }}</button>
       </section>
 
       <form v-else @submit.prevent="submit">
-        <h1 class="text-xl font-semibold">{{ t(`vault.${mode}Title`) }}</h1>
+        <h1 class="font-display text-title">{{ t(`vault.${mode}Title`) }}</h1>
         <p class="mb-5 mt-2 text-muted">{{ t(`vault.${mode}Body`) }}</p>
         <div class="flex flex-col gap-3">
           <UiField v-if="mode === 'recover'" v-slot="{ id }" :label="t('vault.kit')">
             <textarea :id="id" ref="first" v-model="kit" rows="3" class="field font-mono" autocomplete="off" spellcheck="false" />
           </UiField>
           <UiField v-slot="{ id, invalid, describedby }" :label="t(mode === 'unlock' ? 'vault.password' : 'vault.newPassword')" :error="tooShort ? t('vault.tooShort', { n: MIN }) : null">
-            <input v-if="mode === 'recover'" :id="id" v-model="password" type="password" class="field h-8" autocomplete="new-password" :aria-invalid="invalid" :aria-describedby="describedby" />
-            <input v-else :id="id" ref="first" v-model="password" type="password" class="field h-8" :autocomplete="mode === 'unlock' ? 'current-password' : 'new-password'" :aria-invalid="invalid" :aria-describedby="describedby" />
+            <input v-if="mode === 'recover'" :id="id" v-model="password" type="password" class="field h-9!" autocomplete="new-password" :aria-invalid="invalid" :aria-describedby="describedby" />
+            <input v-else :id="id" ref="first" v-model="password" type="password" class="field h-9!" :autocomplete="mode === 'unlock' ? 'current-password' : 'new-password'" :aria-invalid="invalid" :aria-describedby="describedby" />
           </UiField>
           <UiField v-if="mode !== 'unlock'" v-slot="{ id, invalid, describedby }" :label="t('vault.repeat')" :error="mismatch ? t('vault.mismatch') : null">
-            <input :id="id" v-model="repeat" type="password" class="field h-8" autocomplete="new-password" :aria-invalid="invalid" :aria-describedby="describedby" />
+            <input :id="id" v-model="repeat" type="password" class="field h-9!" autocomplete="new-password" :aria-invalid="invalid" :aria-describedby="describedby" />
           </UiField>
           <UiError v-if="error" :error="error" inline />
-          <button type="submit" class="btn btn-primary h-8" :disabled="!canSubmit">
+          <button type="submit" class="btn btn-primary mt-1 h-9!" :disabled="!canSubmit">
             <UiSpinner v-if="busy" />{{ t(`vault.${mode}Submit`) }}
           </button>
-          <button v-if="mode === 'unlock' && vault.status?.keychainEnabled" type="button" class="btn h-8" :disabled="busy" @click="attempt(vault.unlockKeychain)">
+          <button v-if="mode === 'unlock' && vault.status?.keychainEnabled" type="button" class="btn h-9!" :disabled="busy" @click="attempt(vault.unlockKeychain)">
             <component :is="isAndroid ? Fingerprint : KeyRound" :size="14" aria-hidden="true" />{{ t(isAndroid ? "device.useBiometrics" : "vault.useKeychain") }}
           </button>
         </div>
-        <button v-if="mode === 'unlock'" type="button" class="mt-4 text-accent underline-offset-2 hover:underline" @click="recovering = true">{{ t("vault.forgot") }}</button>
-        <button v-if="mode === 'recover'" type="button" class="mt-4 text-accent underline-offset-2 hover:underline" @click="recovering = false">{{ t("vault.backToUnlock") }}</button>
+        <button v-if="mode === 'unlock'" type="button" class="mx-auto mt-5 block text-accent underline-offset-2 hover:underline" @click="recovering = true">{{ t("vault.forgot") }}</button>
+        <button v-if="mode === 'recover'" type="button" class="mx-auto mt-5 block text-accent underline-offset-2 hover:underline" @click="recovering = false">{{ t("vault.backToUnlock") }}</button>
       </form>
+      </div>
     </div>
     <div />
   </main>

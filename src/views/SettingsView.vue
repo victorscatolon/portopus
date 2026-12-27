@@ -129,9 +129,12 @@ function follow(e: Event) {
 }
 </script>
 <template>
-  <div ref="page" class="flex h-full" @scroll.capture="follow">
-    <nav v-if="!compact" class="w-44 shrink-0 border-r border-line bg-panel px-2 py-3" :aria-label="t('settings.sections')"><button v-for="s in SECTIONS" :key="s" type="button" class="block h-7 w-full rounded-sm px-2 text-left focus-visible:-outline-offset-2" :class="s === section ? 'bg-accent-soft font-medium' : 'text-muted hover:bg-hover hover:text-text'" :aria-current="s === section ? 'true' : undefined" @click="jump(s)">{{ t(`settings.${s}`) }}</button></nav>
-    <ViewPage class="min-w-0 flex-1" :title="t('nav.settings')" layout="text">
+  <div ref="page" class="h-full" @scroll.capture="follow">
+    <ViewPage heading under flush :title="t('nav.settings')">
+      <div class="flex min-h-0 flex-1 pt-4">
+    <nav v-if="!compact" class="hidden w-48 shrink-0 overflow-y-auto pb-3 pl-4 pr-2 @2xl:block" :aria-label="t('settings.sections')"><button v-for="s in SECTIONS" :key="s" type="button" class="block h-[30px] w-full rounded-[9px] px-2.5 text-left focus-visible:-outline-offset-2" :class="s === section ? 'bg-hover font-semibold' : 'text-muted hover:bg-hover hover:text-text'" :aria-current="s === section ? 'true' : undefined" @click="jump(s)">{{ t(`settings.${s}`) }}</button></nav>
+    <div class="min-w-0 flex-1 overflow-y-auto px-4 pb-12">
+    <div class="flex max-w-[760px] flex-col gap-4">
       <section id="set-general" class="group-set">
         <h2>{{ t("settings.general") }}</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -202,12 +205,12 @@ function follow(e: Event) {
       <section id="set-shortcuts" class="group-set">
         <div class="flex items-center"><h2 class="flex-1">{{ t("settings.shortcuts") }}</h2><button type="button" class="btn btn-quiet" :disabled="!Object.keys(keymap.overrides).length" @click="keymap.reset().catch(ui.fail)">{{ t("settings.resetAll") }}</button></div>
         <p class="text-muted">{{ t("settings.shortcutsHint") }}</p>
-        <ul class="border-t border-line">
-          <li v-if="!isAndroid" class="flex min-h-9 items-center gap-2 border-b border-line py-1">
+        <ul class="-mb-2">
+          <li v-if="!isAndroid" class="flex min-h-10 items-center gap-2 border-b border-line py-1.5">
             <span class="flex-1">{{ t("settings.globalShortcut") }}<span class="block text-xs text-muted">{{ t("settings.globalShortcutHint") }}</span></span>
             <button type="button" data-capture-keys class="btn min-w-36 font-mono text-xs" :class="recordingGlobal && 'border-accent! bg-accent-soft!'" :aria-label="t('settings.changeShortcut', { name: t('settings.globalShortcut') })" @click="recordingGlobal = !recordingGlobal" @keydown="recordGlobal" @blur="recordingGlobal = false">{{ recordingGlobal ? t("settings.press") : displayCombo(p.globalShortcut) || t("settings.unassigned") }}</button>
           </li>
-          <li v-for="a in ACTIONS" :key="a" class="flex h-9 items-center gap-2 border-b border-line">
+          <li v-for="a in ACTIONS" :key="a" class="flex h-10 items-center gap-2 border-b border-line last:border-0">
             <span class="flex-1">{{ t(`actions.${a}`) }}</span>
             <span v-if="keymap.conflictOf(a)" class="text-xs text-danger">{{ t("settings.shortcutConflict", { name: t(`actions.${keymap.conflictOf(a)}`) }) }}</span>
             <IconButton v-if="a in keymap.overrides" :icon="RotateCcw" :size="13" :label="t('settings.resetOne')" @click="keymap.assign(a, defaultCombo(a)).catch(ui.fail)" />
@@ -216,6 +219,9 @@ function follow(e: Event) {
         </ul>
       </section>
       <section id="set-about" class="group-set"><h2>{{ t("settings.about") }}</h2><AboutSection /></section>
+    </div>
+    </div>
+      </div>
     </ViewPage>
   </div>
 </template>
@@ -223,17 +229,14 @@ function follow(e: Event) {
 .group-set {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 0 22px;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 8px;
-}
-.group-set:first-child {
-  padding-top: 0;
-  border-top: 0;
+  gap: 16px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--raised);
 }
 .group-set h2 {
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
 }
 </style>

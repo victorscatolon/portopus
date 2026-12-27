@@ -22,15 +22,16 @@ async function remove(i: Identity) {
 }
 </script>
 <template>
-  <ViewPage :title="t('nav.identities')" :body="t('identity.body')" :empty="entities.loaded && !entities.lists.identity.length">
+  <ViewPage heading under :title="t('nav.identities')" :body="t('identity.body')" :empty="entities.loaded && !entities.lists.identity.length">
     <template #actions><button type="button" class="btn btn-primary" @click="ui.open('identity', { value: newIdentity() })"><Plus :size="14" aria-hidden="true" />{{ t("identity.new") }}</button></template>
     <template #empty>
       <UiEmpty fill :icon="IdCard" :title="t('identity.empty')" :body="t('identity.emptyBody')"><button type="button" class="btn btn-primary" @click="ui.open('identity', { value: newIdentity() })"><Plus :size="14" aria-hidden="true" />{{ t("identity.new") }}</button></UiEmpty>
     </template>
-    <ul class="-mt-2">
-      <li v-for="i in entities.lists.identity" :key="i.id" class="flex items-center gap-4 border-b border-line py-2.5">
+    <ul class="list-card">
+      <li v-for="i in entities.lists.identity" :key="i.id" class="gap-3! py-2 pl-3.5">
+        <span class="list-icon"><IdCard :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
         <div class="min-w-0 flex-1"><p class="truncate font-semibold">{{ i.name }}</p><p class="truncate text-xs text-muted"><span class="font-mono">{{ i.username }}</span> · {{ i.auth.methods.map((m) => t(`auth.method.${m}`)).join(", ") }}</p></div>
-        <span class="text-xs text-muted">{{ t("identity.usedBy", { n: usedBy(i).length }, usedBy(i).length) }}</span>
+        <span class="shrink-0 text-xs text-muted">{{ t("identity.usedBy", { n: usedBy(i).length }, usedBy(i).length) }}</span>
         <div class="flex"><IconButton :icon="Pencil" :size="14" :label="t('common.edit')" @click="ui.open('identity', { value: i })" /><IconButton :icon="Trash2" :size="14" :label="t('common.delete')" @click="remove(i)" /></div>
       </li>
     </ul>
