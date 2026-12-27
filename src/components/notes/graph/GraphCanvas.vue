@@ -301,7 +301,7 @@ defineExpose({ focus: () => canvas.value?.focus() });
 </script>
 <template>
   <div ref="root" class="relative size-full overflow-hidden">
-    <canvas ref="canvas" role="img" tabindex="0" class="absolute inset-0 size-full touch-none outline-offset-[-2px]" :class="pointing && 'cursor-pointer'" :aria-label="label" @pointermove="onMove" @pointerleave="onLeave" @pointerdown="onDown" @keydown="onKey" />
+    <canvas ref="canvas" role="img" tabindex="0" class="absolute inset-0 size-full touch-none outline-edge! outline-offset-[-2px]" :class="pointing && 'cursor-pointer'" :aria-label="label" @pointermove="onMove" @pointerleave="onLeave" @pointerdown="onDown" @keydown="onKey" />
     <div class="absolute bottom-2 right-2"><CanvasZoom :zoom="() => zoom" @by="zoomBy($event)" @reset="zoomReset" @fit="zoomFit" /></div>
   </div>
 </template>

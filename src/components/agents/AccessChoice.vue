@@ -26,12 +26,12 @@ function onKey(e: KeyboardEvent) {
 }
 </script>
 <template>
-  <div role="radiogroup" :aria-label="label" class="flex shrink-0 overflow-hidden rounded-md border border-edge bg-raised" @keydown="onKey">
+  <div role="radiogroup" :aria-label="label" class="flex shrink-0 gap-0.5 rounded-full border border-line bg-bg p-0.5" @keydown="onKey">
     <button
       v-for="(o, i) in options" :key="o.label" type="button" role="radio" :aria-checked="o.value === modelValue" :disabled="o.disabled"
       :tabindex="o.value === modelValue || (modelValue === undefined && i === 0) ? 0 : -1"
-      class="h-6 border-l border-line px-2 text-xs text-muted first:border-l-0 hover:bg-hover focus-visible:-outline-offset-2 disabled:opacity-45 aria-checked:font-semibold aria-checked:text-text"
-      :class="o.value === modelValue && (o.value ? 'bg-accent-soft' : 'bg-hover')"
+      class="h-[22px] touch:h-8 rounded-full px-2.5 text-xs text-muted hover:text-text focus-visible:-outline-offset-2 disabled:opacity-45 aria-checked:font-semibold aria-checked:text-text"
+      :class="o.value === modelValue && (o.value === 'write' ? 'bg-accent-soft' : o.value ? 'bg-live-soft' : 'bg-hover')"
       @click="emit('update:modelValue', o.value)"
     >{{ o.label }}</button>
   </div>

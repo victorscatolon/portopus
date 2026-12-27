@@ -120,8 +120,8 @@ function startResize(e: PointerEvent) {
 }
 </script>
 <template>
-  <aside class="relative flex min-h-0 max-w-[55%] shrink-0 flex-col border-l border-line bg-panel" :class="compact && 'absolute! inset-y-0 right-0 z-20 max-w-[88%]! shadow-pop'" :style="{ width: compact ? '340px' : `${width}px` }" :aria-label="t('notes.shell.inspector.label')">
-    <div ref="strip" role="tablist" class="flex shrink-0 border-b border-line px-1.5" :aria-label="t('notes.shell.inspector.label')" @keydown.right.prevent="step(1)" @keydown.left.prevent="step(-1)">
+  <aside class="side-card relative mr-2! flex min-h-0 max-w-[55%] shrink-0 flex-col" :class="compact && 'absolute! inset-y-0 right-0 z-20 max-w-[88%]! shadow-pop'" :style="{ width: compact ? '340px' : `${width}px` }" :aria-label="t('notes.shell.inspector.label')">
+    <div ref="strip" role="tablist" class="flex shrink-0 gap-0.5 p-1.5 pb-0" :aria-label="t('notes.shell.inspector.label')" @keydown.right.prevent="step(1)" @keydown.left.prevent="step(-1)">
       <button
         v-for="x in choices"
         :key="x.id"
@@ -131,8 +131,8 @@ function startResize(e: PointerEvent) {
         :tabindex="tab === x.id ? 0 : -1"
         :aria-label="t(`notes.shell.inspector.${x.id}`)"
         :title="t(`notes.shell.inspector.${x.id}`)"
-        class="-mb-px grid h-[30px] flex-1 place-items-center border-b-2 focus-visible:-outline-offset-2"
-        :class="tab === x.id ? 'border-accent text-text' : 'border-transparent text-muted hover:text-text'"
+        class="grid h-7 flex-1 place-items-center rounded-[9px] focus-visible:-outline-offset-2"
+        :class="tab === x.id ? 'bg-hover text-text' : 'text-muted hover:text-text'"
         @click="select(x.id)"
       >
         <component :is="x.icon" :size="15" :stroke-width="1.75" aria-hidden="true" />
@@ -154,7 +154,7 @@ function startResize(e: PointerEvent) {
       <template v-else-if="tab === 'outgoing'">
         <ul v-if="links?.outgoing.length" class="px-1.5" :aria-label="t('notes.shell.inspector.outgoing')">
           <li v-for="o in links.outgoing" :key="`${o.embed}${o.target}`">
-            <button type="button" class="flex h-[26px] w-full items-center gap-1.5 rounded-sm px-1.5 text-left hover:bg-hover focus-visible:-outline-offset-2" :title="o.resolved ? o.resolved.path : t('notes.shell.inspector.unresolved')" @click="follow(o, $event)">
+            <button type="button" class="flex h-[26px] w-full items-center gap-1.5 rounded-[9px] px-1.5 text-left hover:bg-hover focus-visible:-outline-offset-2" :title="o.resolved ? o.resolved.path : t('notes.shell.inspector.unresolved')" @click="follow(o, $event)">
               <component :is="targetIcon(o)" :size="14" :stroke-width="1.75" class="shrink-0 text-faint" aria-hidden="true" />
               <span class="min-w-0 flex-1 truncate" :class="!o.resolved && 'text-muted'">{{ o.target }}</span>
               <span v-if="!o.resolved" class="shrink-0 text-2xs text-faint">{{ t("notes.shell.inspector.unresolved") }}</span>

@@ -29,7 +29,7 @@ const bad = (a: McpActivity) => a.outcome === "failed" || a.outcome === "denied"
 </script>
 <template>
   <section class="flex min-h-0 flex-col" :aria-label="t('agents.log.title')">
-    <header class="flex shrink-0 items-center gap-2 border-b border-line px-3 py-2">
+    <header class="flex shrink-0 items-center gap-2 px-3.5 py-2.5">
       <h2 class="font-semibold">{{ t("agents.log.title") }}</h2>
       <UiSearch v-model="search" class="ml-auto max-w-56!" :label="t('agents.log.filter')" />
       <IconButton :icon="Trash2" :size="14" :label="t('agents.log.clear')" :disabled="!mcp.log.length" @click="mcp.clear().catch(ui.fail)" />
@@ -37,9 +37,9 @@ const bad = (a: McpActivity) => a.outcome === "failed" || a.outcome === "denied"
     <UiEmpty v-if="!mcp.log.length" fill :icon="Bot" :title="t('agents.log.empty')" :body="t('agents.log.emptyBody')" />
     <p v-else-if="!shown.length" class="p-5 text-center text-muted" role="status">{{ t("agents.log.noMatch") }}</p>
     <ul v-else class="min-h-0 flex-1 overflow-y-auto" data-test="agent-log">
-      <li v-for="a in shown" :key="a.id" class="border-b border-line">
-        <button type="button" class="flex w-full items-start gap-2.5 px-3 py-1.5 text-left hover:bg-hover focus-visible:-outline-offset-2" :aria-expanded="open === a.id" @click="open = open === a.id ? null : a.id">
-          <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md" :class="CHANGES.has(a.action) ? 'bg-accent-soft text-accent' : 'bg-panel text-muted'">
+      <li v-for="a in shown" :key="a.id" class="border-t border-line">
+        <button type="button" class="flex w-full items-start gap-2.5 px-3.5 py-2 text-left hover:bg-hover focus-visible:-outline-offset-2" :aria-expanded="open === a.id" @click="open = open === a.id ? null : a.id">
+          <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-[8px]" :class="CHANGES.has(a.action) ? 'bg-accent-soft text-accent' : 'bg-hover text-muted'">
             <component :is="ACTION_ICONS[a.action]" :size="14" aria-hidden="true" />
           </span>
           <span class="min-w-0 flex-1">
@@ -58,13 +58,13 @@ const bad = (a: McpActivity) => a.outcome === "failed" || a.outcome === "denied"
             </span>
           </span>
         </button>
-        <div v-if="open === a.id" class="selectable px-3 pb-2 pl-[46px] text-xs">
+        <div v-if="open === a.id" class="selectable px-3.5 pb-2.5 pl-12 text-xs">
           <pre v-if="a.detail" class="max-h-60 overflow-auto whitespace-pre-wrap font-mono [overflow-wrap:anywhere]">{{ a.detail }}</pre>
           <p v-if="a.error" class="mt-1 text-danger [overflow-wrap:anywhere]">{{ a.error }}</p>
           <p class="mt-1 text-faint">{{ a.client }} · <span class="font-mono">{{ a.tool }}</span></p>
         </div>
       </li>
     </ul>
-    <p v-if="mcp.log.length" class="shrink-0 border-t border-line bg-panel px-3 py-1 text-xs text-faint">{{ t("agents.log.memory") }}</p>
+    <p v-if="mcp.log.length" class="shrink-0 border-t border-line px-3.5 py-1.5 text-xs text-faint">{{ t("agents.log.memory") }}</p>
   </section>
 </template>

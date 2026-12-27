@@ -86,7 +86,7 @@
 .md :not(pre) > code,
 .cm-note .md-inline-code {
   padding: 0.1em 0.3em;
-  border-radius: 3px;
+  border-radius: 5px;
   background: var(--hover);
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -94,7 +94,7 @@
 .md kbd {
   padding: 0 0.35em;
   border: 1px solid var(--edge);
-  border-radius: 3px;
+  border-radius: 5px;
   background: var(--raised);
   font-family: var(--font-mono);
   font-size: 0.85em;
@@ -212,9 +212,9 @@
   text-decoration: line-through;
 }
 .md-tag {
-  padding: 0 0.4em;
-  border-radius: 3px;
-  background: var(--accent-soft);
+  padding: 0.05em 0.6em;
+  border-radius: 999px;
+  background: var(--hover);
   color: var(--text);
   font-size: 0.92em;
   cursor: pointer;
@@ -225,7 +225,7 @@
   gap: 4px;
   padding: 0 6px;
   border: 1px solid var(--edge);
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--raised);
   color: var(--text);
   font-size: 0.9em;
@@ -240,8 +240,8 @@ button.md-chip:hover {
   color: var(--muted);
 }
 .md-pill {
-  padding: 0 6px;
-  border-radius: 3px;
+  padding: 0 8px;
+  border-radius: 999px;
   background: var(--hover);
 }
 .md-footnotes {
@@ -257,7 +257,7 @@ button.md-chip:hover {
 .md-code {
   position: relative;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 12px;
   background: var(--panel);
 }
 .md-code pre,
@@ -308,10 +308,8 @@ pre.md-code {
 .md-callout {
   --tone: var(--accent);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--tone) 35%, var(--line));
-  border-left: 3px solid var(--tone);
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--tone) 7%, var(--bg));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 8%, var(--bg));
 }
 [data-tone="blue"] {
   --tone: var(--tag-blue);
@@ -345,7 +343,7 @@ pre.md-code {
   align-items: center;
   gap: 7px;
   width: 100%;
-  padding: 0.4em 0.75em;
+  padding: 0.55em 0.9em;
   font-weight: 600;
   text-align: left;
 }
@@ -354,7 +352,7 @@ pre.md-code {
   color: var(--tone);
 }
 .md-callout-body {
-  padding: 0 0.75em 0.5em;
+  padding: 0 0.9em 0.7em;
 }
 .md-callout-body > :last-child,
 .md-embed .md > :last-child {
@@ -391,7 +389,7 @@ pre.md-code {
 .md-image {
   display: inline-block;
   max-width: 100%;
-  border-radius: 4px;
+  border-radius: 10px;
   object-fit: contain;
 }
 .md-audio {
@@ -404,7 +402,7 @@ pre.md-code {
   max-width: 560px;
   padding: 6px 10px;
   border: 1px dashed var(--edge);
-  border-radius: 5px;
+  border-radius: 12px;
   font-size: 13px;
   line-height: 18px;
 }
@@ -415,7 +413,7 @@ pre.md-code {
 .md-embed {
   margin: 0.4em 0;
   padding: 0.3em 0 0.3em 0.9em;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--edge);
 }
 .md-embed-title {
   display: flex;
@@ -428,7 +426,7 @@ pre.md-code {
   margin: 0.4em 0 0.75em;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 12px;
   background: var(--panel);
   font-size: 13px;
   line-height: 18px;
@@ -468,8 +466,11 @@ pre.md-code {
   display: grid;
   grid-template-columns: minmax(90px, auto) 1fr;
   gap: 3px 16px;
-  padding-bottom: 0.75em;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.25em;
+  padding: 0.75em 1em;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
   font-size: 0.93em;
 }
 .md-properties dt {
@@ -574,18 +575,21 @@ pre.md-code {
   color: var(--muted);
 }
 .cm-note .cm-line.md-callout-line {
-  padding: 0 12px;
-  border-left: 3px solid var(--tone);
-  background: color-mix(in srgb, var(--tone) 7%, var(--bg));
+  padding: 0 14px;
+  background: color-mix(in srgb, var(--tone) 8%, var(--bg));
 }
 .cm-note .cm-line.md-callout-first {
-  padding-top: 5px;
-  border-radius: 5px 5px 0 0;
+  padding-top: 7px;
+  border-radius: 12px 12px 0 0;
   font-weight: 600;
 }
+.cm-note .cm-line.md-callout-first:has(.cm-foldPlaceholder) {
+  padding-bottom: 7px;
+  border-radius: 12px;
+}
 .cm-note .cm-line.md-callout-last {
-  padding-bottom: 5px;
-  border-radius: 0 0 5px 5px;
+  padding-bottom: 7px;
+  border-radius: 0 0 12px 12px;
 }
 .md-callout-mark {
   display: inline-flex;
@@ -605,12 +609,12 @@ pre.md-code {
   background: var(--panel);
 }
 .cm-note .cm-line.md-code-first {
-  padding-top: 3px;
-  border-radius: 5px 5px 0 0;
+  padding-top: 7px;
+  border-radius: 12px 12px 0 0;
 }
 .cm-note .cm-line.md-code-last {
-  padding-bottom: 3px;
-  border-radius: 0 0 5px 5px;
+  padding-bottom: 7px;
+  border-radius: 0 0 12px 12px;
 }
 .cm-note .md-code-live .md-code-tools {
   font-family: var(--font-sans);
@@ -660,8 +664,10 @@ pre.md-code {
 
 .md-props,
 .md-props-bar {
-  padding: 4px 6px 8px;
-  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 18px;
@@ -670,7 +676,7 @@ pre.md-code {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-bottom: 4px;
+  padding: 4px 6px 4px 14px;
 }
 .md-props-row {
   display: flex;
@@ -681,7 +687,7 @@ pre.md-code {
 .md-props-input {
   height: 24px;
   padding: 0 6px;
-  border-radius: 4px;
+  border-radius: 8px;
   background: transparent;
 }
 .md-props-name {

@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <ViewPage :title="t('nav.dashboards')" :body="t('observe.dashboard.pageBody')" :empty="entities.loaded && !dashboards.length && !entities.lists.observeSource.length">
+  <ViewPage heading under :title="t('nav.dashboards')" :body="t('observe.dashboard.pageBody')" :empty="entities.loaded && !dashboards.length && !entities.lists.observeSource.length">
     <template #empty>
       <UiEmpty fill :icon="LayoutDashboard" :title="t('observe.dashboard.none')" :body="t('observe.dashboard.noneBody')">
         <button ref="first" type="button" class="btn btn-primary" @click="ui.open('dashboardNew', {})"><Plus :size="14" aria-hidden="true" />{{ t("observe.dashboard.new") }}</button>
@@ -94,22 +94,25 @@ onBeforeUnmount(() => {
       <button ref="first" type="button" class="btn btn-primary" @click="ui.open('dashboardNew', {})"><Plus :size="14" aria-hidden="true" />{{ t("observe.dashboard.new") }}</button>
     </template>
     <ViewSection :title="t('observe.dashboard.list')">
-      <UiEmpty v-if="entities.loaded && !dashboards.length" small class="max-w-none! rounded-md border border-dashed border-line" :title="t('observe.dashboard.none')" :body="t('observe.dashboard.noneBody')" />
-      <ul v-else class="border-t border-line">
-        <li v-for="d in dashboards" :key="d.id" class="flex items-center gap-1 border-b border-line py-1.5">
+      <UiEmpty v-if="entities.loaded && !dashboards.length" small class="max-w-none! rounded-card border border-dashed border-line" :title="t('observe.dashboard.none')" :body="t('observe.dashboard.noneBody')" />
+      <ul v-else class="list-card">
+        <li v-for="d in dashboards" :key="d.id">
+          <button type="button" class="list-open" @click="openDashboard(d.id)">
+            <span class="list-icon"><LayoutDashboard :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
+            <span class="min-w-0"><span class="block truncate font-semibold">{{ d.name }}</span><span class="block truncate text-xs text-muted">{{ about(d) }}</span></span>
+          </button>
           <IconButton :icon="Star" :size="14" :class="d.favorite && 'text-accent! [&_svg]:fill-current'" :aria-pressed="d.favorite" class="bg-transparent!" :label="t(d.favorite ? 'observe.dashboard.unfavorite' : 'observe.dashboard.favorite', { name: d.name })" @click="favorite(d)" />
-          <button type="button" class="group flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 rounded-sm px-1.5 py-1 text-left" @click="openDashboard(d.id)"><span class="min-w-0 truncate font-semibold group-hover:underline">{{ d.name }}</span><span class="text-xs text-muted">{{ about(d) }}</span></button>
           <UiMenu :items="menuOf(d)" align="end"><IconButton :icon="EllipsisVertical" :size="14" :label="t('observe.dashboard.menuOf', { name: d.name })" /></UiMenu>
         </li>
       </ul>
     </ViewSection>
     <ViewSection :title="t('observe.source.list')" :body="t('observe.source.body')">
       <template #actions><button type="button" class="btn" @click="ui.open('observeSource', {})"><Plus :size="14" aria-hidden="true" />{{ t("observe.source.new") }}</button></template>
-      <UiEmpty v-if="entities.loaded && !entities.lists.observeSource.length" small class="max-w-none! rounded-md border border-dashed border-line" :title="t('observe.source.none')" :body="t('observe.source.noneBody')" />
-      <ul v-else class="border-t border-line">
-        <li v-for="s in entities.lists.observeSource" :key="s.id" class="border-b border-line py-2">
+      <UiEmpty v-if="entities.loaded && !entities.lists.observeSource.length" small class="max-w-none! rounded-card border border-dashed border-line" :title="t('observe.source.none')" :body="t('observe.source.noneBody')" />
+      <ul v-else class="list-card">
+        <li v-for="s in entities.lists.observeSource" :key="s.id" class="flex-col items-stretch! justify-center gap-0! py-2.5 pl-3.5">
           <div class="flex items-center gap-3">
-            <component :is="SOURCE_FORMS[s.kind].icon" :size="18" :stroke-width="1.5" class="shrink-0 text-muted" aria-hidden="true" />
+            <span class="list-icon"><component :is="SOURCE_FORMS[s.kind].icon" :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
             <div class="min-w-0 flex-1">
               <p class="flex items-center gap-2"><span class="truncate font-semibold">{{ s.name }}</span><EnvBadge :env="s.environment" /><span class="shrink-0 text-xs text-muted">{{ kindName(s.kind) }}</span></p>
               <p class="truncate font-mono text-xs text-muted">{{ place(s) }}</p>
@@ -121,8 +124,8 @@ onBeforeUnmount(() => {
               <IconButton :icon="Trash2" :size="14" :label="t('observe.source.deleteOf', { name: s.name })" @click="attempt(deleteSource(s))" />
             </div>
           </div>
-          <p v-if="tests.get(s.id)?.ok !== undefined" role="status" class="mt-1 pl-[30px] text-xs text-live">{{ t("observe.source.testOk") }} <span class="text-muted">{{ tests.get(s.id)!.ok }}</span></p>
-          <p v-else-if="tests.get(s.id)?.error" role="alert" class="selectable mt-1 pl-[30px] text-xs [overflow-wrap:anywhere]"><span class="font-medium text-danger">{{ t(`errors.${tests.get(s.id)!.error!.code}.title`) }}</span> <span class="text-muted">{{ t(`errors.${tests.get(s.id)!.error!.code}.action`) }} {{ tests.get(s.id)!.error!.message }}</span></p>
+          <p v-if="tests.get(s.id)?.ok !== undefined" role="status" class="mt-1 pl-[46px] text-xs text-live">{{ t("observe.source.testOk") }} <span class="text-muted">{{ tests.get(s.id)!.ok }}</span></p>
+          <p v-else-if="tests.get(s.id)?.error" role="alert" class="selectable mt-1 pl-[46px] text-xs [overflow-wrap:anywhere]"><span class="font-medium text-danger">{{ t(`errors.${tests.get(s.id)!.error!.code}.title`) }}</span> <span class="text-muted">{{ t(`errors.${tests.get(s.id)!.error!.code}.action`) }} {{ tests.get(s.id)!.error!.message }}</span></p>
         </li>
       </ul>
     </ViewSection>

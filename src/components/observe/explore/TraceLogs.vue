@@ -80,9 +80,9 @@ load();
 </script>
 <template>
   <div class="flex h-full flex-col">
-    <header class="shrink-0 border-b border-line px-4 py-2.5">
+    <header class="shrink-0 px-4 pb-2 pt-1">
       <div class="flex flex-wrap items-center gap-2">
-        <h2 class="text-base font-semibold">{{ t(traceId ? "observe.explore.traceLogs" : "observe.explore.nearLogs") }}</h2>
+        <h2 class="text-lg font-semibold">{{ t(traceId ? "observe.explore.traceLogs" : "observe.explore.nearLogs") }}</h2>
         <SourceSelect v-model="chosen" class="w-56!" :sources="able" />
         <DataSourceSelect v-if="chosen && needsDataSource(chosen)" v-model="dataSource" :source="chosen" signal="logs" @ready="load" />
         <button v-if="chosen && needsDataSource(chosen)" type="button" class="btn" :disabled="waiting" @click="load"><Play :size="13" aria-hidden="true" />{{ t("observe.explore.run") }}</button>
@@ -91,7 +91,7 @@ load();
       </div>
       <p v-if="traceId" class="selectable mt-1 truncate font-mono text-xs text-muted">{{ traceId }}</p>
     </header>
-    <div v-if="data" class="shrink-0 border-b border-line px-4 py-2" role="status">
+    <div v-if="data" class="mb-3 shrink-0 px-4" :class="!data.exact && 'mx-4 rounded-[14px] border border-line bg-raised px-3.5! py-2.5'" role="status">
       <p v-if="data.exact" class="flex items-center gap-2 text-muted"><Link2 :size="14" class="shrink-0" aria-hidden="true" />{{ t("observe.explore.exact", { n: formatNumber(data.lines.length) }, data.lines.length) }}</p>
       <template v-else>
         <p class="flex items-start gap-2">
@@ -110,6 +110,6 @@ load();
     <p v-else-if="busy && !data" class="flex items-center gap-2 px-4 py-6 text-muted" role="status"><UiSpinner />{{ t("observe.explore.loadingLogs") }}</p>
     <UiEmpty v-else-if="!chosen" :icon="ScrollText" :title="t('observe.explore.chooseLogs')" :body="t('observe.explore.chooseLogsBody', { name: sourceTitle(source) })" />
     <UiEmpty v-else-if="data && !data.lines.length" :icon="ScrollText" :title="t('observe.explore.noLogs')" :body="t('observe.explore.noLogsBody')" />
-    <LogList v-if="data?.lines.length" class="min-h-0 flex-1" :class="busy && 'opacity-60'" :lines="data.lines" @trace="(id) => id !== traceId && emit('go', { type: 'trace', source: data!.source, traceId: id, range: around(fromMs, toMs, 60), service })" />
+    <LogList v-if="data?.lines.length" class="box mx-4 mb-4 min-h-0 flex-1 max-sm:mx-2 max-sm:mb-2" :class="busy && 'opacity-60'" :lines="data.lines" @trace="(id) => id !== traceId && emit('go', { type: 'trace', source: data!.source, traceId: id, range: around(fromMs, toMs, 60), service })" />
   </div>
 </template>

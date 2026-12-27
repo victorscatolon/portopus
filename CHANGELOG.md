@@ -21,6 +21,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Boards are now laid out like Jira:** cards show type, key, priority and person as icons, clicking a face filters by person, and a new card starts at the
   foot of its column. An open card has its fields in "Details" and, in a tab of its own, in a column at the side. Comments come newest first, next to the
   box to write, and the history is a tab beside them. A finished subtask has its colour again.
+- Dashboards, notes and AI agents follow the look too. Each widget is a card, and logs, errors and traces are lists under their own bar. In a note, the
+  properties, code and callouts are rounded blocks, and the links and outline are a card beside the text. What an agent can read is marked in green and what it
+  can change in coral.
 
 ## [0.6.1] - 2026-12-26
 

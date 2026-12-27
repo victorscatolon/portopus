@@ -45,13 +45,13 @@ const page = ref<HTMLElement | null>(null);
 onBeforeUnmount(useTabs().register(props.leafId, { focus: () => page.value?.querySelector<HTMLElement>("[role=tab][tabindex='0']")?.focus() }));
 </script>
 <template>
-  <ViewPage :title="t('agents.title')" flush>
+  <ViewPage heading under :title="t('agents.title')" flush>
     <template #start>
-      <div class="flex min-w-0 items-center gap-2" role="status">
+      <SegmentedTabs v-model="view" :items="views" :label="t('agents.views')" />
+      <div class="ml-auto flex min-w-0 items-center gap-2 rounded-full px-2.5 py-0.5 text-xs" :class="running ? 'bg-live-soft' : 'text-muted'" role="status">
         <span class="size-2 shrink-0 rounded-full" :class="running ? 'bg-live' : 'border border-edge'" aria-hidden="true" />
         <span class="min-w-0 truncate">{{ running ? t("agents.on", { address: `127.0.0.1:${mcp.status?.port}` }) : t("agents.off") }}</span>
       </div>
-      <SegmentedTabs v-model="view" :items="views" :label="t('agents.views')" />
     </template>
     <template #actions>
       <button type="button" class="btn" :class="!running && 'btn-primary'" :disabled="mcp.busy || !mcp.status" @click="toggle">
@@ -61,12 +61,12 @@ onBeforeUnmount(useTabs().register(props.leafId, { focus: () => page.value?.quer
     <UiError v-if="failure && !mcp.status" :error="failure" @retry="load" />
     <p v-else-if="!mcp.status || !mcp.config" class="flex items-center gap-2 p-5 text-muted" role="status"><UiSpinner />{{ t("common.loading") }}</p>
     <div v-else ref="page" class="flex min-h-0 flex-1 flex-col @[980px]:flex-row">
-      <div class="min-h-0 min-w-0 flex-[3] overflow-y-auto px-4 pb-10 pt-4">
+      <div class="min-h-0 min-w-0 flex-[3] overflow-y-auto px-6 pb-10 pt-3 @max-2xl:px-4">
         <AccessPanel v-if="view === 'access'" :config="mcp.config" />
         <InstallPanel v-else-if="view === 'install'" :status="mcp.status" />
         <OptionsPanel v-else :config="mcp.config" />
       </div>
-      <ActivityLog class="min-w-0 flex-[2] border-line @max-[980px]:border-t @[980px]:border-l" />
+      <ActivityLog class="side-card mr-2! min-w-0 @max-[980px]:mt-2! flex-[2] overflow-hidden" />
     </div>
   </ViewPage>
 </template>

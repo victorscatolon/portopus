@@ -12,7 +12,7 @@ const right = computed(() => props.columns.map((_, c) => props.rows.length > 0 &
   <div class="h-full overflow-auto" tabindex="0" role="region" :aria-label="label">
     <p v-if="!rows.length" class="grid h-full place-items-center text-muted">{{ t("observe.dashboard.noRows") }}</p>
     <table v-else class="selectable w-full border-collapse text-xs">
-      <thead class="sticky top-0 bg-bg">
+      <thead class="sticky top-0 bg-[var(--sheet,var(--bg))]">
         <tr class="border-b border-line text-muted"><th v-for="(c, i) in columns" :key="i" scope="col" class="whitespace-nowrap px-2 py-1 font-medium" :class="right[i] ? 'text-right' : 'text-left'">{{ c }}</th></tr>
       </thead>
       <tbody>

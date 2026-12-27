@@ -103,7 +103,7 @@ function onKey(e: KeyboardEvent, row: Row) {
           :aria-level="row.depth + 1"
           :aria-expanded="row.tag.children.length ? row.open : undefined"
           :tabindex="row.tag.name === tabStop ? 0 : -1"
-          class="flex h-[26px] items-center gap-1.5 rounded-sm pr-2 hover:bg-hover focus-visible:-outline-offset-2"
+          class="flex h-[26px] items-center gap-1.5 rounded-[9px] pr-2 hover:bg-hover focus-visible:-outline-offset-2"
           :style="{ paddingLeft: `${4 + row.depth * 12}px` }"
           @focus="focused = row.tag.name"
           @click="search(row.tag)"

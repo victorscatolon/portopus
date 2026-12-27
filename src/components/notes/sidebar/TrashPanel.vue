@@ -29,7 +29,7 @@ const { start, end, total, onScroll } = useVirtualRows(box, () => items.value.le
     <div ref="box" class="min-h-0 flex-1 overflow-y-auto px-1.5 pb-4" @scroll.passive="onScroll">
       <UiEmpty v-if="!items.length" small :icon="Trash2" :title="$t('notes.shell.trash.empty')" />
       <ul class="relative" :style="{ height: `${total}px` }" :aria-label="$t('notes.shell.trash.label')">
-        <li v-for="(x, i) in items.slice(start, end)" :key="x.ref.id" class="absolute inset-x-0 flex h-10 items-center gap-1.5 rounded-sm px-1.5 hover:bg-hover" :style="{ top: `${(start + i) * HEIGHT}px` }">
+        <li v-for="(x, i) in items.slice(start, end)" :key="x.ref.id" class="absolute inset-x-0 flex h-10 items-center gap-1.5 rounded-[9px] px-1.5 hover:bg-hover" :style="{ top: `${(start + i) * HEIGHT}px` }">
           <component :is="x.ref.type === 'note' ? FileText : Paperclip" :size="14" :stroke-width="1.75" class="shrink-0 text-faint" aria-hidden="true" />
           <div class="min-w-0 flex-1">
             <p v-tip="{ text: x.name, side: 'right' }" class="truncate">{{ x.name }}</p>
