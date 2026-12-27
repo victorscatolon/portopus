@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, EllipsisVertical, FileOutput, LayoutDashboard, LayoutGrid, Pencil, Plus, RefreshCw, Settings2, Trash2 } from "@lucide/vue";
+import { Check, EllipsisVertical, FileOutput, ChartColumn, LayoutGrid, Pencil, Plus, RefreshCw, Settings2, Trash2 } from "@lucide/vue";
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import WidgetCard from "@/components/observe/WidgetCard.vue";
@@ -162,7 +162,7 @@ const add = () => ui.open("observeWidget", { value: newWidget(props.pane.dashboa
 const menu = computed<MenuItem[]>(() => [
   { label: t("observe.dashboard.settings"), icon: Settings2, run: () => ui.open("dashboardEdit", { value: dashboard.value! }) },
   { label: t("observe.dashboard.export"), icon: FileOutput, run: () => void exportDashboard(dashboard.value!).catch(ui.fail) },
-  { label: t("observe.dashboard.all"), icon: LayoutDashboard, run: () => useTabs().openSingleton("dashboards") },
+  { label: t("observe.dashboard.all"), icon: ChartColumn, run: () => useTabs().openSingleton("dashboards") },
   { separator: true },
   { label: t("common.delete"), icon: Trash2, danger: true, run: () => void deleteDashboard(dashboard.value!).catch(ui.fail) },
 ]);
@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <div class="@container flex h-full flex-col">
-    <UiEmpty v-if="!dashboard && entities.loaded" :icon="LayoutDashboard" :title="t('observe.dashboard.missing')" :body="t('observe.dashboard.missingBody')" />
+    <UiEmpty v-if="!dashboard && entities.loaded" :icon="ChartColumn" :title="t('observe.dashboard.missing')" :body="t('observe.dashboard.missingBody')" />
     <template v-if="dashboard">
       <h1 class="sr-only">{{ dashboard.name }}</h1>
       <div class="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 px-4 pb-2 pt-1" role="toolbar" :aria-label="t('observe.dashboard.controls')">

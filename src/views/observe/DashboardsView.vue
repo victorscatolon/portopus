@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Copy, EllipsisVertical, FileInput, FileOutput, LayoutDashboard, Pencil, Plus, Settings2, Star, TextCursorInput, Trash2 } from "@lucide/vue";
+import { Copy, EllipsisVertical, FileInput, FileOutput, ChartColumn, Pencil, Plus, Settings2, Star, TextCursorInput, Trash2 } from "@lucide/vue";
 import { computed, onBeforeUnmount, reactive, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import EnvBadge from "@/components/EnvBadge.vue";
@@ -83,7 +83,7 @@ onBeforeUnmount(() => {
 <template>
   <ViewPage heading under :title="t('nav.dashboards')" :body="t('observe.dashboard.pageBody')" :empty="entities.loaded && !dashboards.length && !entities.lists.observeSource.length">
     <template #empty>
-      <UiEmpty fill :icon="LayoutDashboard" :title="t('observe.dashboard.none')" :body="t('observe.dashboard.noneBody')">
+      <UiEmpty fill :icon="ChartColumn" :title="t('observe.dashboard.none')" :body="t('observe.dashboard.noneBody')">
         <button ref="first" type="button" class="btn btn-primary" @click="ui.open('dashboardNew', {})"><Plus :size="14" aria-hidden="true" />{{ t("observe.dashboard.new") }}</button>
         <button type="button" class="btn" @click="ui.open('observeSource', {})"><Plus :size="14" aria-hidden="true" />{{ t("observe.source.new") }}</button>
         <button type="button" class="btn" @click="ui.open('import', { areas: ['dashboards'] })"><FileInput :size="14" aria-hidden="true" />{{ t("import.action") }}</button>
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
       <ul v-else class="list-card">
         <li v-for="d in dashboards" :key="d.id">
           <button type="button" class="list-open" @click="openDashboard(d.id)">
-            <span class="list-icon"><LayoutDashboard :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
+            <span class="list-icon"><ChartColumn :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
             <span class="min-w-0"><span class="block truncate font-semibold">{{ d.name }}</span><span class="block truncate text-xs text-muted">{{ about(d) }}</span></span>
           </button>
           <IconButton :icon="Star" :size="14" :class="d.favorite && 'text-accent! [&_svg]:fill-current'" :aria-pressed="d.favorite" class="bg-transparent!" :label="t(d.favorite ? 'observe.dashboard.unfavorite' : 'observe.dashboard.favorite', { name: d.name })" @click="favorite(d)" />

@@ -1,5 +1,5 @@
 /** What can be opened to the agents, by area, and the icons of the log. */
-import { Braces, ChartLine, Database, DatabaseZap, FileInput, FileText, Eye, KeySquare, LayoutDashboard, NotebookText, SquareKanban, Pencil, ArrowLeftRight, Search, Send, Server, SquareTerminal, TextSearch, Trash2 } from "@lucide/vue";
+import { Braces, ChartLine, Database, DatabaseZap, FileInput, FileText, Eye, KeySquare, ChartColumn, NotebookText, SquareKanban, Pencil, ArrowLeftRight, Search, Send, Server, SquareTerminal, TextSearch, Trash2 } from "@lucide/vue";
 import type { Component } from "vue";
 import type { Environment } from "@/ipc/bindings/Environment";
 import type { McpAccess } from "@/ipc/bindings/McpAccess";
@@ -15,7 +15,7 @@ export const AREAS: McpArea[] = ["hosts", "databases", "credentials", "notes", "
 /** The same as `McpArea::writable`, in the core. */
 export const writable = (area: McpArea) => area !== "credentials" && area !== "sources";
 
-export const AREA_ICONS: Record<McpArea, Component> = { hosts: Server, databases: Database, credentials: KeySquare, notes: NotebookText, apis: Braces, dashboards: LayoutDashboard, boards: SquareKanban, sources: ChartLine };
+export const AREA_ICONS: Record<McpArea, Component> = { hosts: Server, databases: Database, credentials: KeySquare, notes: NotebookText, apis: Braces, dashboards: ChartColumn, boards: SquareKanban, sources: ChartLine };
 export const ACTION_ICONS: Record<McpAction, Component> = {
   read: Eye, write: Pencil, delete: Trash2, search: Search, query: TextSearch, execute: DatabaseZap, command: SquareTerminal,
   fileRead: FileText, fileWrite: FileInput, transfer: ArrowLeftRight, secret: KeySquare, send: Send,

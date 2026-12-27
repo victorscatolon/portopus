@@ -90,6 +90,8 @@ and of its empty state. Names of hosts and other data are never in Fredoka. All 
   `.status-tag` with `.tone-toDo`, `.tone-doing` or `.tone-done`. Their text is always `--text`; the colour is only in the background.
 - The logo of a host carries its port (`HostMark.vue`): lit in `live` while connected, turning while it connects, absent when it is off.
 - An empty page has no tool bar: `UiEmpty` with `fill`, in the middle, says what the page is for and carries the actions.
+- The rail has a group for each purpose: servers, projects, notes and tools, access. The app itself (agents, sync, preferences) stays at the
+  bottom, always in sight; in a low window the buttons are shorter and only the groups scroll. A new page goes in the group of what it is for.
 - The order of the rail is in `src/lib/nav.ts`, and the icon of each page in `src/lib/pane-info.ts`.
 - Buttons that import only say "Import" and open `ImportHub.vue`, where the source is chosen. A new source goes into
   `src/lib/import-sources.ts`.

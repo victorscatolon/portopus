@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Braces, ChartLine, LayoutDashboard, Play, SearchX, Square, X } from "@lucide/vue";
+import { Braces, ChartLine, ChartColumn, Play, SearchX, Square, X } from "@lucide/vue";
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useId, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import DataSourceSelect from "@/components/observe/explore/DataSourceSelect.vue";
@@ -232,7 +232,7 @@ const noFilters = computed(() => !Object.values(draft.filters).some(Boolean));
         <span v-if="size >= LIMITS[draft.signal] && answer.result.type !== 'series'">{{ t("observe.explore.limited") }}</span>
         <span v-if="outdated && !busy" class="font-medium text-text">{{ t("observe.explore.outdated") }}</span>
         <span class="flex-1" />
-        <button type="button" class="btn btn-quiet -mr-1.5 h-6! px-2! text-xs" :disabled="!!missing" @click="saveWidget"><LayoutDashboard :size="13" aria-hidden="true" />{{ t("observe.explore.saveWidget") }}</button>
+        <button type="button" class="btn btn-quiet -mr-1.5 h-6! px-2! text-xs" :disabled="!!missing" @click="saveWidget"><ChartColumn :size="13" aria-hidden="true" />{{ t("observe.explore.saveWidget") }}</button>
       </div>
       <UiError v-if="setup" :error="setup" :on-retry="prepare" />
       <UiError v-else-if="error" class="m-3" :error="error" inline :on-retry="run" />

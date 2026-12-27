@@ -18,6 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - The light and dark themes have the colours of portopus.dev, and the window is lighter: fewer dividers, the work on a sheet, and rounder
   buttons, fields and cards. The other themes keep their colours.
+- The pages in the rail are grouped by what they are for: servers, projects, notes and tools, and access. Agents, sync and preferences stay in
+  sight at the bottom, also in a low window. Dashboards have an icon of their own, no longer close to the one of the deck.
 - The deck has new cards: the logo of a host lights up while it is connected, and files, databases and screens are icons beside the terminal.
 - The terminal, its panel and input, the file panels and the transfers follow the same look. A paused transfer no longer has the colour of a
   running one, and the file panel in use has its path outlined.
