@@ -130,20 +130,20 @@ function onKey(mode: "move" | "resize", e: KeyboardEvent) {
 }
 </script>
 <template>
-  <article class="group/widget relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-md border bg-bg" :class="editing ? 'border-edge' : 'border-line'" :aria-label="title" :aria-busy="busy">
-    <header class="flex h-8 shrink-0 items-center gap-1.5 pl-2.5 pr-1" :class="editing && movable && 'cursor-move touch-none bg-panel'" @pointerdown="editing && movable && !($event.target as HTMLElement).closest('button:not([data-grip])') && emit('grab', 'move', $event)">
+  <article class="group/widget relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-card border bg-raised [--sheet:var(--raised)]" :class="editing ? 'border-edge' : 'border-line'" :aria-label="title" :aria-busy="busy">
+    <header class="flex h-9 shrink-0 items-center gap-1.5 pl-3.5 pr-1.5" :class="editing && movable && 'cursor-move touch-none bg-panel'" @pointerdown="editing && movable && !($event.target as HTMLElement).closest('button:not([data-grip])') && emit('grab', 'move', $event)">
       <button v-if="editing && movable" type="button" data-grip class="icon-btn -ml-1.5 size-6! cursor-move" :aria-label="t('observe.dashboard.move', { name: title })" :title="t('observe.dashboard.moveHint')" @keydown="onKey('move', $event)"><GripVertical :size="14" aria-hidden="true" /></button>
-      <h2 class="min-w-0 truncate text-xs font-semibold" :title="title">{{ title }}</h2>
+      <h2 class="min-w-0 truncate font-semibold" :title="title">{{ title }}</h2>
       <EnvBadge :env="sourceEnv(widget.source)" />
       <span class="flex-1" />
       <UiSpinner v-if="busy && loaded" :size="12" class="text-faint" />
       <UiMenu :items="menu" align="end"><IconButton class="size-6!" :icon="EllipsisVertical" :size="14" :label="t('observe.dashboard.menuOf', { name: title })" /></UiMenu>
     </header>
-    <div class="min-h-0 flex-1 px-1.5 pb-1.5" :class="editing && 'pointer-events-none select-none'">
-      <div v-if="!prepared.ok" class="pointer-events-auto flex h-full flex-col gap-2 overflow-auto px-1">
+    <div class="min-h-0 flex-1 px-1.5 pb-2" :class="editing && 'pointer-events-none select-none'">
+      <div v-if="!prepared.ok" class="pointer-events-auto flex h-full flex-col gap-2 overflow-auto px-2">
         <p class="text-muted">{{ problem }}</p>
         <template v-if="prepared.reason === 'review'">
-          <pre class="selectable min-h-10 flex-1 overflow-auto whitespace-pre-wrap rounded-sm bg-panel px-2 py-1.5 font-mono text-xs [overflow-wrap:anywhere]" tabindex="0" :aria-label="t('observe.dashboard.query')">{{ widget.query.expression }}</pre>
+          <pre class="selectable min-h-10 flex-1 overflow-auto whitespace-pre-wrap rounded-md bg-panel px-2.5 py-1.5 font-mono text-xs [overflow-wrap:anywhere]" tabindex="0" :aria-label="t('observe.dashboard.query')">{{ widget.query.expression }}</pre>
           <div class="flex flex-wrap items-center gap-2"><button type="button" class="btn" :disabled="confirming" @click="accept">{{ t("observe.dashboard.runQuery") }}</button><span class="text-xs text-muted">{{ t("observe.dashboard.runsOn", { name: sourceName(widget.source) ?? "" }) }}</span></div>
         </template>
         <RefPicker v-else-if="prepared.reason === 'noSource'" class="max-w-80 shrink-0" :model-value="null" :signals="signals" :label="t('observe.dashboard.source')" :placeholder="t('observe.dashboard.sourcePlaceholder')" @update:model-value="$event && emit('source', $event)" />
@@ -153,13 +153,13 @@ function onKey(mode: "move" | "resize", e: KeyboardEvent) {
         <div class="min-h-0 flex-1" :class="(error || (busy && minutes !== Math.round((loaded.range.toMs - loaded.range.fromMs) / 60000))) && 'opacity-55'">
           <WidgetView :kind="widget.kind" :result="loaded.result" :range="loaded.range" :label="title" :preset="widget.query.preset" @trace="openTrace" @error="openError" @open-trace="openTrace($event.traceId)" />
         </div>
-        <p v-if="error" role="status" class="mt-1 flex shrink-0 items-center gap-1.5 rounded-sm bg-danger-soft px-1.5 py-0.5 text-xs" :title="error.message">
+        <p v-if="error" role="status" class="mt-1 flex shrink-0 items-center gap-1.5 rounded-md bg-danger-soft px-2 py-0.5 text-xs" :title="error.message">
           <Clock :size="12" class="shrink-0 text-danger" aria-hidden="true" />
           <span class="min-w-0 flex-1 truncate">{{ t("observe.dashboard.stale", { when: age }) }} {{ t(`errors.${error.code}.title`) }}</span>
           <button type="button" class="shrink-0 rounded-sm px-1 font-medium underline" @click="ask('manual')">{{ t("common.retry") }}</button>
         </p>
       </div>
-      <div v-else-if="error" role="status" class="flex h-full gap-2 overflow-auto px-1">
+      <div v-else-if="error" role="status" class="flex h-full gap-2 overflow-auto px-2">
         <TriangleAlert :size="15" class="mt-px shrink-0 text-danger" aria-hidden="true" />
         <div class="selectable min-w-0 flex-1">
           <p class="font-semibold">{{ t(`errors.${error.code}.title`) }}</p>

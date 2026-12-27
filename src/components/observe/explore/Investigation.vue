@@ -60,7 +60,7 @@ defineExpose({ openError, openTrace, reset });
 </script>
 <template>
   <div ref="root" class="flex h-full flex-col" @keydown="onKey">
-    <nav v-if="steps.length" class="flex h-8 shrink-0 items-center gap-1 border-b border-line bg-panel px-2 text-xs" :aria-label="t('observe.explore.path')">
+    <nav v-if="steps.length" class="flex h-8 shrink-0 items-center gap-1 px-2.5 text-xs" :aria-label="t('observe.explore.path')">
       <button type="button" data-back class="btn btn-quiet h-6! px-1.5! text-xs" :title="`${t('common.back')} (Alt+←)`" @click="back()"><ArrowLeft :size="13" aria-hidden="true" />{{ t("common.back") }}</button>
       <ol class="flex min-w-0 items-center gap-1">
         <li class="shrink-0"><button type="button" class="rounded-sm px-1 text-muted hover:text-text hover:underline" @click="back(0)">{{ title }}</button></li>

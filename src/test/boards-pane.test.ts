@@ -48,7 +48,7 @@ beforeEach(() => {
   const entities = useEntities();
   Object.assign(entities.lists, boardEntities());
   entities.loaded = true;
-  useVault().status = { state: "unlocked", keychainAvailable: false, keychainEnabled: false };
+  useVault().status = { state: "unlocked", keychainAvailable: false, keychainEnabled: false, autoUnlock: false };
 });
 afterEach(() => {
   open.splice(0).forEach((close) => close());
@@ -249,8 +249,8 @@ describe("the parts of a card", () => {
   it("reads the history only when it is opened", async () => {
     const { side } = await panel("bl-shop", "SHOP-41");
     expect(sent("board_history")).toEqual([]);
-    const history = side.get('section[aria-label="History"]');
-    await history.get("button").trigger("click");
+    const history = side.get('section[aria-label="Activity"]');
+    await history.findAll("[role=tab]").find((x) => x.text() === "History")!.trigger("click");
     await until(() => expect(history.text()).toContain("Status: To do → In progress"));
     expect(history.text()).toContain("Assignee: – → Alex Moreau");
     expect(history.text()).toContain("Story points: 2 → 3");

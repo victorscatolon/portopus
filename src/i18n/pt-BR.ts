@@ -1,5 +1,6 @@
 import accounts from "./accounts/index.pt-BR";
 import agents from "./agents/index.pt-BR";
+import tools from "./tools/index.pt-BR";
 import api from "./api/index.pt-BR";
 import remote from "./desktop/forms.pt-BR";
 import desktopPane from "./desktop/pane.pt-BR";
@@ -18,12 +19,13 @@ export default {
     name: "Nome", optional: "opcional", removeItem: "Remover {name}", retry: "Tentar de novo", save: "Salvar",
     selectAll: "Selecionar tudo", tags: "Tags", unfavorite: "Tirar dos favoritos",
   },
-  nav: { git: "Git", label: "Navegação", deck: "Deck", terminals: "Terminal", apis: "APIs", tunnels: "Túneis", containers: "Containers", snippets: "Snippets", dashboards: "Painéis", boards: "Quadros", credentials: "Chaves", identities: "Identidades", agents: "Agentes de IA", sync: "Sincronização", settings: "Preferências" },
+  nav: { group: { servers: "Servidores", projects: "Projetos", library: "Notas e ferramentas", access: "Acessos", app: "Portopus" }, git: "Git", label: "Navegação", deck: "Deck", terminals: "Terminal", apis: "APIs", tunnels: "Túneis", containers: "Containers", snippets: "Snippets", dashboards: "Painéis", boards: "Quadros", credentials: "Chaves", identities: "Identidades", tools: "Ferramentas", agents: "Agentes de IA", sync: "Sincronização", settings: "Preferências" },
   accounts,
   notices: { open: "Abrir", system: "Notificações do sistema", systemHint: "Novidades do Git e dos quadros, com o Portopus aberto, desbloqueado e fora de vista.", titles: "Mostrar títulos nas notificações", titlesHint: "Eles podem aparecer na tela bloqueada. Desligado, aparece só o projeto ou a chave." },
   notes,
   api,
   agents,
+  tools,
   boards,
   observe,
   forge,
@@ -342,8 +344,9 @@ export default {
     apiHistoryClear: "Limpar histórico", apiHistoryClearTitle: "Limpar o histórico de todas as APIs?", apiHistoryCleared: "Histórico de APIs limpo",
     sections: "Seções", general: "Geral", terminal: "Terminal", files: "Arquivos", databases: "Bancos", security: "Segurança", shortcuts: "Atalhos", about: "Sobre", language: "Idioma", themeLabel: "Tema", theme: { system: "Do sistema", light: "Claro", dark: "Escuro" },
     terminalTheme: { hostdeck: "Acompanhar o app", dark: "Escuro", light: "Claro", contrast: "Alto contraste" }, gpu: "Aceleração por GPU", gpuHint: "Desenha o terminal com WebGL e volta sozinho ao modo comum se a placa falhar.",
-    font: "Fonte", fontHint: "JetBrains Mono vem com o app. Outras precisam estar instaladas.", fontSize: "Tamanho da fonte", scrollback: "Linhas de histórico", parallel: "Transferências simultâneas", externalEditor: "Editor externo", externalEditorHint: "Vazio usa o programa padrão do sistema.",
+    font: "Fonte", fontHint: "JetBrains Mono vem com o app. Outras precisam estar instaladas.", fontSize: "Tamanho da fonte", scrollback: "Linhas de histórico", parallel: "Transferências simultâneas", externalEditor: "Editor externo", externalEditorHint: "Abre os arquivos que você manda para um editor externo, deste computador ou de um servidor.", editorDefault: "Padrão do sistema", editorOther: "Outro programa…",
     pageSize: "Linhas por página", pageSizeHint: "Mais linhas são buscadas conforme você rola.", lockAfter: "Bloquear após inatividade, em minutos", clearClipboard: "Limpar senha copiada após, em segundos", syncInterval: "Sincronizar a cada, em minutos", zeroOff: "0 desliga.",
+    autoUnlock: "Não pedir a senha neste computador", autoUnlockHint: "O cofre abre junto com o app e não bloqueia por inatividade. Quem usar sua conta do sistema entra sem senha. O bloqueio manual vale até você reabrir o app.", lockAfterOff: "Desligado enquanto a senha não é pedida.",
     keychain: "Desbloquear pelo chaveiro do sistema", keychainHint: "Quem entrar na sua conta do sistema também abre o cofre.", keychainMissing: "O chaveiro deste sistema não está disponível.", changePassword: "Trocar senha mestra", currentPassword: "Senha atual", passwordChanged: "Senha mestra trocada",
     shortcutsHint: "Clique em um atalho e pressione a nova combinação. Backspace remove, Esc cancela.", changeShortcut: "Mudar o atalho de {name}", press: "Pressione as teclas", unassigned: "Sem atalho", shortcutConflict: "Também em: {name}", resetOne: "Voltar ao padrão", resetAll: "Restaurar todos",
     licenses: { title: "Licenças", body: "O Portopus é um software livre, sob a licença MIT. Ele inclui programas e fontes de outros projetos.", show: "Ver licenças de terceiros", missing: "Esta versão de desenvolvimento não inclui os textos. Rode `pnpm notices` para gerá-los." },

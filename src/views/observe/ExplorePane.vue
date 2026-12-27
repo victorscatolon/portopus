@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Braces, ChartLine, LayoutDashboard, Play, SearchX, Square, X } from "@lucide/vue";
+import { Braces, ChartLine, ChartColumn, Play, SearchX, Square, X } from "@lucide/vue";
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useId, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import DataSourceSelect from "@/components/observe/explore/DataSourceSelect.vue";
@@ -179,12 +179,12 @@ const noFilters = computed(() => !Object.values(draft.filters).some(Boolean));
 <template>
   <Investigation ref="investigation" :title="t(`observe.explore.signal.${draft.signal}`)">
     <div class="flex h-full flex-col">
-      <form ref="bar" class="@container shrink-0 border-b border-line px-3 py-2" @submit.prevent="run">
+      <form ref="bar" class="@container shrink-0 px-4 pb-3 pt-1" @submit.prevent="run">
         <div class="flex flex-wrap items-center gap-2">
           <SourceSelect v-model="source" class="max-w-56 min-w-32 flex-1" :sources="allSources()" />
           <DataSourceSelect v-if="grafana && draft.signal !== 'alerts'" v-model="draft.dataSource" :source="source!" :signal="draft.signal" @ready="start" />
-          <div v-if="signals.length" class="order-last flex overflow-x-auto rounded-md border border-line p-px @2xl:order-none" role="group" :aria-label="t('observe.explore.signals')">
-            <button v-for="s in signals" :key="s" type="button" class="h-6 rounded-sm px-2.5 hover:bg-hover aria-pressed:bg-accent-soft aria-pressed:font-medium" :class="s !== draft.signal && 'text-muted'" :aria-pressed="s === draft.signal" @click="choose(s)">{{ t(`observe.explore.signal.${s}`) }}</button>
+          <div v-if="signals.length" class="order-last flex gap-0.5 overflow-x-auto @2xl:order-none" role="group" :aria-label="t('observe.explore.signals')">
+            <button v-for="s in signals" :key="s" type="button" class="seg" :aria-pressed="s === draft.signal" @click="choose(s)">{{ t(`observe.explore.signal.${s}`) }}</button>
           </div>
           <span class="hidden flex-1 @2xl:block" />
           <UiSelect class="w-36!" :model-value="String(minutes)" :options="periods" :label="t('observe.explore.periodLabel')" @update:model-value="minutes = Number($event)" />
@@ -208,7 +208,7 @@ const noFilters = computed(() => !Object.values(draft.filters).some(Boolean));
           </template>
           <template v-else>
             <UiSelect v-if="draft.signal === 'metrics' && metricPresets.length" v-model="draft.preset" class="w-56!" :options="metricPresets.map((p) => ({ value: p.id, label: presetName(p.id, p.name) }))" :label="t('observe.explore.preset')" :placeholder="t('observe.explore.preset')" />
-            <span v-if="draft.filters.traceId" class="inline-flex h-7 max-w-64 items-center gap-1 rounded-md border border-line pl-2 text-xs">
+            <span v-if="draft.filters.traceId" class="inline-flex h-7 max-w-64 items-center gap-1 rounded-full border border-line pl-2 text-xs">
               <span class="truncate">{{ t("observe.explore.trace") }} <span class="font-mono">{{ draft.filters.traceId }}</span></span>
               <IconButton class="size-6!" :icon="X" :size="12" :label="t('observe.explore.removeTrace')" @click="draft.filters.traceId = ''" />
             </span>
@@ -221,17 +221,18 @@ const noFilters = computed(() => !Object.values(draft.filters).some(Boolean));
             </template>
             <UiCheck v-if="draft.signal === 'logs' || draft.signal === 'traces'" v-model="draft.filters.onlyErrors" class="h-7" :label="t('observe.explore.onlyErrors')" />
           </template>
-          <button v-if="language && !(draft.signal === 'metrics' && !metricPresets.length)" type="button" class="btn aria-pressed:bg-accent-soft" :aria-pressed="advanced" :title="t('observe.explore.advancedHint')" @click="draft.advanced = !draft.advanced"><Braces :size="13" aria-hidden="true" />{{ language === "Grafana" ? t("observe.explore.ownLanguage") : language }}</button>
+          <button v-if="language && !(draft.signal === 'metrics' && !metricPresets.length)" type="button" class="btn aria-pressed:bg-hover" :aria-pressed="advanced" :title="t('observe.explore.advancedHint')" @click="draft.advanced = !draft.advanced"><Braces :size="13" aria-hidden="true" />{{ language === "Grafana" ? t("observe.explore.ownLanguage") : language }}</button>
         </div>
       </form>
 
-      <div v-if="answer" class="flex min-h-8 shrink-0 flex-wrap items-center gap-x-3 border-b border-line px-3 text-xs text-muted" role="status">
+      <div class="flex min-h-0 flex-1 flex-col" :class="answer && !setup && 'box mx-4 mb-4 max-sm:mx-2 max-sm:mb-2'">
+      <div v-if="answer" class="box-head shrink-0 flex-wrap gap-x-3! gap-y-0! text-xs text-muted" role="status">
         <span class="font-medium tabular-nums text-text">{{ t(`observe.explore.count.${answer.result.type}`, { n: formatNumber(size) }, size) }}</span>
         <span>{{ t("observe.explore.readAt", { when: shortMoment(answer.at), period: periodLabel(answer.minutes) }) }}</span>
         <span v-if="size >= LIMITS[draft.signal] && answer.result.type !== 'series'">{{ t("observe.explore.limited") }}</span>
         <span v-if="outdated && !busy" class="font-medium text-text">{{ t("observe.explore.outdated") }}</span>
         <span class="flex-1" />
-        <button type="button" class="btn btn-quiet h-6! px-2! text-xs" :disabled="!!missing" @click="saveWidget"><LayoutDashboard :size="13" aria-hidden="true" />{{ t("observe.explore.saveWidget") }}</button>
+        <button type="button" class="btn btn-quiet -mr-1.5 h-6! px-2! text-xs" :disabled="!!missing" @click="saveWidget"><ChartColumn :size="13" aria-hidden="true" />{{ t("observe.explore.saveWidget") }}</button>
       </div>
       <UiError v-if="setup" :error="setup" :on-retry="prepare" />
       <UiError v-else-if="error" class="m-3" :error="error" inline :on-retry="run" />
@@ -260,6 +261,7 @@ const noFilters = computed(() => !Object.values(draft.filters).some(Boolean));
         <UiEmpty v-else-if="capabilities && !error" :icon="ChartLine" :title="t(missing ? `observe.explore.missing.${missing}` : 'observe.explore.ready')" :body="t(missing ? 'observe.explore.missingHint' : 'observe.explore.readyBody')">
           <button v-if="!missing" type="button" class="btn" @click="run"><Play :size="13" aria-hidden="true" />{{ t("observe.explore.run") }}</button>
         </UiEmpty>
+      </div>
       </div>
     </div>
   </Investigation>

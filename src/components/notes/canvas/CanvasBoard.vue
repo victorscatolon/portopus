@@ -648,7 +648,7 @@ defineExpose({ focus: () => editing.value === null && root.value?.focus({ preven
   <UiContextMenu :items="menu">
     <div
       ref="root"
-      class="board relative size-full touch-none overflow-hidden outline-offset-[-2px]"
+      class="board relative size-full touch-none overflow-hidden outline-edge! outline-offset-[-2px]"
       :class="panning ? 'cursor-grabbing' : space && 'cursor-grab'"
       role="application"
       tabindex="0"
@@ -756,13 +756,13 @@ defineExpose({ focus: () => editing.value === null && root.value?.focus({ preven
   z-index: 1;
   overflow: hidden;
   border: 1px solid var(--c, var(--line));
-  border-radius: 8px;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--c) 6%, var(--raised));
   contain: strict;
 }
 .group-node {
   border: 1px solid var(--c);
-  border-radius: 8px;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--c) 7%, transparent);
 }
 .selected,
@@ -818,7 +818,7 @@ defineExpose({ focus: () => editing.value === null && root.value?.focus({ preven
   width: max-content;
   max-width: 260px;
   padding: 1px 6px;
-  border-radius: 3px;
+  border-radius: 8px;
   background: var(--bg);
   overflow-wrap: anywhere;
   text-align: center;

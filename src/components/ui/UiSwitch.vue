@@ -16,9 +16,9 @@ const id = useId();
       v-model="model"
       :disabled="disabled"
       :aria-describedby="hint ? `${id}-d` : undefined"
-      class="relative h-[18px] w-8 shrink-0 rounded-full border border-edge bg-panel disabled:opacity-45 data-[state=checked]:border-accent data-[state=checked]:bg-accent"
+      class="relative h-[18px] w-8 shrink-0 rounded-full border border-edge bg-panel disabled:opacity-45 data-[state=checked]:border-cta data-[state=checked]:bg-cta"
     >
-      <SwitchThumb class="block size-3 translate-x-0.5 rounded-full bg-edge transition-transform data-[state=checked]:translate-x-4 data-[state=checked]:bg-on-accent" />
+      <SwitchThumb class="block size-3 translate-x-0.5 rounded-full bg-edge transition-transform data-[state=checked]:translate-x-4 data-[state=checked]:bg-on-cta" />
     </SwitchRoot>
   </div>
 </template>

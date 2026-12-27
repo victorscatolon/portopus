@@ -133,6 +133,7 @@ import type { ObsidianVault } from "./bindings/ObsidianVault";
 import type { OAuthService } from "./bindings/OAuthService";
 import type { OverwritePolicy } from "./bindings/OverwritePolicy";
 import type { PasswordOptions } from "./bindings/PasswordOptions";
+import type { Program } from "./bindings/Program";
 import type { Preferences } from "./bindings/Preferences";
 import type { QueryEvent } from "./bindings/QueryEvent";
 import type { QueryHistoryItem } from "./bindings/QueryHistoryItem";
@@ -290,6 +291,8 @@ export const vaultChangePassword = (current: string, next: string) =>
   invoke<void>("vault_change_password", { current, next });
 export const vaultSetKeychain = (enabled: boolean) => invoke<void>("vault_set_keychain", { enabled });
 /** Resets the inactivity counter. Call sparingly (at most every 15 s). */
+/** On this device only. Turning it on also turns on the keychain. */
+export const vaultSetAutoUnlock = (enabled: boolean) => invoke<void>("vault_set_auto_unlock", { enabled });
 export const vaultTouch = () => invoke<void>("vault_touch");
 
 // Entities
@@ -311,6 +314,8 @@ export const credentialTotpCopy = (secretId: string) => invoke<void>("credential
 /** Fails with `invalidInput` if it is neither a Base32 key nor an `otpauth://totp` address. */
 export const credentialTotpCheck = (value: string) => invoke<void>("credential_totp_check", { value });
 export const passwordGenerate = (options: PasswordOptions) => invoke<string>("password_generate", { options });
+/** Leaves the clipboard after the time in the preferences, like a saved one. */
+export const passwordCopy = (value: string) => invoke<void>("password_copy", { value });
 export const preferencesGet = () => invoke<Preferences>("preferences_get");
 export const preferencesSet = (value: Preferences) => invoke<void>("preferences_set", { value });
 export const keymapGet = () => invoke<Record<string, string>>("keymap_get");
@@ -449,6 +454,8 @@ export const fileReadText = (target: FileRef) => invoke<TextFile>("file_read_tex
 /** Fails with `remoteChanged` if `expected` does not match the server. `null` forces it. */
 export const fileWriteText = (target: FileRef, content: string, expected: FileVersion | null) =>
   invoke<FileVersion>("file_write_text", { target, content, expected });
+/** Text editors found on this computer. */
+export const fileEditors = () => invoke<Program[]>("file_editors");
 export const fileEditExternal = (target: FileRef) => invoke<void>("file_edit_external", { target });
 /** Answer to `remoteChanged` in an external edit: writes over what is on the server. */
 export const fileExternalOverwrite = (target: FileRef) => invoke<void>("file_external_overwrite", { target });

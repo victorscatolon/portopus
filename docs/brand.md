@@ -89,14 +89,14 @@ Contrast (WCAG AA asks for 4.5:1 in text):
 
 So a coral button has **ink** text, never white. Coral covers about a tenth of a page; ink and paper do the rest.
 
-These are the colours of the brand. The app keeps its own palette, where teal is the accent and red and amber have a meaning:
-coral does not go into its interface.
+The app uses the same colours in its light and dark themes. There coral is only for actions and mint only for what is connected or went well;
+errors are a pinker red and production is amber. The values are in [design.md](design.md).
 
 ## Type
 
 | Typeface | Use |
 |---|---|
-| **Fredoka** SemiBold (600) | The name in the logo, and large titles of the site |
+| **Fredoka** SemiBold (600) | The name in the logo, large titles of the site, and titles of pages in the app |
 | **IBM Plex Sans** 400 and 600 | Text, buttons and menus. The same as in the app |
 | **JetBrains Mono** 400 | Commands, addresses and code. The same as in the app |
 

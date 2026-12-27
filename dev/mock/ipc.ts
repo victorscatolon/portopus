@@ -70,7 +70,7 @@ export function install() {
   };
 
   const db = entities(params.has("empty"));
-  const vault: VaultStatus = { state: (params.get("state") as VaultStatus["state"] | null) ?? "unlocked", keychainAvailable: true, keychainEnabled: true };
+  const vault: VaultStatus = { state: (params.get("state") as VaultStatus["state"] | null) ?? "unlocked", keychainAvailable: true, keychainEnabled: true, autoUnlock: params.has("auto") };
   let prefs: Preferences = { ...defaultPreferences(), theme: params.get("theme") ?? "dark", locale: params.get("locale") ?? "en", gpuAcceleration: !params.has("nogpu") };
   let keymap: Record<string, string> = {};
   const connections = new Map<string, ConnectionInfo>();
@@ -271,7 +271,8 @@ export function install() {
     vault_unlock_keychain: () => void (vault.state = "unlocked"),
     vault_lock: () => void (vault.state = "locked"),
     vault_change_password: (a) => a.current === "wrong" && fail("wrongPassword"),
-    vault_set_keychain: (a) => void (vault.keychainEnabled = a.enabled),
+    vault_set_keychain: (a) => void ((vault.keychainEnabled = a.enabled), (vault.autoUnlock &&= a.enabled)),
+    vault_set_auto_unlock: (a) => void ((vault.autoUnlock = a.enabled), (vault.keychainEnabled ||= a.enabled)),
     vault_touch: () => undefined,
     entity_list: (a) => structuredClone(db[a.kind as EditableKind]),
     entity_save: (a) => save(a.kind, a.value),
@@ -288,6 +289,7 @@ export function install() {
     credential_totp: (a) => totp(a.secretId),
     credential_totp_copy: (a) => void totp(a.secretId),
     credential_totp_check: (a) => !/^(otpauth:\/\/totp[/?].*secret=[a-z2-7]+|[a-z2-7\s-]{8,}=*$)/i.test(a.value) && fail("invalidInput", "not a valid one-time code key"),
+    password_copy: (a) => void (clipboard = a.value),
     password_generate: (a) => {
       const all = [a.options.lowercase && "abcdefghijklmnopqrstuvwxyz", a.options.uppercase && "ABCDEFGHIJKLMNOPQRSTUVWXYZ", a.options.digits && "0123456789", a.options.symbols && "!#$%&*+-.:;=?@^_~|"].filter(Boolean).join("");
       const chars = a.options.avoidAmbiguous ? all.replace(/[Il1|O0o]/g, "") : all;
@@ -498,6 +500,10 @@ export function install() {
       return version(a.content);
     },
     file_edit_external: () => undefined,
+    file_editors: () => [
+      { name: "Visual Studio Code", path: "C:\\Users\\alex\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe" },
+      { name: "Notepad++", path: "C:\\Program Files\\Notepad++\\notepad++.exe" },
+    ],
     file_external_overwrite: () => undefined,
     updates_enabled: () => true,
     update_prepare: () => false,

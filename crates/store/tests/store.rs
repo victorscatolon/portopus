@@ -667,6 +667,33 @@ async fn keychain_unlock() {
     assert!(store.unlock_with_keychain().await.is_err());
 }
 
+#[cfg(feature = "keychain")]
+#[tokio::test]
+#[ignore = "uses the real system keychain"]
+async fn auto_unlock_brings_the_keychain_and_goes_with_it() {
+    let (_dir, store) = new_store().await;
+    assert!(!store.vault_status().await.unwrap().auto_unlock);
+    store.set_auto_unlock(true).await.unwrap();
+    store.lock();
+    let status = store.vault_status().await.unwrap();
+    assert!(status.auto_unlock && status.keychain_enabled);
+    store.unlock_with_keychain().await.unwrap();
+    store.set_auto_unlock(false).await.unwrap();
+    let status = store.vault_status().await.unwrap();
+    assert!(!status.auto_unlock && status.keychain_enabled);
+    store.set_auto_unlock(true).await.unwrap();
+    store.set_keychain(false).await.unwrap();
+    assert!(!store.auto_unlock().await.unwrap());
+}
+
+#[tokio::test]
+async fn a_locked_vault_cannot_be_set_to_open_by_itself() {
+    let (_dir, store) = new_store().await;
+    store.lock();
+    assert!(store.set_auto_unlock(true).await.is_err());
+    assert!(!store.auto_unlock().await.unwrap());
+}
+
 #[tokio::test]
 async fn credentials_go_with_their_values() {
     use portopus_core::model::{Credential, CredentialField};

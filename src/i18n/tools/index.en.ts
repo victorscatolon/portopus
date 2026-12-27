@@ -1,0 +1,27 @@
+export default {
+  list: "List of tools", text: "Text", result: "Result", copy: "Copy {name}", copied: "Copied",
+  name: { password: "Password generator", jwt: "JWT viewer", url: "URL parser", json: "JSON formatter", encode: "Encode and decode", hash: "Hash", id: "UUID and ULID", time: "Date and Unix time" },
+  body: {
+    password: "Made by the vault's own generator. Nothing is saved.",
+    jwt: "Shows what a token says and until when. The token stays on this computer.",
+    url: "Splits an address into its parts, already decoded.",
+    json: "Checks, indents or minifies. The order of the keys and the big numbers stay as they are.",
+    encode: "Base64, URL and hexadecimal, with text in UTF-8.",
+    hash: "The usual checksums of a text.",
+    id: "Identifiers that do not repeat, up to 1000 at once.",
+    time: "Reads a date or a Unix time and shows it in the usual formats.",
+  },
+  jwt: {
+    token: "Token", header: "Header", payload: "Payload", secret: "Secret, to check the {algorithm} signature",
+    iat: "Issued", nbf: "Valid from", exp: "Expires",
+    state: { valid: "Within its dates", expired: "Expired", early: "Not valid yet", endless: "Never expires" },
+    problem: { parts: "A JWT has three parts separated by dots.", encrypted: "This token is encrypted (JWE), so it can't be read without its key.", content: "The header or the payload isn't JSON in Base64." },
+    unchecked: "The signature was not checked: anyone can write a token like this.", signed: "The signature matches this secret.", notSigned: "The signature doesn't match this secret.",
+  },
+  url: { address: "Address", invalid: "This isn't a valid address.", scheme: "Protocol", host: "Host", port: "Port", user: "User", password: "Password", path: "Path", fragment: "Fragment", query: "Query parameters" },
+  json: { shape: "Shape", format: "Indent", minify: "Minify", invalid: "This isn't valid JSON: {message}" },
+  encode: { way: "Direction", encode: "Encode", decode: "Decode", format: "Format", invalid: "This isn't text in {format}." },
+  hash: { notPasswords: "To store passwords, use bcrypt or Argon2 instead: these are too fast." },
+  id: { kind: "Type", count: "How many", sorted: "Starts with the time, so they sort by when they were made." },
+  time: { value: "Date or Unix time", hint: "Seconds, milliseconds, microseconds and nanoseconds are told apart by the size.", invalid: "This isn't a date or a Unix time.", now: "Now", local: "Local time", seconds: "Unix, in seconds", millis: "Unix, in milliseconds", relative: "From now" },
+};

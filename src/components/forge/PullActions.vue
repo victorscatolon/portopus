@@ -11,15 +11,14 @@ import type { ForgeKind } from "@/ipc/bindings/ForgeKind";
 import type { PullAction } from "@/ipc/bindings/PullAction";
 import type { PullDetail } from "@/ipc/bindings/PullDetail";
 import { mergeKind, numberOf } from "@/lib/forge/pulls";
-import { useSubmit } from "@/lib/use-form";
+import type { useSubmit } from "@/lib/use-form";
 import { useUi } from "@/stores/ui";
-import ActionError from "./ActionError.vue";
 
 /** What can be done to the pull as a whole. `act` only ends after it was read again. */
-const props = defineProps<{ kind: ForgeKind; able: ForgeCapabilities | null; detail: PullDetail; act: (action: PullAction, password?: string) => Promise<void> }>();
+const props = defineProps<{ kind: ForgeKind; able: ForgeCapabilities | null; detail: PullDetail; act: (action: PullAction, password?: string) => Promise<void>; /** Shared by the parts, so that only one thing is done at a time. The pane shows the error. */ work: ReturnType<typeof useSubmit>; part: "review" | "merge" }>();
 const { t } = useI18n();
 const ui = useUi();
-const { busy, error, submit } = useSubmit();
+const { busy, submit } = props.work;
 const pull = computed(() => props.detail.summary);
 const open = computed(() => pull.value.state === "open");
 const merging = computed(() => mergeKind(props.detail, !!props.able?.autoMerge));
@@ -61,17 +60,16 @@ const more = computed<MenuItem[]>(() => {
 });
 </script>
 <template>
-  <div class="flex flex-col gap-2">
-    <div class="flex flex-wrap items-center gap-2">
+  <div class="flex flex-wrap items-center gap-2">
+    <template v-if="part === 'review'">
       <button v-if="open && detail.canApprove && !detail.iApproved" type="button" class="btn" :disabled="busy" @click="approve"><Check :size="14" aria-hidden="true" />{{ t("forge.act.approve") }}</button>
-      <template v-if="open && detail.autoMerge">
-        <span class="text-xs text-muted">{{ t("forge.act.scheduled") }}</span>
-        <button type="button" class="btn" :disabled="busy" @click="run({ type: 'cancelAutoMerge' })">{{ t("forge.act.cancelAutoMerge") }}</button>
-      </template>
-      <button v-else-if="merging" type="button" class="btn" :class="merging === 'now' && 'btn-primary'" :disabled="busy" @click="merge"><GitMerge :size="14" aria-hidden="true" />{{ t(merging === "now" ? "forge.act.merge" : "forge.act.mergeLater") }}</button>
       <UiMenu v-if="more.length" :items="more"><IconButton :icon="Ellipsis" :size="14" :label="t('forge.act.more')" :disabled="busy" /></UiMenu>
-      <UiSpinner v-if="busy" :size="14" />
-    </div>
-    <ActionError v-if="error" :error="error" />
+    </template>
+    <template v-else-if="open && detail.autoMerge">
+      <span class="text-xs text-muted">{{ t("forge.act.scheduled") }}</span>
+      <button type="button" class="btn" :disabled="busy" @click="run({ type: 'cancelAutoMerge' })">{{ t("forge.act.cancelAutoMerge") }}</button>
+    </template>
+    <button v-else-if="merging" type="button" class="btn" :class="merging === 'now' && 'btn-primary'" :disabled="busy" @click="merge"><GitMerge :size="14" aria-hidden="true" />{{ t(merging === "now" ? "forge.act.merge" : "forge.act.mergeLater") }}</button>
+    <UiSpinner v-if="busy" :size="14" />
   </div>
 </template>

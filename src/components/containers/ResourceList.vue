@@ -35,8 +35,8 @@ const why = (r: ResourceRow) => (r.builtIn ? t("containers.cannotRemove.builtIn"
 const more = (r: ResourceRow) => (props.kind === "image" && r.detail ? t("containers.moreNames", { n: r.detail.split(", ").length }) : "");
 </script>
 <template>
-  <div class="r-list h-full overflow-y-auto">
-    <div class="r-row sticky top-0 z-10 h-8 border-b border-line bg-bg pl-4 pr-2 text-xs font-medium text-muted" :data-kind="kind">
+  <div class="r-list h-full overflow-y-auto px-6 pb-4 @max-2xl:px-4">
+    <div class="r-row sticky top-0 z-10 h-9 border-x border-transparent bg-bg pl-4 pr-2 text-xs font-medium text-muted" :data-kind="kind">
       <UiCheck v-model="all" :aria-label="t('containers.selectAll')" :disabled="!free.length || disabled" />
       <span class="flex items-center gap-3">{{ t("containers.column.name") }}<button v-if="chosen.length" type="button" class="btn btn-danger h-6! text-xs" :disabled="disabled" @click="emit('remove', chosen)"><Trash2 :size="12" aria-hidden="true" />{{ t("containers.removeSelected", { n: chosen.length }) }}</button></span>
       <span class="r-use">{{ t("containers.column.use") }}</span>
@@ -45,8 +45,8 @@ const more = (r: ResourceRow) => (props.kind === "image" && r.detail ? t("contai
       <span class="r-date">{{ t("containers.column.created") }}</span>
       <span />
     </div>
-    <ul>
-      <li v-for="r in rows" :key="r.id" class="r-row h-7 touch:h-11 border-b border-line pl-4 pr-2 hover:bg-hover" :data-kind="kind" :aria-busy="removing.has(r.id)">
+    <ul class="overflow-hidden rounded-card border border-line bg-raised py-1.5">
+      <li v-for="r in rows" :key="r.id" class="r-row h-[30px] touch:h-11 pl-4 pr-2 hover:bg-hover" :data-kind="kind" :aria-busy="removing.has(r.id)">
         <UiCheck :model-value="picked.has(r.id) && removable(r)" :aria-label="t('containers.select', { name: resourceName(r) })" :disabled="!removable(r) || disabled || removing.has(r.id)" @update:model-value="pick(r.id, $event)" />
         <span class="flex min-w-0 items-center gap-2" :title="[resourceName(r), kind === 'image' && r.detail].filter(Boolean).join('\n')"><span class="selectable truncate" :class="r.name ? 'font-medium' : 'text-muted'">{{ resourceName(r) }}</span><span v-if="more(r)" class="shrink-0 text-xs text-faint">{{ more(r) }}</span></span>
         <span class="r-use truncate" :class="r.inUse || r.builtIn ? 'text-text' : 'text-faint'">{{ t(r.builtIn ? "containers.builtIn" : r.inUse ? "containers.inUse" : "containers.unused") }}</span>

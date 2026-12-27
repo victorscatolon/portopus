@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { Database, FileInput, MonitorUp, Plus, Server, Star } from "@lucide/vue";
+import { Database, FileInput, Plus, Star } from "@lucide/vue";
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import BrandIcon from "@/components/BrandIcon.vue";
-import EnvBadge from "@/components/EnvBadge.vue";
+import DeckSection from "@/components/deck/DeckSection.vue";
+import DeckTile from "@/components/deck/DeckTile.vue";
 import HostCard from "@/components/HostCard.vue";
 import UiContextMenu from "@/components/ui/UiContextMenu.vue";
 import UiEmpty from "@/components/ui/UiEmpty.vue";
@@ -17,6 +18,7 @@ import { buildForest, flatten, scopedGroups } from "@/lib/tree";
 import { useEntities } from "@/stores/entities";
 import { useFilter } from "@/stores/filter";
 import { useUi } from "@/stores/ui";
+import symbol from "../../docs/brand/portopus-symbol.svg";
 
 const entities = useEntities();
 const filter = useFilter();
@@ -50,9 +52,10 @@ const tags = computed(() => [...new Set([...entities.lists.host, ...entities.lis
 const empty = computed(() => entities.loaded && !entities.lists.host.length && !entities.lists.dbConnection.length && !entities.lists.remoteDesktop.length && !entities.lists.terminalConnection.length);
 </script>
 <template>
-  <ViewPage :title="t('nav.deck')" :empty="empty">
+  <ViewPage heading :title="t('nav.deck')" :empty="empty">
     <template #empty>
-      <UiEmpty fill :icon="Server" :title="t('deck.emptyTitle')" :body="t('deck.emptyBody')">
+      <UiEmpty fill :title="t('deck.emptyTitle')" :body="t('deck.emptyBody')">
+        <template #art><img :src="symbol" class="h-24" alt="" /></template>
         <button type="button" class="btn btn-primary" @click="ui.open('host', { value: newHost() })"><Plus :size="14" aria-hidden="true" />{{ t("host.new") }}</button>
         <button type="button" class="btn" @click="ui.open('database', { value: newDb() })"><Database :size="14" aria-hidden="true" />{{ t("db.new") }}</button>
         <button type="button" class="btn" @click="ui.open('import', { areas: ['hosts', 'databases'] })"><FileInput :size="14" aria-hidden="true" />{{ t("import.action") }}</button>
@@ -73,93 +76,24 @@ const empty = computed(() => entities.loaded && !entities.lists.host.length && !
       <button type="button" class="btn" @click="filter.clear">{{ t("deck.clearFilters") }}</button>
     </UiEmpty>
 
-    <section v-for="s in sections" :key="s.key" class="mb-6">
-      <h2 class="mb-2 flex items-center gap-1.5 font-semibold">
-        <span v-if="s.color" class="size-2 rounded-[2px]" :style="{ background: s.color }" />
-        <template v-if="s.path.length"><template v-for="(p, i) in s.path" :key="i"><span v-if="i" class="font-normal text-faint">/</span><span :class="i < s.path.length - 1 && 'font-normal text-muted'">{{ p }}</span></template></template>
-        <template v-else>{{ t(sections.length > 1 ? "deck.ungrouped" : "sidebar.hosts") }}</template>
-        <span class="font-normal tabular-nums text-faint">{{ s.items.length }}</span>
-      </h2>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(252px,1fr))] gap-3">
-        <HostCard v-for="h in s.items" :key="h.id" :host="h" />
-      </div>
-    </section>
+    <DeckSection v-for="s in sections" :key="s.key" :path="s.path" :title="t(sections.length > 1 ? 'deck.ungrouped' : 'sidebar.hosts')" :color="s.color" :count="s.items.length">
+      <HostCard v-for="h in s.items" :key="h.id" :host="h" />
+    </DeckSection>
 
-    <section v-for="s in dbSections" :key="`db:${s.key}`" class="mb-6">
-      <h2 class="mb-2 flex items-center gap-1.5 font-semibold">
-        <Database v-if="s.path.length" :size="13" class="shrink-0" :style="{ color: s.color ?? 'var(--faint)' }" aria-hidden="true" />
-        <template v-if="s.path.length"><template v-for="(p, i) in s.path" :key="i"><span v-if="i" class="font-normal text-faint">/</span><span :class="i < s.path.length - 1 && 'font-normal text-muted'">{{ p }}</span></template></template>
-        <template v-else>{{ t("deck.directDatabases") }}</template>
-        <span class="font-normal tabular-nums text-faint">{{ s.items.length }}</span>
-      </h2>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(252px,1fr))] gap-3">
-        <UiContextMenu v-for="d in s.items" :key="d.id" :items="databaseMenu(d)">
-          <button type="button" class="overflow-hidden rounded-md border border-line bg-raised text-left hover:border-edge hover:bg-hover" @click="openDatabase(d.id)">
-            <div v-if="entities.dbEnv(d.id) === 'production'" class="prod-strip" />
-            <span class="flex items-center gap-2.5 px-3 py-2.5">
-              <BrandIcon :driver="d.driver" :size="32" />
-              <span class="min-w-0 flex-1">
-                <span class="flex items-center gap-2">
-                  <span class="min-w-0 truncate text-base font-semibold">{{ d.name }}</span>
-                  <span v-if="tagColor(d.color)" class="size-2 shrink-0 rounded-[2px]" :style="{ background: tagColor(d.color)! }" />
-                  <span class="flex-1" />
-                  <EnvBadge :env="entities.dbEnv(d.id)" />
-                </span>
-                <span class="mt-0.5 block truncate font-mono text-xs text-muted">{{ dbAddress(dbTarget(d), d.hostId ? entities.hostById.get(d.hostId)?.name : undefined) }}</span>
-              </span>
-            </span>
-          </button>
-        </UiContextMenu>
-      </div>
-    </section>
+    <DeckSection v-for="s in dbSections" :key="`db:${s.key}`" :path="s.path" :title="t('deck.directDatabases')" :color="s.color" :count="s.items.length">
+      <UiContextMenu v-for="d in s.items" :key="d.id" :items="databaseMenu(d)">
+        <DeckTile :name="d.name" :env="entities.dbEnv(d.id)" :color="tagColor(d.color)" :address="dbAddress(dbTarget(d), d.hostId ? entities.hostById.get(d.hostId)?.name : undefined)" @click="openDatabase(d.id)">
+          <template #icon><BrandIcon :driver="d.driver" :size="38" /></template>
+        </DeckTile>
+      </UiContextMenu>
+    </DeckSection>
 
-    <section v-for="s in remoteSections" :key="`remote:${s.key}`" class="mb-6">
-      <h2 class="mb-2 flex items-center gap-1.5 font-semibold">
-        <MonitorUp v-if="s.path.length" :size="13" class="shrink-0" :style="{ color: s.color ?? 'var(--faint)' }" aria-hidden="true" />
-        <template v-if="s.path.length"><template v-for="(p, i) in s.path" :key="i"><span v-if="i" class="font-normal text-faint">/</span><span :class="i < s.path.length - 1 && 'font-normal text-muted'">{{ p }}</span></template></template>
-        <template v-else>{{ t("remote.direct") }}</template>
-        <span class="font-normal tabular-nums text-faint">{{ s.items.length }}</span>
-      </h2>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(252px,1fr))] gap-3">
-        <UiContextMenu v-for="r in s.items" :key="r.id" :items="remoteMenu(r)">
-          <button type="button" class="overflow-hidden rounded-md border border-line bg-raised text-left hover:border-edge hover:bg-hover" @click="openRemote(r)">
-            <div v-if="entities.envThrough(r.value) === 'production'" class="prod-strip" />
-            <span class="flex items-center gap-2.5 px-3 py-2.5">
-              <span class="grid size-8 shrink-0 place-items-center rounded-md bg-hover text-muted"><component :is="remoteIcon(r)" :size="18" :stroke-width="1.75" aria-hidden="true" /></span>
-              <span class="min-w-0 flex-1">
-                <span class="flex items-center gap-2">
-                  <span class="min-w-0 truncate text-base font-semibold">{{ r.name }}</span>
-                  <span v-if="tagColor(r.value.color)" class="size-2 shrink-0 rounded-[2px]" :style="{ background: tagColor(r.value.color)! }" />
-                  <span class="flex-1" />
-                  <EnvBadge :env="entities.envThrough(r.value)" />
-                </span>
-                <span class="mt-0.5 block truncate font-mono text-xs text-muted">{{ dbAddress(remoteAddress(r), r.value.hostId ? entities.hostById.get(r.value.hostId)?.name : undefined) }}</span>
-              </span>
-            </span>
-          </button>
-        </UiContextMenu>
-      </div>
-    </section>
+    <DeckSection v-for="s in remoteSections" :key="`remote:${s.key}`" :path="s.path" :title="t('remote.direct')" :color="s.color" :count="s.items.length">
+      <UiContextMenu v-for="r in s.items" :key="r.id" :items="remoteMenu(r)">
+        <DeckTile :name="r.name" :env="entities.envThrough(r.value)" :color="tagColor(r.value.color)" :address="dbAddress(remoteAddress(r), r.value.hostId ? entities.hostById.get(r.value.hostId)?.name : undefined)" @click="openRemote(r)">
+          <template #icon><span class="grid size-[38px] shrink-0 place-items-center rounded-md bg-hover text-muted"><component :is="remoteIcon(r)" :size="19" :stroke-width="1.75" aria-hidden="true" /></span></template>
+        </DeckTile>
+      </UiContextMenu>
+    </DeckSection>
   </ViewPage>
 </template>
-<style scoped>
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 9px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.chip:hover {
-  background: var(--hover);
-}
-.chip[aria-pressed="true"] {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--text);
-}
-</style>

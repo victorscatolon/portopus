@@ -43,8 +43,8 @@ const transferText = computed(() => {
 const phase = computed(() => sync.status?.phase.state ?? "off");
 </script>
 <template>
-  <footer class="flex min-h-[26px] items-center gap-0.5 border-t border-line bg-panel px-1 text-xs text-muted" :class="compact && 'flex-wrap py-1'" :aria-label="$t('status.label')">
-    <span v-if="info?.env === 'production'" class="mr-1 h-full bg-prod-mark px-2.5 font-semibold leading-[25px] text-[#1f1300]">{{ $t("env.production") }}</span>
+  <footer class="flex min-h-7 items-center gap-0.5 bg-panel px-2 text-xs text-muted" :class="compact && 'flex-wrap py-1'" :aria-label="$t('status.label')">
+    <span v-if="info?.env === 'production'" class="mr-1 rounded-sm bg-prod-mark px-2 font-semibold leading-[18px] text-[#1f1300]">{{ $t("env.production") }}</span>
     <span v-if="connection" class="flex min-w-0 items-center gap-1.5 px-2" role="status">
       <StateDot :state="connection.state" hide-label />
       <span class="truncate text-text">{{ connection.name }}</span>
@@ -75,7 +75,7 @@ const phase = computed(() => sync.status?.phase.state ?? "off");
   gap: 5px;
   height: 22px;
   padding: 0 8px;
-  border-radius: 3px;
+  border-radius: 999px;
   white-space: nowrap;
 }
 :global([data-touch] .status-btn) {

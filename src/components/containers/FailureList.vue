@@ -9,7 +9,7 @@ const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
 </script>
 <template>
-  <div role="alert" class="flex shrink-0 items-start gap-2 border-b border-line bg-danger-soft py-1.5 pl-4 pr-2">
+  <div role="alert" class="strip mx-6 mt-1! items-start! border-danger! bg-danger-soft! py-1.5! @max-2xl:mx-4">
     <TriangleAlert :size="14" class="mt-0.5 shrink-0 text-danger" aria-hidden="true" />
     <div class="min-w-0 flex-1">
       <p class="font-semibold">{{ t("containers.failed", { n: failures.length }, failures.length) }}</p>

@@ -28,8 +28,8 @@ const list = computed(() => all.value.filter((v) => !search.value.trim() || scor
     <div class="p-1.5"><input v-model="search" type="text" class="field" :placeholder="t('terminal.keysSearch')" :aria-label="t('terminal.keysSearch')" /></div>
     <UiEmpty v-if="!all.length" small :title="t('terminal.keysEmpty')" :body="t('terminal.keysEmptyBody')" />
     <p v-else-if="!list.length" class="px-3 py-4 text-muted">{{ t("sidebar.nothing") }}</p>
-    <ul v-else class="min-h-0 flex-1 overflow-y-auto border-t border-line">
-      <li v-for="v in list" :key="v.secretId" class="border-b border-line hover:bg-hover">
+    <ul v-else class="min-h-0 flex-1 overflow-y-auto px-1.5 pb-1.5">
+      <li v-for="v in list" :key="v.secretId" class="rounded-md hover:bg-hover">
         <button type="button" class="block w-full px-2.5 py-1.5 text-left focus-visible:-outline-offset-2" :disabled="disabled" :aria-label="t('terminal.pasteNamed', { name: v.label })" @click="emit('deliver', { type: 'secret', secretId: v.secretId })">
           <span class="block truncate font-medium">{{ v.label }}</span>
           <span v-if="v.detail" class="block truncate text-xs text-muted">{{ v.detail }}</span>

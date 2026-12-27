@@ -59,7 +59,7 @@ export default {
     toSprint: "Enviar para {name}", mention: "Pessoas para mencionar", checklist: "Checklist", checklistNew: "Nova checklist", checklistAdd: "Novo item em {name}", checklistItem: "Novo item",
     children: "Subtarefas", childNew: "Nova subtarefa", attachments: "Anexos", noAttachments: "Nenhum anexo.", attach: "Anexar arquivo", attachmentSaved: "Anexo salvo",
     attachmentOpen: "Abrir {name}", attachmentShow: "Mostrar {name}", attachmentHide: "Esconder {name}", attachmentSave: "Salvar {name}",
-    history: "Histórico", noHistory: "Nenhuma mudança.", moreHistory: "Só as mudanças mais recentes. Veja todas no navegador.",
+    activity: "Atividade", details: "Detalhes", history: "Histórico", noHistory: "Nenhuma mudança.", moreHistory: "Só as mudanças mais recentes. Veja todas no navegador.",
     failed: "Não foi possível abrir o card", discard: "Descartar a descrição editada?", discardConfirm: "Descartar",
   },
   history: {

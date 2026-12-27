@@ -1,0 +1,27 @@
+export default {
+  list: "Lista de ferramentas", text: "Texto", result: "Resultado", copy: "Copiar {name}", copied: "Copiado",
+  name: { password: "Gerador de senhas", jwt: "Leitor de JWT", url: "Leitor de URL", json: "Formatador de JSON", encode: "Codificar e decodificar", hash: "Hash", id: "UUID e ULID", time: "Data e hora Unix" },
+  body: {
+    password: "Usa o mesmo gerador do cofre. Nada fica salvo.",
+    jwt: "Mostra o que um token diz e até quando vale. O token não sai deste computador.",
+    url: "Separa um endereço em partes, já decodificadas.",
+    json: "Confere, indenta ou compacta. A ordem das chaves e os números grandes ficam como estão.",
+    encode: "Base64, URL e hexadecimal, com texto em UTF-8.",
+    hash: "Os resumos mais usados de um texto.",
+    id: "Identificadores que não se repetem, até 1000 de uma vez.",
+    time: "Lê uma data ou hora Unix e mostra nos formatos mais usados.",
+  },
+  jwt: {
+    token: "Token", header: "Cabeçalho", payload: "Conteúdo", secret: "Segredo, para conferir a assinatura {algorithm}",
+    iat: "Emitido", nbf: "Vale a partir de", exp: "Expira",
+    state: { valid: "Dentro do prazo", expired: "Expirado", early: "Ainda não vale", endless: "Não expira" },
+    problem: { parts: "Um JWT tem três partes separadas por pontos.", encrypted: "Este token é criptografado (JWE) e não pode ser lido sem a chave.", content: "O cabeçalho ou o conteúdo não é um JSON em Base64." },
+    unchecked: "A assinatura não foi conferida: qualquer pessoa pode escrever um token assim.", signed: "A assinatura confere com este segredo.", notSigned: "A assinatura não confere com este segredo.",
+  },
+  url: { address: "Endereço", invalid: "Este endereço não é válido.", scheme: "Protocolo", host: "Host", port: "Porta", user: "Usuário", password: "Senha", path: "Caminho", fragment: "Fragmento", query: "Parâmetros da consulta" },
+  json: { shape: "Formato", format: "Indentar", minify: "Compactar", invalid: "Este JSON não é válido: {message}" },
+  encode: { way: "Direção", encode: "Codificar", decode: "Decodificar", format: "Formato", invalid: "Isto não é um texto em {format}." },
+  hash: { notPasswords: "Para guardar senhas, use bcrypt ou Argon2: estes são rápidos demais." },
+  id: { kind: "Tipo", count: "Quantos", sorted: "Começa pela hora, então a ordem é a de criação." },
+  time: { value: "Data ou hora Unix", hint: "Segundos, milissegundos, microssegundos e nanossegundos são reconhecidos pelo tamanho.", invalid: "Isto não é uma data nem uma hora Unix.", now: "Agora", local: "Hora local", seconds: "Unix, em segundos", millis: "Unix, em milissegundos", relative: "Em relação a agora" },
+};

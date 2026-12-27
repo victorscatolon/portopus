@@ -67,21 +67,21 @@ const logs = ref<InstanceType<typeof LogView> | null>(null);
 defineExpose({ find: () => logs.value?.find() });
 </script>
 <template>
-  <section class="flex h-full min-h-0 flex-col bg-bg" :aria-label="t('containers.detail.label', { name: item.name })">
-    <header class="flex h-[34px] shrink-0 items-center gap-2 border-b border-line bg-panel pl-3 pr-1">
+  <section class="side-card m-0! flex h-full min-h-0 flex-col overflow-hidden" :aria-label="t('containers.detail.label', { name: item.name })">
+    <header class="flex h-10 shrink-0 items-center gap-2 pl-4 pr-1.5">
       <StateMark v-if="!gone" class="shrink-0" :item="item" compact />
       <h2 class="min-w-12 shrink truncate font-semibold" :title="item.name">{{ item.name }}</h2>
       <SegmentedTabs v-model="tab" class="flex-1" :items="tabs" :label="t('containers.detail.tabs')" />
       <IconButton :icon="SquareTerminal" :size="14" :label="`${t('containers.openTerminal')}: ${item.name}`" :disabled="gone || !active || item.state !== 'running'" @click="emit('terminal')" />
       <IconButton :icon="X" :size="14" :label="t('common.close')" @click="emit('close')" />
     </header>
-    <p v-if="gone" role="status" class="shrink-0 border-b border-line bg-panel px-3 py-1 text-xs text-muted">{{ t("containers.detail.gone") }}</p>
+    <p v-if="gone" role="status" class="shrink-0 px-4 pb-1.5 text-xs text-muted">{{ t("containers.detail.gone") }}</p>
     <!-- Kept while the other parts are open, so that coming back does not read everything again. -->
     <LogView v-show="tab === 'logs'" ref="logs" class="min-h-0 flex-1" :source="source" :item="item" :active="active && !gone && tab === 'logs'" />
     <div v-if="tab !== 'logs'" class="min-h-0 flex-1 overflow-y-auto">
       <UiError v-if="error && !gone" class="m-3" :error="error" inline @retry="load" />
       <p v-else-if="!detail" class="flex items-center gap-2 p-3 text-muted" role="status"><UiSpinner />{{ t("common.loading") }}</p>
-      <dl v-else-if="tab === 'info'" class="px-3 py-1 text-xs">
+      <dl v-else-if="tab === 'info'" class="px-4 py-1 text-xs">
         <div v-for="f in facts" :key="f.key" class="flex min-h-7 items-start gap-2 border-b border-line py-0.5">
           <dt class="w-32 shrink-0 py-1 text-muted">{{ f.label }}</dt>
           <dd class="selectable min-w-0 flex-1 py-1 [overflow-wrap:anywhere]" :class="f.mono && 'font-mono'">{{ f.key === "id" ? shortId(f.value) : f.value }}</dd>
@@ -91,7 +91,7 @@ defineExpose({ find: () => logs.value?.find() });
       <EnvList v-else-if="tab === 'env'" :id="item.id" :source="source" :names="detail.env" :shown="active && !gone" />
       <template v-else-if="tab === 'mounts'">
         <UiEmpty v-if="!detail.mounts.length" small :title="t('containers.mounts.empty')" />
-        <ul v-else class="px-3 py-1 text-xs">
+        <ul v-else class="px-4 py-1 text-xs">
           <li v-for="m in detail.mounts" :key="m.target" class="border-b border-line py-1.5">
             <p class="selectable font-mono [overflow-wrap:anywhere]"><span class="sr-only">{{ t("containers.mounts.target") }}: </span>{{ m.target }}</p>
             <p class="mt-0.5 flex gap-2 text-muted"><span class="shrink-0">{{ m.kind }} · {{ t(m.readOnly ? "containers.mounts.readOnly" : "containers.mounts.writable") }}</span><span class="selectable min-w-0 font-mono [overflow-wrap:anywhere]"><span class="sr-only">{{ t("containers.mounts.source") }}: </span>{{ m.source }}</span></p>
@@ -100,7 +100,7 @@ defineExpose({ find: () => logs.value?.find() });
       </template>
       <template v-else>
         <UiEmpty v-if="!detail.networks.length" small :title="t('containers.networks.empty')" />
-        <ul v-else class="px-3 py-1 text-xs">
+        <ul v-else class="px-4 py-1 text-xs">
           <li v-for="n in detail.networks" :key="n.network" class="flex min-h-7 items-center gap-3 border-b border-line">
             <span class="selectable min-w-0 flex-1 truncate">{{ n.network }}</span>
             <span class="selectable shrink-0" :class="n.ipAddress ? 'font-mono' : 'text-faint'">{{ n.ipAddress ?? t("containers.networks.noAddress") }}</span>

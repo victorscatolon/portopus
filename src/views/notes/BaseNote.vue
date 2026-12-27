@@ -51,10 +51,10 @@ onBeforeUnmount(off);
           </template>
         </BaseBlock>
       </div>
-      <aside v-if="panel === 'view'" class="w-[min(320px,60%)] shrink-0 overflow-y-auto border-l border-line bg-panel" :aria-label="t('notes.base.configure')">
+      <aside v-if="panel === 'view'" class="w-[min(320px,60%)] side-card mr-2! shrink-0 overflow-y-auto" :aria-label="t('notes.base.configure')">
         <BaseEditor v-model:view="view" :source="source" :notebook-id="meta.notebookId" @change="change" />
       </aside>
-      <div v-else-if="panel === 'source'" class="h-1/2 shrink-0 border-t border-line">
+      <div v-else-if="panel === 'source'" class="box mx-4 mb-4 h-1/2 shrink-0">
         <BaseSource ref="editor" :source="source" :label="t('notes.base.sourceLabel')" @change="change" />
       </div>
     </div>

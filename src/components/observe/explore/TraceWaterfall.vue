@@ -122,16 +122,16 @@ const describe = (n: SpanNode) =>
 </script>
 <template>
   <div class="@container flex h-full min-h-0 flex-col">
-    <div class="flex h-8 shrink-0 items-center gap-1 border-b border-line px-2 text-xs text-muted">
-      <span class="px-1 tabular-nums">{{ t("observe.explore.spans", { n: trace.spans.length }, trace.spans.length) }}</span>
-      <button v-if="errors" type="button" class="btn btn-quiet h-6! px-1.5! text-xs text-danger!" :title="t('observe.explore.nextError')" @click="nextError"><CircleAlert :size="12" aria-hidden="true" />{{ t("observe.explore.errorsIn", { n: errors }, errors) }}</button>
-      <span v-if="trace.truncated">· {{ t("observe.explore.traceTruncated") }}</span>
-      <span class="flex-1" />
-      <IconButton :icon="ChevronsUpDown" :size="13" :label="t('observe.explore.expandAll')" @click="expandAll" />
-      <IconButton :icon="ChevronsDownUp" :size="13" :label="t('observe.explore.collapseAll')" @click="collapseAll" />
-    </div>
-    <div class="flex min-h-0 flex-1 flex-col @4xl:flex-row">
-      <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+    <div class="flex min-h-0 flex-1 flex-col gap-2 @4xl:flex-row">
+      <div class="box flex min-h-0 min-w-0 flex-1 flex-col">
+        <div class="box-head shrink-0 gap-1! px-2! text-xs text-muted">
+          <span class="px-1 tabular-nums">{{ t("observe.explore.spans", { n: trace.spans.length }, trace.spans.length) }}</span>
+          <button v-if="errors" type="button" class="btn btn-quiet h-6! px-1.5! text-xs text-danger!" :title="t('observe.explore.nextError')" @click="nextError"><CircleAlert :size="12" aria-hidden="true" />{{ t("observe.explore.errorsIn", { n: errors }, errors) }}</button>
+          <span v-if="trace.truncated">· {{ t("observe.explore.traceTruncated") }}</span>
+          <span class="flex-1" />
+          <IconButton :icon="ChevronsUpDown" :size="13" :label="t('observe.explore.expandAll')" @click="expandAll" />
+          <IconButton :icon="ChevronsDownUp" :size="13" :label="t('observe.explore.collapseAll')" @click="collapseAll" />
+        </div>
         <div class="waterfall h-6 shrink-0 border-b border-line text-2xs text-faint" aria-hidden="true">
           <span class="pl-3 leading-6">{{ t("observe.explore.span") }}</span>
           <span class="pr-2.5 text-right leading-6">{{ t("observe.explore.duration") }}</span>
@@ -184,7 +184,7 @@ const describe = (n: SpanNode) =>
           </div>
         </div>
       </div>
-      <aside v-if="selected" class="max-h-[45%] shrink-0 overflow-y-auto border-t border-line px-3 py-2.5 @4xl:max-h-none @4xl:w-[340px] @4xl:border-l @4xl:border-t-0" :aria-label="t('observe.explore.spanDetails')">
+      <aside v-if="selected" class="side-card m-0! max-h-[45%] shrink-0 overflow-y-auto px-3.5 py-3 @4xl:max-h-none @4xl:w-[340px]" :aria-label="t('observe.explore.spanDetails')">
         <div class="mb-1.5 flex items-start gap-2">
           <h3 class="selectable min-w-0 flex-1 font-semibold [overflow-wrap:anywhere]">{{ selected.span.name }}</h3>
           <IconButton class="-mr-1 -mt-1" :icon="X" :size="14" :label="t('common.close')" @click="selected = null; box?.focus()" />

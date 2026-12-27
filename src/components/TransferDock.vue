@@ -9,6 +9,7 @@ import * as ipc from "@/ipc/commands";
 import { formatBytes, formatDuration, formatNumber } from "@/lib/format";
 import { sideName } from "@/lib/pane-info";
 import { baseName } from "@/lib/paths";
+import { compact } from "@/lib/platform";
 import { isLive, useTransfers } from "@/stores/transfers";
 import { useUi } from "@/stores/ui";
 import IconButton from "./ui/IconButton.vue";
@@ -37,16 +38,16 @@ function detail(x: TransferInfo) {
 const POLICIES: OverwritePolicy[] = ["overwrite", "resume", "rename", "skip"];
 </script>
 <template>
-  <section class="flex h-[230px] max-h-[45%] shrink-0 flex-col border-t border-line bg-bg" :aria-label="$t('transfers.title')">
-    <header class="flex h-[32px] shrink-0 items-center gap-3 border-b border-line pl-3 pr-1">
+  <section class="flex h-[230px] max-h-[45%] shrink-0 flex-col bg-bg" :class="compact ? 'border-t border-line' : 'overflow-hidden rounded-lg border border-line'" :aria-label="$t('transfers.title')">
+    <header class="flex h-10 shrink-0 items-center gap-3 pl-4 pr-2">
       <h2 class="font-semibold">{{ $t("transfers.title") }}</h2>
       <UiCheck v-if="transfers.conflicts.length > 1" v-model="applyAll" class="text-xs" :label="$t('transfers.applyAll')" />
       <span class="flex-1" />
       <button type="button" class="btn btn-quiet h-6! text-muted" :disabled="transfers.list.length === transfers.live.length" @click="transfers.clearFinished">{{ $t("transfers.clear") }}</button>
       <IconButton :icon="X" :label="$t('common.close')" @click="ui.dockOpen = false" />
     </header>
-    <ul v-if="shown.length" class="min-h-0 flex-1 overflow-y-auto">
-      <li v-for="x in shown" :key="x.id" class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-line px-3 py-1.5">
+    <ul v-if="shown.length" class="@container min-h-0 flex-1 overflow-y-auto px-1.5 pb-1.5">
+      <li v-for="x in shown" :key="x.id" class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 rounded-md px-2.5 py-2 hover:bg-hover/50">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span class="truncate font-medium">{{ baseName(x.source.path) }}</span>
@@ -56,7 +57,8 @@ const POLICIES: OverwritePolicy[] = ["overwrite", "resume", "rename", "skip"];
             <span class="truncate" :title="place(x.source)">{{ place(x.source) }}</span><ArrowRight :size="11" class="shrink-0" aria-hidden="true" /><span class="truncate" :title="place(x.target)">{{ place(x.target) }}</span>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <!-- Four choices do not fit beside the name of the file in a narrow window. -->
+        <div class="flex items-center gap-2" :class="x.state === 'conflict' && '@max-3xl:col-span-2 @max-3xl:mt-1.5 @max-3xl:flex-wrap @max-3xl:gap-1'">
           <template v-if="x.state === 'conflict'">
             <button v-for="p in POLICIES" :key="p" type="button" class="btn h-6! text-xs" @click="ipc.transferResolve(x.id, p, applyAll)">{{ $t(`transfers.policy.${p}`) }}</button>
           </template>
@@ -66,7 +68,7 @@ const POLICIES: OverwritePolicy[] = ["overwrite", "resume", "rename", "skip"];
           <IconButton v-if="x.state === 'failed' || x.state === 'cancelled'" :icon="RotateCw" :size="14" :label="$t('common.retry')" @click="ipc.transferRetry(x.id)" />
           <IconButton v-if="isLive(x)" :icon="X" :size="14" :label="$t('common.cancel')" @click="ipc.transferCancel(x.id)" />
         </div>
-        <UiProgress v-if="x.state === 'running' || x.state === 'paused' || x.state === 'scanning'" class="col-span-2 mt-1.5" :done="x.doneBytes" :total="x.state === 'scanning' ? null : x.totalBytes" :label="baseName(x.source.path)" />
+        <UiProgress v-if="x.state === 'running' || x.state === 'paused' || x.state === 'scanning'" class="col-span-2 mt-1.5" :idle="x.state === 'paused'" :done="x.doneBytes" :total="x.state === 'scanning' ? null : x.totalBytes" :label="baseName(x.source.path)" />
       </li>
       <li v-if="transfers.list.length > MAX" class="px-3 py-2 text-xs text-muted">{{ $t("transfers.more", { n: formatNumber(transfers.list.length - MAX) }) }}</li>
     </ul>

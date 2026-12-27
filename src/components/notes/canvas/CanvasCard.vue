@@ -48,7 +48,7 @@ const title = computed(() => {
 const icon = computed(() => (note.value?.format === "canvas" ? LayoutDashboard : note.value?.format === "base" ? Table2 : note.value ? FileText : Paperclip));
 </script>
 <template>
-  <div v-if="node.type === 'group'" class="size-full rounded-lg" :style="pictureStyle" />
+  <div v-if="node.type === 'group'" class="size-full rounded-[13px]" :style="pictureStyle" />
   <CanvasTextEditor v-else-if="editing && node.type === 'text'" :text="node.text ?? ''" :label="$t('notes.canvas.cardText')" @change="emit('text', $event)" @done="emit('done', $event)" />
   <div v-else-if="!detail" class="far size-full overflow-hidden p-2 font-semibold [overflow-wrap:anywhere]">{{ title }}</div>
   <div v-else-if="node.type === 'text'" class="size-full overflow-auto px-3 py-2" data-scroll>

@@ -56,33 +56,36 @@ async function remove(p: TerminalProfile) {
 }
 </script>
 <template>
-  <ViewPage :title="t('nav.terminals')" :body="t('profile.pageBody')">
+  <ViewPage heading under :title="t('nav.terminals')" :body="t('profile.pageBody')">
     <template #actions>
       <button v-if="!isAndroid" type="button" class="btn" @click="ui.open('profile', { value: newProfile() })"><Plus :size="14" aria-hidden="true" />{{ t("profile.new") }}</button>
       <button type="button" class="btn" @click="ui.open('terminalConnection', { value: newTerminalConnection() })"><Plus :size="14" aria-hidden="true" />{{ t("remote.newConnection") }}</button>
       <button v-if="!isAndroid" type="button" class="btn btn-primary" :title="displayCombo(keymap.combos.localTerminal)" @click="openLocalTerminal()"><SquareTerminal :size="14" aria-hidden="true" />{{ t("actions.localTerminal") }}</button>
     </template>
     <ViewSection v-if="terminals.profiles.length && !isAndroid" :title="t('profile.saved')">
-      <ul class="border-t border-line">
-        <li v-for="p in terminals.profiles" :key="p.id" class="flex min-h-11 items-center gap-2 border-b border-line py-1.5">
-          <button type="button" class="min-w-0 flex-1 rounded-sm px-1.5 py-1 text-left hover:bg-hover" @click="openLocalTerminal(p.id)">
-            <span class="block truncate font-medium">{{ p.name }}</span>
-            <span class="block truncate text-xs text-muted">{{ details(p) }}</span>
+      <ul class="list-card">
+        <li v-for="p in terminals.profiles" :key="p.id">
+          <button type="button" class="list-open" @click="openLocalTerminal(p.id)">
+            <span class="list-icon"><SquareTerminal :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
+            <span class="min-w-0">
+              <span class="block truncate text-base font-semibold">{{ p.name }}</span>
+              <span class="block truncate text-xs text-muted">{{ details(p) }}</span>
+            </span>
           </button>
           <span v-if="isDefault(p.id)" class="flex items-center gap-1 text-xs text-muted"><Check :size="13" aria-hidden="true" />{{ t("profile.default") }}</span>
-          <button v-else type="button" class="btn btn-quiet h-6! text-xs" @click="setDefault(p.id)">{{ t("profile.makeDefault") }}</button>
+          <button v-else type="button" class="btn btn-quiet h-7! text-xs text-muted" @click="setDefault(p.id)">{{ t("profile.makeDefault") }}</button>
           <IconButton :icon="Pencil" :size="14" :label="t('profile.editNamed', { name: p.name })" @click="ui.open('profile', { value: p })" />
           <IconButton :icon="Trash2" :size="14" :label="t('profile.deleteNamed', { name: p.name })" @click="remove(p)" />
         </li>
       </ul>
     </ViewSection>
     <ViewSection v-if="connections.length" :title="t('remote.connection.saved')">
-      <ul class="border-t border-line">
-        <li v-for="c in connections" :key="c.value.id" class="flex min-h-11 items-center gap-2 border-b border-line py-1.5">
-          <button type="button" class="flex min-w-0 flex-1 items-center gap-2.5 rounded-sm px-1.5 py-1 text-left hover:bg-hover" @click="openConnection(c.value.id)">
-            <component :is="connectionIcon(c.value)" :size="15" :stroke-width="1.75" class="shrink-0 text-muted" aria-hidden="true" />
+      <ul class="list-card">
+        <li v-for="c in connections" :key="c.value.id">
+          <button type="button" class="list-open" @click="openConnection(c.value.id)">
+            <span class="list-icon"><component :is="connectionIcon(c.value)" :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
             <span class="min-w-0">
-              <span class="block truncate font-medium">{{ c.value.name }}</span>
+              <span class="block truncate text-base font-semibold">{{ c.value.name }}</span>
               <span class="block truncate font-mono text-xs text-muted">{{ t(`remote.connection.kind.${c.value.kind}`) }} · {{ dbAddress(connectionAddress(c.value), through(c.value.hostId)) }}</span>
             </span>
           </button>
@@ -94,25 +97,28 @@ async function remove(p: TerminalProfile) {
     </ViewSection>
     <ViewSection v-if="!isAndroid" :title="t('profile.shells')">
       <p v-if="searching && !terminals.shells" role="status" class="flex items-center gap-2 py-2 text-muted"><UiSpinner />{{ t("profile.searching") }}</p>
-      <ul v-else class="border-t border-line">
-        <li v-for="s in terminals.shells" :key="s.id" class="flex min-h-11 items-center gap-2 border-b border-line py-1.5">
-          <button type="button" class="min-w-0 flex-1 rounded-sm px-1.5 py-1 text-left hover:bg-hover" @click="openLocalTerminal(s.id)">
-            <span class="block truncate font-medium">{{ s.name }}</span>
-            <span class="block truncate font-mono text-xs text-muted">{{ s.distro ? t("profile.wsl") : s.program }}</span>
+      <ul v-else class="list-card">
+        <li v-for="s in terminals.shells" :key="s.id">
+          <button type="button" class="list-open" @click="openLocalTerminal(s.id)">
+            <span class="list-icon"><SquareTerminal :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
+            <span class="min-w-0">
+              <span class="block truncate text-base font-semibold">{{ s.name }}</span>
+              <span class="block truncate font-mono text-xs text-muted">{{ s.distro ? t("profile.wsl") : s.program }}</span>
+            </span>
           </button>
           <span v-if="isDefault(s.id)" class="flex items-center gap-1 text-xs text-muted"><Check :size="13" aria-hidden="true" />{{ t("profile.default") }}</span>
-          <button v-else type="button" class="btn btn-quiet h-6! text-xs" @click="setDefault(s.id)">{{ t("profile.makeDefault") }}</button>
+          <button v-else type="button" class="btn btn-quiet h-7! text-xs text-muted" @click="setDefault(s.id)">{{ t("profile.makeDefault") }}</button>
         </li>
       </ul>
     </ViewSection>
     <ViewSection v-if="open.length" :title="t('profile.open')">
-      <ul class="border-t border-line">
-        <li v-for="o in open" :key="o.id" class="border-b border-line">
-          <button type="button" class="flex w-full items-center gap-3 rounded-sm px-1.5 py-2 text-left hover:bg-hover" @click="tabs.focusLeaf(o.id, true)">
+      <ul class="list-card">
+        <li v-for="o in open" :key="o.id">
+          <button type="button" class="list-open" @click="tabs.focusLeaf(o.id, true)">
             <span class="shrink-0 font-medium">{{ o.info.title }}</span>
             <span class="min-w-0 flex-1 truncate font-mono text-xs text-muted">{{ o.live?.running ?? o.live?.cwd ?? o.info.subtitle }}</span>
             <span v-if="o.live?.branch" class="flex shrink-0 items-center gap-1 text-xs text-muted"><GitBranch :size="12" aria-hidden="true" />{{ o.live.branch }}</span>
-            <span v-if="o.live?.running" class="shrink-0 text-xs text-accent">{{ t("blocks.running") }}</span>
+            <span v-if="o.live?.running" class="shrink-0 text-xs text-live">{{ t("blocks.running") }}</span>
           </button>
         </li>
       </ul>

@@ -99,8 +99,8 @@ async function onKey(e: KeyboardEvent, id: string) {
 }
 </script>
 <template>
-  <div class="flex shrink-0 items-stretch border-line bg-panel" :class="vertical ? 'w-[210px] flex-col border-r' : 'h-[34px] touch:h-11 border-b'">
-    <div ref="strip" role="tablist" :aria-label="$t('tabs.label')" :aria-orientation="vertical ? 'vertical' : 'horizontal'" class="flex min-h-0 min-w-0 [scrollbar-width:none]" :class="vertical ? 'flex-col overflow-y-auto' : 'overflow-x-auto'" @wheel.passive="strip && !vertical && (strip.scrollLeft += $event.deltaY)">
+  <div class="flex shrink-0 bg-panel" :class="vertical ? 'w-[210px] flex-col items-stretch px-1.5 pt-2' : 'h-11 items-center'">
+    <div ref="strip" role="tablist" :aria-label="$t('tabs.label')" :aria-orientation="vertical ? 'vertical' : 'horizontal'" class="flex min-h-0 min-w-0 gap-1 [scrollbar-width:none]" :class="vertical ? 'flex-col overflow-y-auto' : 'overflow-x-auto'" @wheel.passive="strip && !vertical && (strip.scrollLeft += $event.deltaY)">
       <UiContextMenu v-for="v in views" :key="v.tab.id" :items="menuFor(v.tab)">
         <div
           v-tip="{ text: v.title, detail: v.subtitle || undefined, side: vertical ? 'right' : 'bottom' }"
@@ -108,10 +108,10 @@ async function onKey(e: KeyboardEvent, id: string) {
           :aria-selected="v.tab.id === tabs.activeId"
           :aria-label="v.production ? `${v.title}, ${$t('env.production')}` : v.title"
           :tabindex="v.tab.id === tabs.activeId ? 0 : -1"
-          class="group relative flex shrink-0 items-center gap-1.5 border-line pl-3 focus-visible:-outline-offset-2"
+          class="group relative flex shrink-0 items-center gap-2 overflow-hidden rounded-md border pl-3 focus-visible:-outline-offset-2"
           :class="[
-            v.tab.id === tabs.activeId ? 'bg-bg text-text' : 'text-muted hover:bg-hover',
-            vertical ? 'min-h-[34px] border-b py-1' : 'border-r',
+            v.tab.id === tabs.activeId ? 'border-line bg-bg font-medium text-text' : 'border-transparent text-muted hover:bg-hover hover:text-text',
+            vertical ? 'min-h-8 py-1' : 'h-8 touch:h-9',
             v.tab.id === DECK_TAB ? 'pr-3' : vertical ? 'pr-1' : 'max-w-[240px] pr-1',
             dragging === v.tab.id && 'opacity-60',
           ]"
@@ -121,8 +121,6 @@ async function onKey(e: KeyboardEvent, id: string) {
           @keydown="onKey($event, v.tab.id)"
         >
           <span v-if="v.production" class="prod-strip absolute inset-x-0 top-0 h-[3px]!" />
-          <span v-else-if="v.tab.id === tabs.activeId && vertical" class="absolute inset-y-0 left-0 w-[2px] bg-accent" />
-          <span v-else-if="v.tab.id === tabs.activeId" class="absolute inset-x-0 top-0 h-[2px] bg-accent" />
           <component :is="v.icon" :size="14" :stroke-width="1.75" class="shrink-0" aria-hidden="true" />
           <span class="min-w-0" :class="vertical && 'flex-1'">
             <span class="block truncate">{{ v.title }}</span>
@@ -134,7 +132,7 @@ async function onKey(e: KeyboardEvent, id: string) {
             v-tip="t(v.attention === 'failed' ? 'tabs.failed' : v.attention ? 'tabs.done' : 'blocks.running')"
             role="img"
             class="size-1.5 shrink-0 rounded-full"
-            :class="v.attention === 'failed' ? 'bg-danger' : v.attention ? 'bg-accent' : 'border border-accent'"
+            :class="v.attention === 'failed' ? 'bg-danger' : v.attention ? 'bg-live' : 'border border-live'"
             :aria-label="t(v.attention === 'failed' ? 'tabs.failed' : v.attention ? 'tabs.done' : 'blocks.running')"
           />
           <span v-if="v.count > 1" class="rounded-sm bg-hover px-1 text-2xs tabular-nums">{{ v.count }}</span>
@@ -156,7 +154,7 @@ async function onKey(e: KeyboardEvent, id: string) {
       <button v-tip="$t('tabs.new')" type="button" class="icon-btn mx-1 self-center" :class="vertical && 'my-1'" :aria-label="$t('tabs.new')"><Plus :size="15" aria-hidden="true" /></button>
     </UiMenu>
     <div class="flex-1" />
-    <button type="button" class="btn btn-quiet h-[26px]! self-center text-muted" :class="vertical ? 'my-1' : 'mr-1'" @click="ui.open('workspaces', {})">
+    <button type="button" class="btn btn-quiet h-[26px]! self-center text-muted" :class="vertical && 'my-1'" @click="ui.open('workspaces', {})">
       <LayoutGrid :size="14" aria-hidden="true" />{{ $t("workspaces.title") }}<ChevronDown :size="13" aria-hidden="true" />
     </button>
   </div>

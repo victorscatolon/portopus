@@ -181,7 +181,7 @@ const costs = computed(() => ["newRelic", "gcp", "azure", "aws"].includes(form.k
         <UiField v-if="asks('orgId')" v-slot="{ id, describedby }" class="col-span-2" :label="t('observe.source.org')" optional :hint="t(`observe.source.orgHint.${form.kind}`)"><input :id="id" v-model="form.options.orgId" type="text" class="field font-mono" autocomplete="off" spellcheck="false" :aria-describedby="describedby" /></UiField>
       </div>
       <p v-if="form.allowPlainHttp && clearText()" class="text-xs text-danger">{{ t("observe.source.plainNote") }}</p>
-      <p v-if="tested !== null" role="status" class="rounded-md bg-accent-soft px-3 py-2">{{ t("observe.source.testOk") }} <span class="font-mono text-xs">{{ tested }}</span></p>
+      <p v-if="tested !== null" role="status" class="rounded-md bg-live-soft px-3 py-2">{{ t("observe.source.testOk") }} <span class="font-mono text-xs">{{ tested }}</span></p>
       <UiError v-if="failure" :error="failure" inline />
     </form>
     <template #footer>

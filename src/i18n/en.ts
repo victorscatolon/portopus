@@ -1,5 +1,6 @@
 import accounts from "./accounts/index.en";
 import agents from "./agents/index.en";
+import tools from "./tools/index.en";
 import api from "./api/index.en";
 import remote from "./desktop/forms.en";
 import desktopPane from "./desktop/pane.en";
@@ -19,12 +20,13 @@ export default {
     name: "Name", optional: "optional", removeItem: "Remove {name}", retry: "Try again", save: "Save",
     selectAll: "Select all", tags: "Tags", unfavorite: "Remove from favorites",
   },
-  nav: { git: "Git", label: "Navigation", deck: "Deck", terminals: "Terminal", apis: "APIs", tunnels: "Tunnels", containers: "Containers", snippets: "Snippets", dashboards: "Dashboards", boards: "Boards", credentials: "Keys", identities: "Identities", agents: "AI agents", sync: "Sync", settings: "Preferences" },
+  nav: { group: { servers: "Servers", projects: "Projects", library: "Notes and tools", access: "Access", app: "Portopus" }, git: "Git", label: "Navigation", deck: "Deck", terminals: "Terminal", apis: "APIs", tunnels: "Tunnels", containers: "Containers", snippets: "Snippets", dashboards: "Dashboards", boards: "Boards", credentials: "Keys", identities: "Identities", tools: "Tools", agents: "AI agents", sync: "Sync", settings: "Preferences" },
   accounts,
   notices: { open: "Open", system: "System notifications", systemHint: "News from Git and boards, while Portopus is open, unlocked and out of sight.", titles: "Show titles in notifications", titlesHint: "They may appear on a locked screen. Turned off, only the project or the key is shown." },
   notes,
   api,
   agents,
+  tools,
   boards,
   observe,
   forge,
@@ -343,8 +345,9 @@ export default {
     apiHistoryClear: "Clear history", apiHistoryClearTitle: "Clear the history of every API?", apiHistoryCleared: "API history cleared",
     sections: "Sections", general: "General", terminal: "Terminal", files: "Files", databases: "Databases", security: "Security", shortcuts: "Shortcuts", about: "About", language: "Language", themeLabel: "Theme", theme: { system: "System", light: "Light", dark: "Dark" },
     terminalTheme: { hostdeck: "Follow the app", dark: "Dark", light: "Light", contrast: "High contrast" }, gpu: "GPU acceleration", gpuHint: "Draws the terminal with WebGL and falls back by itself if the graphics card fails.",
-    font: "Font", fontHint: "JetBrains Mono ships with the app. Others must be installed.", fontSize: "Font size", scrollback: "Scrollback lines", parallel: "Simultaneous transfers", externalEditor: "External editor", externalEditorHint: "Leave empty to use the system's default program.",
+    font: "Font", fontHint: "JetBrains Mono ships with the app. Others must be installed.", fontSize: "Font size", scrollback: "Scrollback lines", parallel: "Simultaneous transfers", externalEditor: "External editor", externalEditorHint: "Opens the files you send to an external editor, from this computer or from a server.", editorDefault: "System default", editorOther: "Another program…",
     pageSize: "Rows per page", pageSizeHint: "More rows are fetched as you scroll.", lockAfter: "Lock after inactivity, in minutes", clearClipboard: "Clear copied password after, in seconds", syncInterval: "Sync every, in minutes", zeroOff: "0 turns it off.",
+    autoUnlock: "Don't ask for the password on this computer", autoUnlockHint: "The vault opens with the app and doesn't lock when idle. Whoever uses your system account gets in without a password. Locking by hand lasts until you open the app again.", lockAfterOff: "Off while the password isn't asked for.",
     keychain: "Unlock with the system keychain", keychainHint: "Anyone who signs in to your system account can open the vault too.", keychainMissing: "This system's keychain isn't available.", changePassword: "Change master password", currentPassword: "Current password", passwordChanged: "Master password changed",
     shortcutsHint: "Click a shortcut and press the new combination. Backspace removes it, Esc cancels.", changeShortcut: "Change the shortcut for {name}", press: "Press the keys", unassigned: "No shortcut", shortcutConflict: "Also used by: {name}", resetOne: "Back to default", resetAll: "Reset all",
     licenses: { title: "Licenses", body: "Portopus is open source, under the MIT license. It includes software and fonts from other projects.", show: "View third-party licenses", missing: "This development build does not include the texts. Run `pnpm notices` to generate them." },

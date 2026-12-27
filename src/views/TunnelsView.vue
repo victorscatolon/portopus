@@ -32,27 +32,28 @@ async function remove(f: Forward) {
 }
 </script>
 <template>
-  <ViewPage :title="t('nav.tunnels')" :body="t('tunnel.body')" :empty="entities.loaded && !rows.length">
+  <ViewPage heading under :title="t('nav.tunnels')" :body="t('tunnel.body')" :empty="entities.loaded && !rows.length">
     <template #actions><button type="button" class="btn btn-primary" @click="ui.open('forward', { value: newForward() })"><Plus :size="14" aria-hidden="true" />{{ t("tunnel.new") }}</button></template>
     <template #empty>
       <UiEmpty fill :icon="Network" :title="t('tunnel.empty')" :body="t('tunnel.emptyBody')"><button type="button" class="btn btn-primary" @click="ui.open('forward', { value: newForward() })"><Plus :size="14" aria-hidden="true" />{{ t("tunnel.new") }}</button></UiEmpty>
     </template>
-    <ul class="-mt-2">
-      <li v-for="r in rows" :key="r.id" class="grid items-center gap-4 max-md:gap-1.5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_140px_164px] border-b border-line py-2.5">
+    <ul class="list-card">
+      <li v-for="r in rows" :key="r.id" class="grid! grid-cols-[34px_minmax(0,1fr)] gap-x-3! gap-y-1.5! py-2.5 pl-3.5 @3xl:grid-cols-[34px_minmax(0,1.2fr)_minmax(0,1.3fr)_130px_164px]">
+        <span class="list-icon" :class="r.live && (r.live.error ? 'bg-danger-soft! text-danger!' : 'bg-live-soft! text-live!')"><Network :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
         <div class="min-w-0">
-          <p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full" :class="r.live ? (r.live.error ? 'bg-danger' : 'bg-accent') : 'border-[1.5px] border-edge'" /><span class="truncate font-semibold">{{ r.name }}</span><EnvBadge :env="entities.hostEnv(r.hostId)" /></p>
-          <p class="truncate pl-4 text-xs text-muted">{{ t(`tunnel.kind.${r.kind}`) }} · {{ entities.hostById.get(r.hostId)?.name ?? t("host.missing") }}<template v-if="!r.saved"> · {{ t("tunnel.automatic") }}</template></p>
+          <p class="flex items-center gap-2"><span class="truncate font-semibold">{{ r.name }}</span><EnvBadge :env="entities.hostEnv(r.hostId)" /></p>
+          <p class="truncate text-xs text-muted">{{ t(`tunnel.kind.${r.kind}`) }} · {{ entities.hostById.get(r.hostId)?.name ?? t("host.missing") }}<template v-if="!r.saved"> · {{ t("tunnel.automatic") }}</template></p>
         </div>
-        <div class="min-w-0 font-mono text-xs max-md:pl-4">
+        <div class="min-w-0 font-mono text-xs @max-3xl:col-start-2">
           <p class="flex items-center gap-1"><span class="truncate">{{ bindOf(r) }}</span><IconButton v-if="r.live" class="size-5!" :icon="Copy" :size="12" :label="t('tunnel.copyAddress')" @click="copyText(bindOf(r))" /></p>
           <p class="truncate text-muted">{{ r.target ? `→ ${r.target}` : "SOCKS5" }}</p>
         </div>
-        <div class="text-xs tabular-nums text-muted max-md:pl-4" role="status">
+        <div class="text-xs tabular-nums text-muted @max-3xl:col-start-2" role="status">
           <template v-if="r.live && !r.live.error"><p>{{ t("tunnel.connections", { n: formatNumber(r.live.connections) }, r.live.connections) }}</p><p>↓ {{ formatBytes(r.live.bytesIn) }} ↑ {{ formatBytes(r.live.bytesOut) }}</p></template>
           <p v-else-if="r.live?.error" class="max-w-60 text-danger">{{ r.live.error }}</p>
           <p v-else>{{ t("tunnel.stopped") }}</p>
         </div>
-        <div class="flex items-center justify-end gap-0.5">
+        <div class="flex items-center gap-0.5 @max-3xl:col-start-2 @3xl:justify-end">
           <button v-if="r.live" type="button" class="btn mr-1" @click="forwards.stop(r.id).catch(ui.fail)"><Square :size="12" aria-hidden="true" />{{ t("tunnel.stop") }}</button>
           <button v-else-if="r.saved" type="button" class="btn mr-1" :disabled="forwards.starting.has(r.id)" @click="forwards.start(r.saved).catch(ui.fail)"><UiSpinner v-if="forwards.starting.has(r.id)" :size="12" /><Play v-else :size="12" aria-hidden="true" />{{ t("tunnel.start") }}</button>
           <template v-if="r.saved"><IconButton :icon="Pencil" :size="14" :label="t('common.edit')" :disabled="!!r.live" @click="ui.open('forward', { value: r.saved })" /><IconButton :icon="Trash2" :size="14" :label="t('common.delete')" @click="remove(r.saved)" /></template>

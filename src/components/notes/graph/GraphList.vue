@@ -41,8 +41,9 @@ function onKey(e: KeyboardEvent) {
 </script>
 <template>
   <div class="flex h-full flex-col">
-    <div class="flex items-center gap-3 border-b border-line px-3 py-2"><input v-model="query" type="text" class="field max-w-72" :placeholder="$t('notes.canvas.graph.listSearch')" :aria-label="$t('notes.canvas.graph.listSearch')" @keydown.down.prevent="scroller?.focus()" /></div>
-    <div aria-hidden="true" class="grid h-7 grid-cols-[minmax(0,1fr)_120px_64px] items-center gap-3 border-b border-line bg-panel px-3 font-semibold"><span>{{ $t("notes.canvas.graph.listName") }}</span><span>{{ $t("notes.canvas.graph.listKind") }}</span><span class="text-right">{{ $t("notes.canvas.graph.listLinks") }}</span></div>
+    <div class="flex items-center gap-3 px-4 pb-3 pt-1"><input v-model="query" type="text" class="field max-w-72" :placeholder="$t('notes.canvas.graph.listSearch')" :aria-label="$t('notes.canvas.graph.listSearch')" @keydown.down.prevent="scroller?.focus()" /></div>
+    <div class="box mx-4 mb-4 flex min-h-0 flex-1 flex-col">
+    <div aria-hidden="true" class="grid h-8 shrink-0 grid-cols-[minmax(0,1fr)_120px_64px] items-center gap-3 border-b border-line bg-panel px-3 font-semibold"><span>{{ $t("notes.canvas.graph.listName") }}</span><span>{{ $t("notes.canvas.graph.listKind") }}</span><span class="text-right">{{ $t("notes.canvas.graph.listLinks") }}</span></div>
     <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto outline-offset-[-2px]" role="listbox" tabindex="0" :aria-label="label" :aria-activedescendant="rows.length ? `${uid}-${at}` : undefined" @keydown="onKey">
       <div class="relative" :style="{ height: `${total}px` }">
         <div v-for="{ node, links, i } in drawn" :id="`${uid}-${i}`" :key="i" role="option" :aria-selected="i === at" :aria-setsize="rows.length" :aria-posinset="i + 1" class="absolute left-0 grid h-7 w-full grid-cols-[minmax(0,1fr)_120px_64px] items-center gap-3 px-3" :class="i === at ? 'bg-accent-soft' : 'hover:bg-hover'" :style="{ transform: `translateY(${i * ROW}px)` }" @click="at = i; emit('open', node, $event)">
@@ -51,6 +52,7 @@ function onKey(e: KeyboardEvent) {
           <span class="text-right tabular-nums">{{ formatNumber(links) }}<span class="sr-only"> {{ $t("notes.canvas.graph.listLinks") }}</span></span>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </template>

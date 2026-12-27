@@ -11,7 +11,7 @@ const meaning = computed(() => t(`api.pane.status.${statusKey(props.response.sta
 </script>
 <template>
   <span role="status" class="flex min-w-0 items-center gap-2 text-xs tabular-nums">
-    <span class="shrink-0 font-semibold" :class="tone === 'error' ? 'text-danger' : tone === 'ok' ? 'text-accent' : 'text-text'" :title="meaning">{{ response.status }} {{ response.statusText }}<span class="sr-only">. {{ meaning }}</span></span>
+    <span class="shrink-0 font-semibold" :class="tone === 'error' ? 'text-danger' : tone === 'ok' ? 'text-live' : 'text-text'" :title="meaning">{{ response.status }} {{ response.statusText }}<span class="sr-only">. {{ meaning }}</span></span>
     <span class="min-w-0 truncate text-muted"><template v-if="!live && response.timings.total"><span :title="t('api.pane.response.timeHint')">{{ formatDuration(response.timings.total) }}</span> · </template><span v-if="!live" :title="t('api.pane.response.sizeHint', { wire: formatBytes(response.transferred) })">{{ formatBytes(response.size) }}</span><template v-if="response.protocol">{{ live ? "" : " · " }}{{ response.protocol }}</template></span>
   </span>
 </template>

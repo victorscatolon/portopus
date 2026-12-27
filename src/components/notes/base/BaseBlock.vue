@@ -279,10 +279,10 @@ const ariaSort = (c: BaseColumn) => (sort.value?.column !== c.id ? "none" : sort
 const natural = computed(() => total.value + headHeight.value + footHeight.value + (kind.value === "cards" ? GAP : 0) + 12);
 </script>
 <template>
-  <div class="flex min-w-0 flex-col" :class="fill ? 'h-full' : 'rounded-md border border-line bg-bg'">
-    <header class="flex min-h-[34px] shrink-0 flex-wrap items-center gap-1 border-b border-line px-2">
+  <div class="flex min-w-0 flex-col" :class="fill ? 'h-full' : 'overflow-hidden rounded-[14px] border border-line bg-raised'">
+    <header class="flex min-h-[34px] shrink-0 flex-wrap items-center gap-1" :class="fill ? 'px-4 pb-3 pt-1' : 'border-b border-line px-2'">
       <div v-if="result" role="tablist" :aria-label="$t('notes.base.views')" class="flex min-w-0 flex-wrap items-center gap-0.5">
-        <button v-for="(v, i) in result.views" :key="i" type="button" role="tab" :aria-selected="i === result.view" class="flex h-6 items-center gap-1.5 rounded-md px-2" :class="i === result.view ? 'bg-accent-soft font-semibold' : 'text-muted hover:bg-hover'" @click="pick(i)">
+        <button v-for="(v, i) in result.views" :key="i" type="button" role="tab" :aria-selected="i === result.view" class="seg" @click="pick(i)">
           <component :is="ICONS[v.kind] ?? TriangleAlert" :size="13" aria-hidden="true" /><span class="max-w-40 truncate">{{ v.name }}</span>
         </button>
       </div>
@@ -290,7 +290,7 @@ const natural = computed(() => total.value + headHeight.value + footHeight.value
       <span v-if="result && known" class="px-1 text-xs tabular-nums text-muted" role="status">{{ $t("notes.base.results", { n: result.total }, result.total) }}</span>
       <slot name="tools" />
     </header>
-    <details v-if="result?.warnings.length" class="shrink-0 border-b border-line bg-panel px-3 py-1.5 text-muted">
+    <details v-if="result?.warnings.length" class="shrink-0 px-4 pb-2 text-muted" :class="!fill && 'border-b border-line pt-2'">
       <summary>{{ $t("notes.base.warnings", { n: result.warnings.length }, result.warnings.length) }}</summary>
       <ul class="selectable mt-1 max-h-32 list-disc overflow-y-auto pl-5 font-mono text-xs"><li v-for="(w, i) in result.warnings" :key="i">{{ w }}</li></ul>
     </details>
@@ -308,7 +308,7 @@ const natural = computed(() => total.value + headHeight.value + footHeight.value
       v-show="result && known && count && !error"
       ref="scroller"
       class="relative overflow-auto outline-offset-[-2px]"
-      :class="fill && 'min-h-0 flex-1'"
+      :class="fill && (kind === 'cards' ? 'min-h-0 flex-1' : 'box mx-4 mb-4 min-h-0')"
       :style="fill ? undefined : { height: `${Math.min(480, natural)}px` }"
       tabindex="0"
       :role="kind === 'table' ? 'grid' : 'listbox'"
@@ -340,7 +340,7 @@ const natural = computed(() => total.value + headHeight.value + footHeight.value
               role="gridcell"
               :aria-colindex="i + 1"
               :aria-readonly="!kindAt(line.row, i)"
-              class="flex min-w-0 items-center border-r border-line px-2"
+              class="flex min-w-0 items-center px-2"
               :class="[isActive(line.index, i) && 'cell-on', line.row.values[i].type === 'number' && 'justify-end']"
               @click="active = { row: line.index, col: i }; kindAt(line.row, i) === 'checkbox' && edit(line.index, i)"
               @dblclick="edit(line.index, i)"
@@ -372,7 +372,7 @@ const natural = computed(() => total.value + headHeight.value + footHeight.value
             </template>
           </div>
           <div v-else class="absolute left-0 grid w-full" :style="{ transform: `translateY(${top + GAP}px)`, gridTemplateColumns: `repeat(${perLine}, minmax(0, 1fr))`, gap: `${GAP}px`, padding: `0 ${GAP}px`, height: `${cardHeight}px` }">
-            <article v-for="(row, k) in line.rows" :id="cellId(line.index + k)" :key="rowKey(row)" role="option" :aria-selected="isActive(line.index + k)" class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-raised hover:border-edge" :class="isActive(line.index + k) && 'cell-on'" @click="active = { row: line.index + k, col: 0 }" @dblclick="open(row)">
+            <article v-for="(row, k) in line.rows" :id="cellId(line.index + k)" :key="rowKey(row)" role="option" :aria-selected="isActive(line.index + k)" class="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-line bg-raised hover:border-edge" :class="isActive(line.index + k) && 'cell-on'" @click="active = { row: line.index + k, col: 0 }" @dblclick="open(row)">
               <div v-if="hasCover" class="h-[120px] shrink-0 overflow-hidden border-b border-line"><BaseCover :cover="row.cover" :notebook-id="notebookId" :from="row.item.type === 'note' ? row.item.id : null" /></div>
               <dl class="flex min-h-0 flex-1 flex-col gap-1 p-2.5">
                 <div v-for="(c, i) in columns" :key="c.id" class="min-w-0">

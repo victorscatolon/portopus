@@ -37,7 +37,7 @@ async function show(reset = false) {
   <div>
     <p class="mb-3 max-w-[68ch] text-pretty text-muted">{{ t("agents.install.intro") }}</p>
     <div class="mb-4 flex flex-wrap gap-1.5" role="group" :aria-label="t('agents.install.program')">
-      <button v-for="c in clients" :key="c.id" type="button" class="btn" :class="c.id === client.id && 'border-accent! bg-accent-soft!'" :aria-pressed="c.id === client.id" @click="picked = c.id">{{ nameOf(c) }}</button>
+      <button v-for="c in clients" :key="c.id" type="button" class="chip" :aria-pressed="c.id === client.id" @click="picked = c.id">{{ nameOf(c) }}</button>
     </div>
     <ViewSection :title="nameOf(client)">
       <ol class="flex max-w-[760px] flex-col gap-4">

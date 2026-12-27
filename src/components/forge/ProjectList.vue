@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Star } from "@lucide/vue";
+import { FolderGit2, GitBranch, Star } from "@lucide/vue";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import UiSearch from "@/components/ui/UiSearch.vue";
@@ -21,13 +21,13 @@ const sorted = computed(() => [...(items.value ?? [])].sort((a, b) => Number(b.s
 defineExpose({ refresh });
 </script>
 <template>
-  <div class="mb-3 flex"><UiSearch v-model="text" :label="t('forge.project.search')" /></div>
+  <div class="mb-3 flex"><UiSearch v-model="text" class="max-w-none!" :label="t('forge.project.search')" /></div>
   <PagedList :account="account" :error="error" :at="items && at" :busy="busy" :count="items?.length ?? null" :empty="t('forge.project.none')" @retry="refresh">
-    <li v-for="p in sorted" :key="p.path" class="border-b border-line">
-      <button type="button" class="flex w-full items-center gap-3 rounded-sm px-1.5 py-2 text-left hover:bg-hover focus-visible:-outline-offset-2" @click="emit('open', p)">
-        <span class="w-3.5 shrink-0 text-muted"><template v-if="p.starred"><Star :size="13" fill="currentColor" aria-hidden="true" /><span class="sr-only">{{ t("forge.project.starred") }}</span></template></span>
-        <span class="min-w-0 flex-1"><span class="block truncate font-semibold">{{ p.name }}</span><span class="block truncate font-mono text-xs text-muted">{{ p.path }}</span></span>
-        <span v-if="p.updatedAt" class="shrink-0 text-xs text-muted">{{ timeAgo(p.updatedAt) }}</span>
+    <li v-for="p in sorted" :key="p.path">
+      <button type="button" class="list-line group" @click="emit('open', p)">
+        <FolderGit2 :size="16" class="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+        <span class="min-w-0 flex-1"><span class="flex items-center gap-1.5 text-base"><span class="truncate font-semibold group-hover:text-accent">{{ p.path }}</span><template v-if="p.starred"><Star :size="12" class="shrink-0 text-faint" fill="currentColor" aria-hidden="true" /><span class="sr-only">{{ t("forge.project.starred") }}</span></template></span><span class="mt-0.5 flex items-center gap-1 text-xs text-muted"><GitBranch :size="12" aria-hidden="true" />{{ p.defaultBranch }}</span></span>
+        <span v-if="p.updatedAt" class="mt-0.5 shrink-0 text-xs text-muted">{{ timeAgo(p.updatedAt) }}</span>
       </button>
     </li>
   </PagedList>

@@ -9,9 +9,9 @@ defineProps<{ state: ConnectionState["state"]; hideLabel?: boolean }>();
     <span
       class="size-2 rounded-full"
       :class="{
-        'bg-accent': state === 'connected',
+        'bg-live': state === 'connected',
         'border-[1.5px] border-edge': state === 'disconnected',
-        'spinner border-[1.5px] border-accent border-t-transparent': state === 'connecting' || state === 'reconnecting',
+        'spinner border-[1.5px] border-live border-t-transparent': state === 'connecting' || state === 'reconnecting',
       }"
     />
     <span v-if="!hideLabel" class="sr-only">{{ $t(`conn.${state}`) }}</span>

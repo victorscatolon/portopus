@@ -97,7 +97,7 @@ defineExpose({ find: () => input.value?.select() });
 </script>
 <template>
   <div class="flex h-full min-h-0 flex-col">
-    <div class="flex shrink-0 flex-wrap items-center gap-x-0.5 gap-y-1 border-b border-line px-2 py-1">
+    <div class="flex shrink-0 flex-wrap items-center gap-x-0.5 gap-y-1 px-2 pb-1.5">
       <UiSearch ref="input" v-model="search" :label="t('containers.logs.search')" @keydown.enter.prevent="go($event.shiftKey ? 1 : -1)" />
       <template v-if="query">
         <span class="min-w-12 px-1.5 text-center text-xs tabular-nums text-muted" role="status">{{ t("containers.logs.count", { n: position, total: formatNumber(found.length) }) }}</span>
@@ -120,6 +120,6 @@ defineExpose({ find: () => input.value?.select() });
       <button v-if="frozen" type="button" class="btn absolute bottom-3 right-5 shadow-pop" @click="follow"><ArrowDownToLine :size="13" aria-hidden="true" />{{ fresh ? t("containers.logs.newLines", { n: formatNumber(fresh) }, fresh) : t("containers.logs.toEnd") }}</button>
     </div>
     <UiError v-if="error && active" class="m-2 shrink-0" :error="error" inline @retry="retry" />
-    <p v-else-if="phase === 'ended' && !isAlive(props.item)" class="shrink-0 border-t border-line bg-panel px-3 py-1 text-xs text-muted" role="status">{{ t("containers.logs.ended") }}</p>
+    <p v-else-if="phase === 'ended' && !isAlive(props.item)" class="shrink-0 px-4 py-1.5 text-xs text-muted" role="status">{{ t("containers.logs.ended") }}</p>
   </div>
 </template>

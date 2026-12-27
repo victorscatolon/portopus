@@ -71,8 +71,8 @@ defineExpose({
 </script>
 <template>
   <UiContextMenu :items="menu">
-    <div ref="box" class="c-list h-full overflow-y-auto" @contextmenu.capture="onMenu" @keydown="onKey">
-      <div class="c-row sticky top-0 z-10 h-7 border-b border-line bg-bg pl-4 pr-2 text-xs font-medium text-muted" aria-hidden="true">
+    <div ref="box" class="c-list h-full overflow-y-auto px-6 pb-4 @max-2xl:px-4" @contextmenu.capture="onMenu" @keydown="onKey">
+      <div class="c-row sticky top-0 z-10 h-8 border-x border-transparent bg-bg pl-4 pr-2 text-xs font-medium text-muted" aria-hidden="true">
         <span>{{ t("containers.column.name") }}</span>
         <span class="c-image">{{ t("containers.column.image") }}</span>
         <span class="c-state">{{ t("containers.column.state") }}</span>
@@ -81,8 +81,8 @@ defineExpose({
         <span class="c-stats text-right">{{ t("containers.column.memory") }}</span>
         <span />
       </div>
-      <section v-for="g in groups" :key="g.project ?? ''" :aria-label="g.project ? t('containers.project', { name: g.project }) : t('containers.loose')">
-        <header v-if="titled" class="flex h-7 touch:h-11 items-center gap-1 border-b border-line bg-panel pl-2 pr-2">
+      <section v-for="g in groups" :key="g.project ?? ''" class="mb-3 overflow-hidden rounded-card border border-line bg-raised last:mb-0" :aria-label="g.project ? t('containers.project', { name: g.project }) : t('containers.loose')">
+        <header v-if="titled" class="flex h-9 touch:h-11 items-center gap-1 pl-2.5 pr-2">
           <button type="button" data-row class="flex h-full min-w-0 flex-1 items-center gap-1.5 text-left focus-visible:-outline-offset-2" :aria-expanded="isOpen(g)" @click="toggle(g)">
             <ChevronRight :size="13" class="shrink-0 text-faint transition-transform" :class="isOpen(g) && 'rotate-90'" aria-hidden="true" />
             <span class="truncate font-semibold">{{ g.project ?? t("containers.loose") }}</span>
@@ -92,7 +92,7 @@ defineExpose({
             <IconButton v-for="[type, icon] in ACTIONS" :key="type" class="size-6!" :icon="icon" :size="13" :label="t(`containers.named.${type}`, { name: g.project })" :disabled="disabled || !targets(g, type).length" @click="emit('act', targets(g, type), type, g.project)" />
           </template>
         </header>
-        <ul v-if="!titled || isOpen(g)">
+        <ul v-if="!titled || isOpen(g)" class="pb-1.5" :class="!titled && 'pt-1.5'">
           <ContainerRow
             v-for="c in g.items"
             :key="c.id"

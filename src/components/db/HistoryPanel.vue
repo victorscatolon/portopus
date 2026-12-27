@@ -33,11 +33,11 @@ async function clear() {
 </script>
 <template>
   <div class="flex h-full flex-col">
-    <div class="flex items-center gap-1 p-1.5"><input v-model="search" type="text" class="field h-6 text-xs" :placeholder="t('history.search')" :aria-label="t('history.search')" /><IconButton :icon="Trash2" :size="13" :label="t('history.clear')" :disabled="!items?.length" @click="clear" /></div>
+    <div class="flex items-center gap-1 px-2 py-1.5"><input v-model="search" type="text" class="field h-6 text-xs" :placeholder="t('history.search')" :aria-label="t('history.search')" /><IconButton :icon="Trash2" :size="13" :label="t('history.clear')" :disabled="!items?.length" @click="clear" /></div>
     <UiError v-if="error" class="m-2" :error="error" inline @retry="load" />
     <UiEmpty v-else-if="items && !items.length" small :title="t(search ? 'sidebar.nothing' : 'history.empty')" />
-    <ul v-else class="min-h-0 flex-1 overflow-y-auto">
-      <li v-for="h in items" :key="h.id"><button type="button" class="block w-full border-b border-line px-2.5 py-1.5 text-left hover:bg-hover focus-visible:-outline-offset-2" :title="h.error ?? h.sql" @click="emit('use', h.sql)">
+    <ul v-else class="min-h-0 flex-1 overflow-y-auto px-1.5 pb-1.5">
+      <li v-for="h in items" :key="h.id"><button type="button" class="block w-full rounded-md px-2.5 py-1.5 text-left hover:bg-hover focus-visible:-outline-offset-2" :title="h.error ?? h.sql" @click="emit('use', h.sql)">
         <span class="line-clamp-2 break-all font-mono text-xs">{{ h.sql }}</span>
         <span class="mt-0.5 flex items-center gap-1 text-2xs text-muted"><CircleX v-if="h.error" :size="11" class="text-danger" :aria-label="t('history.failed')" />{{ formatDate(h.executedAt) }} · {{ formatDuration(h.elapsedMs) }}<template v-if="!h.error"> · {{ t("results.rows", { n: formatNumber(h.rows) }, h.rows) }}</template></span>
       </button></li>

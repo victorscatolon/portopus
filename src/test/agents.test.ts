@@ -75,7 +75,7 @@ describe("store", () => {
     expect(mcp.log[0]).toMatchObject({ id: "509", outcome: "done" });
   });
   it("two readings at the same time do not repeat the lines", async () => {
-    useVault().status = { state: "unlocked", keychainAvailable: false, keychainEnabled: false };
+    useVault().status = { state: "unlocked", keychainAvailable: false, keychainEnabled: false, autoUnlock: false };
     core.mcpStatus.mockResolvedValue({ running: true, port: 1, program: "", args: [], pending: [] });
     core.mcpConfigGet.mockResolvedValue(config);
     core.mcpActivity.mockResolvedValue([line("b", 2), line("a", 1)]);

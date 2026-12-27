@@ -31,7 +31,7 @@ const found = computed(() => (pattern.value ? lines.value.filter((l) => l.text.t
 </script>
 <template>
   <section class="absolute inset-x-2 bottom-2 z-20 flex max-h-[70%] flex-col rounded-lg border border-line bg-raised shadow-pop" :aria-label="t('blocks.filter')" @keydown.esc.stop="emit('close')" @contextmenu.stop>
-    <header class="flex items-center gap-0.5 border-b border-line p-1.5">
+    <header class="flex items-center gap-0.5 p-1.5">
       <input ref="input" v-model="query" type="text" class="field" :placeholder="t('blocks.filterPlaceholder', { name: block.command.split('\n')[0] })" :aria-label="t('blocks.filter')" spellcheck="false" />
       <span class="shrink-0 px-2 text-xs tabular-nums text-muted" aria-live="polite">{{ t("blocks.filterCount", { n: found.length, total: lines.length }) }}</span>
       <IconButton :icon="CaseSensitive" :label="t('terminal.caseSensitive')" :aria-pressed="caseSensitive" @click="caseSensitive = !caseSensitive" />

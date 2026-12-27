@@ -62,7 +62,7 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <ViewPage :title="t('nav.git')" :empty="entities.loaded && !accounts.length">
+  <ViewPage heading under :title="t('nav.git')" :empty="entities.loaded && !accounts.length">
     <template #empty>
       <UiEmpty fill :icon="GitMerge" :title="t('forge.none')" :body="t('forge.noneBody')">
         <button ref="add" type="button" class="btn btn-primary" @click="ui.open('forgeAccount', {})"><Plus :size="14" aria-hidden="true" />{{ t("forge.account.add") }}</button>

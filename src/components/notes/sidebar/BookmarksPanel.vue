@@ -98,7 +98,7 @@ const noteDrag = () => {
     <ul v-else ref="box" :aria-label="t('notes.shell.bookmarks.label')">
       <li v-for="(x, i) in list" :key="i">
         <UiContextMenu :items="menuFor(i)">
-          <div class="group/mark flex h-[26px] items-center rounded-sm hover:bg-hover" :class="dragged === i && 'opacity-60'" @pointerdown="startDrag($event, i)">
+          <div class="group/mark flex h-[26px] items-center rounded-[9px] hover:bg-hover" :class="dragged === i && 'opacity-60'" @pointerdown="startDrag($event, i)">
             <button
               v-tip="{ text: x.label, side: 'right' }"
               type="button"

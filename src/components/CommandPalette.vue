@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Activity, Box, Braces, ChartLine, Cloud, Cog, Command, Database, FileCode, FileInput, FilePlus, KeySquare, LayoutDashboard, LayoutGrid, NotebookText, Plus, ScrollText, Search, Server, Shapes, SquareKanban, SquareTerminal, Table2 } from "@lucide/vue";
+import { Activity, Box, Braces, ChartLine, Cloud, Cog, Command, Database, FileCode, FileInput, FilePlus, KeySquare, ChartColumn, LayoutGrid, NotebookText, Plus, ScrollText, Search, Server, Shapes, SquareKanban, SquareTerminal, Table2 } from "@lucide/vue";
 import { DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
 import { computed, nextTick, ref, shallowRef, watch, type Component } from "vue";
 import { useI18n } from "vue-i18n";
@@ -30,6 +30,7 @@ import { openExplore } from "@/lib/observe/explore-links";
 import { openWeb } from "@/lib/observe/explore-query";
 import { foundKey, mergeFound, MIN_TEXT, useSourceSearch } from "@/lib/observe/search";
 import { sourceEnv, sourceName } from "@/lib/observe/sources";
+import { openTool, TOOL_IDS, TOOLS } from "@/lib/tools/registry";
 import { openWorkspace, saveWorkspace } from "@/lib/workspaces";
 import { useApi } from "@/stores/api";
 import { useEntities } from "@/stores/entities";
@@ -289,7 +290,7 @@ const entries = computed<Entry[]>(() => onlyNotes.value ? noteEntries.value : [
   ...entities.lists.dashboard.map((d): Entry => ({
     id: `b:${d.id}`,
     type: "dashboard",
-    icon: LayoutDashboard,
+    icon: ChartColumn,
     title: d.name,
     detail: "",
     search: d.name,
@@ -340,6 +341,7 @@ const entries = computed<Entry[]>(() => onlyNotes.value ? noteEntries.value : [
     if (name) await saveWorkspace(name);
   }),
   ...NAV_PAGES.filter((k) => pageAvailable(k) && k !== "deck" && k !== "apis" && k !== "settings").map((k) => action(k, t("actions.goTo", { name: t(`nav.${k}`) }), () => tabs.openSingleton(k))),
+  ...TOOL_IDS.map((id) => action(`tool-${id}`, t(`tools.name.${id}`), () => openTool(id), undefined, TOOLS[id].icon)),
   ...apiActions.value,
   ...noteActions.value,
   action("settings", t("actions.openSettings"), () => tabs.openSingleton("settings"), "openSettings"),
@@ -369,7 +371,7 @@ const local = computed(() => {
 
 // What exists in the sources comes later, below the rest.
 const { result: found, searching, failed } = useSourceSearch(() => text.value, () => !onlyNotes.value && entities.lists.observeSource.length + entities.lists.host.length > 0);
-const FOUND_ICONS = { application: Activity, dashboard: LayoutDashboard, container: Box, unit: Cog, resource: Cloud };
+const FOUND_ICONS = { application: Activity, dashboard: ChartColumn, container: Box, unit: Cog, resource: Cloud };
 const remote = computed(() =>
   mergeFound(found.value?.found ?? [], text.value, favorites.value).map((r): Entry => {
     const { source, resource } = r;

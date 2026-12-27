@@ -23,9 +23,9 @@ async function copy() {
 onBeforeUnmount(() => clearTimeout(timer));
 </script>
 <template>
-  <div class="flex items-start rounded-md border border-line bg-raised">
-    <pre class="selectable min-w-0 flex-1 whitespace-pre-wrap break-words px-2.5 py-1.5 font-mono text-xs [overflow-wrap:anywhere]">{{ code }}</pre>
-    <IconButton class="m-0.5" :icon="copied ? Check : Copy" :size="14" :label="t(copied ? 'agents.install.copied' : 'agents.install.copy')" @click="copy" />
+  <div class="flex items-start rounded-[12px] border border-line bg-raised">
+    <pre class="selectable min-w-0 flex-1 whitespace-pre-wrap break-words px-3 py-2 font-mono text-xs [overflow-wrap:anywhere]">{{ code }}</pre>
+    <IconButton class="m-1" :icon="copied ? Check : Copy" :size="14" :label="t(copied ? 'agents.install.copied' : 'agents.install.copy')" @click="copy" />
     <span class="sr-only" role="status">{{ copied ? t("agents.install.copied") : "" }}</span>
   </div>
 </template>

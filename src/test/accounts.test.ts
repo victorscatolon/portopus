@@ -11,7 +11,7 @@ import { useUi } from "@/stores/ui";
 import { useVault } from "@/stores/vault";
 
 let shown: { title: string; body: string; target: string }[] = [];
-const status = (state: "locked" | "unlocked") => (useVault().status = { state, keychainAvailable: false, keychainEnabled: false });
+const status = (state: "locked" | "unlocked") => (useVault().status = { state, keychainAvailable: false, keychainEnabled: false, autoUnlock: false });
 const notice = (n: number) => ({ title: "Review requested", subject: `web !${n}`, detail: "Secret plan", item: `mr-${n}` });
 const summary = (n: number) => `${n} news`;
 

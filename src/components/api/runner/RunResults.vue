@@ -47,7 +47,7 @@ watch(() => props.running, (on) => {
   if (!on && !chosen.value && bad.value.length) chosen.value = bad.value[0];
 }, { immediate: true });
 const ICON: Record<StepState, typeof CircleX> = { passed: CircleCheck, failed: CircleX, error: TriangleAlert, skipped: CircleMinus, plain: CircleDashed };
-const TONE: Record<StepState, string> = { passed: "text-accent", failed: "text-danger", error: "text-danger", skipped: "text-faint", plain: "text-faint" };
+const TONE: Record<StepState, string> = { passed: "text-live", failed: "text-danger", error: "text-danger", skipped: "text-faint", plain: "text-faint" };
 function byKey(e: KeyboardEvent) {
   const step = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
   if (!step) return;
@@ -64,14 +64,14 @@ const testsOf = (s: ApiRunStep) => (s.result.tests.length ? `${s.result.tests.fi
 <template>
   <div class="@container flex min-h-0 flex-1 flex-col">
     <div class="flex min-h-0 flex-1 flex-col @3xl:flex-row">
-      <section class="flex min-h-0 min-w-0 flex-1 flex-col @3xl:max-w-[46%] @3xl:border-r @3xl:border-line">
-        <SegmentedTabs v-model="filter" class="shrink-0 border-b border-line px-2 py-1" :items="tabs" :label="t('api.shell.runner.show')" />
+      <section class="flex min-h-0 min-w-0 flex-1 flex-col @3xl:max-w-[46%]">
+        <SegmentedTabs v-model="filter" class="shrink-0 px-3 py-1" :items="tabs" :label="t('api.shell.runner.show')" />
         <div ref="box" class="min-h-0 flex-1 overflow-y-auto focus-visible:-outline-offset-2" role="listbox" tabindex="0" :aria-label="t('api.shell.runner.results')" @scroll="scrolled" @keydown="byKey">
           <UiEmpty v-if="!rows.length" small :title="t(filter === 'failures' ? 'api.shell.runner.noFailures' : 'api.shell.runner.waiting')" />
           <div v-else class="relative" :style="{ height: `${total}px` }">
             <template v-for="(row, i) in rows.slice(start, end)" :key="start + i">
-              <div v-if="row.type === 'iteration'" role="presentation" class="absolute inset-x-0 flex h-7 items-end px-3 pb-1 text-xs font-semibold text-muted" :style="{ top: `${(start + i) * ROW}px` }">{{ t("api.shell.runner.iteration", { n: row.n }) }}</div>
-              <div v-else role="option" :aria-selected="row.step === chosen" class="absolute inset-x-0 flex h-7 cursor-default items-center gap-2 px-3" :class="row.step === chosen ? 'bg-accent-soft' : 'hover:bg-hover'" :style="{ top: `${(start + i) * ROW}px` }" @click="chosen = row.step">
+              <div v-if="row.type === 'iteration'" role="presentation" class="absolute inset-x-0 flex h-7 items-end px-4 pb-1 text-xs font-semibold text-muted" :style="{ top: `${(start + i) * ROW}px` }">{{ t("api.shell.runner.iteration", { n: row.n }) }}</div>
+              <div v-else role="option" :aria-selected="row.step === chosen" class="absolute inset-x-2 flex h-7 cursor-default items-center gap-2 rounded-sm px-2" :class="row.step === chosen ? 'bg-accent-soft' : 'hover:bg-hover'" :style="{ top: `${(start + i) * ROW}px` }" @click="chosen = row.step">
                 <component :is="ICON[stepState(row.step)]" :size="14" class="shrink-0" :class="TONE[stepState(row.step)]" role="img" :aria-label="t(`api.shell.runner.state.${stepState(row.step)}`)" />
                 <span class="w-10 shrink-0 font-mono text-2xs font-semibold" :class="methodClass(row.step.method)">{{ methodLabel(row.step.method) }}</span>
                 <span class="min-w-0 flex-1 truncate" :title="row.step.folder ? `${row.step.folder} / ${row.step.name}` : row.step.name">{{ row.step.name }}</span>
@@ -83,7 +83,7 @@ const testsOf = (s: ApiRunStep) => (s.result.tests.length ? `${s.result.tests.fi
           </div>
         </div>
       </section>
-      <div class="min-h-0 min-w-0 flex-1 border-t border-line @3xl:border-t-0">
+      <div class="side-card mr-2 mt-2! min-h-0 min-w-0 flex-1 overflow-hidden">
         <StepDetail v-if="chosen" :step="chosen" @open="$emit('open', chosen.requestId)" />
         <UiEmpty v-else small :title="t('api.shell.runner.choice')" />
       </div>

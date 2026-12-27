@@ -9,13 +9,13 @@ import { tags as h } from "@lezer/highlight";
 import { t } from "@/i18n";
 
 export const theme = EditorView.theme({
-  "&": { height: "100%", backgroundColor: "var(--bg)", color: "var(--text)", fontSize: "13px" },
+  "&": { height: "100%", backgroundColor: "var(--sheet, var(--bg))", color: "var(--text)", fontSize: "13px" },
   "&.cm-focused": { outline: "none" },
   ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.55" },
   ".cm-content": { caretColor: "var(--accent)" },
   ".cm-cursor": { borderLeftColor: "var(--accent)", borderLeftWidth: "2px" },
   "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground": { background: "var(--accent-soft)" },
-  ".cm-gutters": { backgroundColor: "var(--bg)", color: "var(--faint)", border: "none" },
+  ".cm-gutters": { backgroundColor: "var(--sheet, var(--bg))", color: "var(--faint)", border: "none" },
   ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "color-mix(in srgb, var(--hover) 45%, transparent)" },
   ".cm-selectionMatch": { backgroundColor: "color-mix(in srgb, var(--accent) 22%, transparent)" },
   "&.cm-focused .cm-matchingBracket": { backgroundColor: "var(--accent-soft)", outline: "1px solid var(--accent)" },
@@ -23,13 +23,13 @@ export const theme = EditorView.theme({
   ".cm-panels": { backgroundColor: "var(--panel)", color: "var(--text)", borderColor: "var(--line)", fontFamily: "var(--font-sans)" },
   ".cm-panel.cm-search": { padding: "6px 30px 6px 10px" },
   ".cm-panel.cm-search label": { fontSize: "12px" },
-  ".cm-textfield": { border: "1px solid var(--edge)", borderRadius: "4px", backgroundColor: "var(--raised)", color: "var(--text)", fontSize: "12px" },
-  ".cm-button": { backgroundImage: "none", border: "1px solid var(--edge)", borderRadius: "4px", backgroundColor: "var(--raised)", color: "var(--text)", fontSize: "12px" },
+  ".cm-textfield": { border: "1px solid var(--edge)", borderRadius: "8px", backgroundColor: "var(--raised)", color: "var(--text)", fontSize: "12px" },
+  ".cm-button": { backgroundImage: "none", border: "1px solid var(--edge)", borderRadius: "8px", backgroundColor: "var(--raised)", color: "var(--text)", fontSize: "12px" },
   ".cm-searchMatch": { backgroundColor: "color-mix(in srgb, var(--accent) 30%, transparent)" },
   ".cm-searchMatch-selected": { outline: "1px solid var(--accent)" },
-  ".cm-tooltip": { border: "1px solid var(--line)", borderRadius: "6px", backgroundColor: "var(--raised)", boxShadow: "var(--shadow)" },
+  ".cm-tooltip": { border: "1px solid var(--line)", borderRadius: "10px", overflow: "hidden", backgroundColor: "var(--raised)", boxShadow: "var(--shadow)" },
   ".cm-tooltip.cm-tooltip-autocomplete > ul": { fontFamily: "var(--font-mono)", fontSize: "12px", maxHeight: "260px" },
-  ".cm-tooltip-autocomplete ul li": { padding: "3px 8px" },
+  ".cm-tooltip-autocomplete ul li": { padding: "4px 10px" },
   ".cm-tooltip-autocomplete ul li[aria-selected]": { backgroundColor: "var(--accent-soft)", color: "var(--text)" },
   ".cm-completionDetail": { color: "var(--faint)", fontStyle: "normal" },
 });

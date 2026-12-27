@@ -4,7 +4,7 @@ import { TriangleAlert } from "@lucide/vue";
 defineProps<{ title: string; body: string }>();
 </script>
 <template>
-  <div class="flex items-start gap-2.5 rounded-md bg-danger-soft px-3 py-2.5" role="note">
+  <div class="flex items-start gap-2.5 rounded-[14px] bg-danger-soft px-3.5 py-3" role="note">
     <TriangleAlert :size="16" class="mt-px shrink-0 text-danger" aria-hidden="true" />
     <div class="min-w-0">
       <p class="font-semibold">{{ title }}</p>

@@ -59,11 +59,11 @@ const finish = () => props.tab.talk.finish().catch(failApi);
     <UiEmpty v-if="s.phase === 'idle'" small :title="t(grpc ? 'api.pane.grpc.idle' : 'api.pane.message.idle')" :body="t(grpc ? 'api.pane.grpc.idleBody' : 'api.pane.message.idleBody', { send: displayCombo('Mod+Enter') })" />
     <ApiError v-else-if="s.error" class="m-3" :error="s.error" @retry="emit('send')" @choose="emit('choose')" />
     <template v-else>
-      <div class="flex h-[32px] shrink-0 items-center gap-2 border-b border-line px-2">
+      <div class="flex h-9 shrink-0 items-center gap-2 px-2">
         <SegmentedTabs v-model="view" :items="views" :label="t('api.pane.view.label')" :panel="panelId" />
         <span class="flex-1" />
         <UiSpinner v-if="s.phase === 'opening'" :size="12" class="text-muted" />
-        <span role="status" class="min-w-0 truncate text-xs" :class="bad ? 'font-semibold text-danger' : s.phase === 'open' ? 'text-accent' : 'text-muted'" :title="status">{{ status }}</span>
+        <span role="status" class="min-w-0 truncate text-xs" :class="bad ? 'font-semibold text-danger' : s.phase === 'open' ? 'text-live' : 'text-muted'" :title="status">{{ status }}</span>
         <button v-if="grpc && streaming && s.phase === 'open' && !s.finished" type="button" class="btn h-[22px]! px-2! text-xs" :title="t('api.pane.grpc.finishHint')" @click="finish"><CheckCheck :size="12" aria-hidden="true" />{{ t("api.pane.grpc.finish") }}</button>
       </div>
       <div :id="panelId" role="tabpanel" class="min-h-0 flex-1" :class="shown !== 'messages' && 'overflow-y-auto'">

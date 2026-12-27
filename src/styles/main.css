@@ -24,17 +24,29 @@
   src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
 }
 
+/* Titles only, as on portopus.dev. */
+@font-face {
+  font-family: "Fredoka";
+  font-weight: 600;
+  font-display: block;
+  src: url("@fontsource/fredoka/files/fredoka-latin-600-normal.woff2") format("woff2");
+}
+
 /* Something for a finger: `data-touch` is on the page of a phone. */
 @custom-variant touch (&:where([data-touch], [data-touch] *));
 
 @theme {
   --color-*: initial;
   --radius-*: initial;
-  --radius-sm: 3px;
-  --radius-md: 5px;
-  --radius-lg: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-card: 18px;
   --font-sans: "Plex Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, Menlo, monospace;
+  --font-display: "Fredoka", "Plex Sans", system-ui, sans-serif;
+  --font-display--font-weight: 600;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --text-2xs: 11px;
   --text-2xs--line-height: 14px;
   --text-xs: 12px;
@@ -47,6 +59,8 @@
   --text-lg--line-height: 24px;
   --text-xl: 22px;
   --text-xl--line-height: 28px;
+  --text-title: 28px;
+  --text-title--line-height: 34px;
 }
 @theme inline {
   --color-transparent: transparent;
@@ -64,6 +78,10 @@
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
+  --color-cta: var(--cta);
+  --color-on-cta: var(--on-cta);
+  --color-live: var(--live);
+  --color-live-soft: var(--live-soft);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
   --color-on-danger: var(--on-danger);
@@ -130,14 +148,18 @@
     justify-content: center;
     gap: 6px;
     height: 28px;
-    padding: 0 11px;
+    padding: 0 13px;
     border: 1px solid var(--edge);
-    border-radius: 5px;
+    border-radius: 999px;
     background: var(--raised);
     color: var(--text);
     font-weight: 500;
     white-space: nowrap;
     flex-shrink: 0;
+    transition: background-color 0.15s, scale 0.15s var(--ease-soft);
+  }
+  .btn:active:not(:disabled) {
+    scale: 0.97;
   }
   .btn:hover:not(:disabled) {
     background: var(--hover);
@@ -147,13 +169,14 @@
     opacity: 0.45;
   }
   .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
+    background: var(--cta);
+    border-color: var(--cta);
+    color: var(--on-cta);
+    font-weight: 600;
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
+    background: var(--cta-hover);
+    border-color: var(--cta-hover);
   }
   .btn-danger {
     background: var(--danger);
@@ -173,7 +196,7 @@
     place-items: center;
     width: 26px;
     height: 26px;
-    border-radius: 5px;
+    border-radius: 8px;
     color: var(--muted);
     flex-shrink: 0;
   }
@@ -184,14 +207,14 @@
   .icon-btn[aria-pressed="true"],
   .icon-btn[data-on="true"] {
     background: var(--accent-soft);
-    color: var(--text);
+    color: var(--accent);
   }
   .field {
     width: 100%;
     height: 28px;
     padding: 0 8px;
     border: 1px solid var(--edge);
-    border-radius: 5px;
+    border-radius: 9px;
     background: var(--raised);
     color: var(--text);
   }
@@ -224,9 +247,9 @@
     min-width: 190px;
     max-height: min(420px, 80vh);
     overflow-y: auto;
-    padding: 4px;
+    padding: 5px;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 14px;
     background: var(--raised);
     box-shadow: var(--shadow);
   }
@@ -235,8 +258,8 @@
     align-items: center;
     gap: 8px;
     min-height: 27px;
-    padding: 3px 8px;
-    border-radius: 4px;
+    padding: 3px 9px;
+    border-radius: 9px;
     outline: none;
   }
   .menu-item[data-highlighted] {
@@ -251,8 +274,271 @@
     color: var(--faint);
     white-space: nowrap;
   }
+  .deck-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--raised);
+    transition: border-color 0.2s, translate 0.2s var(--ease-soft);
+  }
+  .deck-card:hover {
+    border-color: var(--edge);
+    translate: 0 -2px;
+  }
+  /* Rows that open something, in one card. */
+  .list-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--raised);
+  }
+  :is(.list-card, .list-rows) > li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 54px;
+    padding-right: 14px;
+  }
+  :is(.list-card, .list-rows) > li + li {
+    border-top: 1px solid var(--line);
+  }
+  :is(.list-card, .list-rows) > li:hover {
+    background: color-mix(in srgb, var(--hover) 45%, transparent);
+  }
+  .list-card.tight > li {
+    min-height: 42px;
+  }
+  .list-open {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+    min-width: 0;
+    padding: 8px 6px 8px 14px;
+    text-align: left;
+  }
+  .list-open:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--radius-card);
+  }
+  .list-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--hover);
+    color: var(--muted);
+  }
+  /* Content under a bar that says what it is: lists with filters, comments, files. */
+  .box {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--raised);
+    --sheet: var(--raised);
+  }
+  .box-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  /* A row whose text can take more than one line. */
+  .list-line {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 9px 2px 9px 14px;
+    text-align: left;
+  }
+  .list-line:focus-visible {
+    outline-offset: -3px;
+    border-radius: 12px;
+  }
+  /* What happened, on a line that goes behind the comments. The face stays out of it. */
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    inset: 8px auto 8px 16px;
+    width: 2px;
+    background: var(--line);
+  }
+  @container (min-width: 42rem) {
+    .timeline::before {
+      left: 60px;
+    }
+  }
+  /* A branch, in the middle of a sentence. */
+  .ref {
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    background: var(--hover);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  /* A message or a tool that lies over the sheet of a pane. */
+  .strip {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 8px 0;
+    padding: 4px 6px 4px 12px;
+    min-height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--raised);
+  }
+  /* What is chosen is the opposite of the page; coral is left for actions. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+    transition: background-color 0.15s;
+  }
+  .chip:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  /* The parts of a panel or of a page. Neutral, since choosing one is not an action. */
+  .seg {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background-color 0.15s;
+  }
+  .seg:hover {
+    color: var(--text);
+  }
+  .seg:is([aria-selected="true"], [aria-pressed="true"]) {
+    background: var(--hover);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .seg:focus-visible {
+    outline-offset: -2px;
+  }
+  /* The parts of one thing, on the line that starts its content. */
+  .line-tabs {
+    border-bottom: 1px solid var(--line);
+  }
+  .line-tab {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 12px;
+    box-shadow: inset 0 0 0 var(--accent);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .line-tab:hover {
+    color: var(--text);
+  }
+  .line-tab[aria-selected="true"] {
+    box-shadow: inset 0 -2px 0 var(--accent);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .line-tab:focus-visible {
+    outline-offset: -2px;
+    border-radius: var(--radius-sm);
+  }
+  /* The state of a card, as in the tools of the boards. */
+  .status-tag {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tone-toDo {
+    background: var(--hover);
+    color: var(--text);
+  }
+  .tone-doing {
+    background: color-mix(in srgb, var(--tag-blue) 24%, var(--raised));
+    color: var(--text);
+  }
+  .tone-done {
+    background: var(--live-soft);
+    color: var(--text);
+  }
+  /* What is open inside a pane: queries and requests. */
+  .work-tab {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 28px;
+    padding-right: 4px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--muted);
+  }
+  .work-tab:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+  .work-tab[data-current="true"] {
+    background: var(--raised);
+    border-color: var(--line);
+    color: var(--text);
+    font-weight: 500;
+  }
+  /* A panel at the side of the work, as a card on the sheet. */
+  .side-card {
+    margin: 2px 0 8px 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--raised);
+    --sheet: var(--raised);
+  }
   /* Production stripe: a pattern besides the colour, so as not to depend on it alone. */
   .prod-strip {
+    display: block;
     height: 4px;
     flex-shrink: 0;
     background: repeating-linear-gradient(

@@ -114,7 +114,7 @@ async function goBack() {
 }
 
 // Virtual list: fixed-height rows, only the visible ones in the DOM.
-const ROW = rowHeight(24);
+const ROW = rowHeight(26);
 const scroller = ref<HTMLElement | null>(null);
 const scroll = reactive({ top: 0, height: 400 });
 const view = computed(() => arrange(found.value ?? entries.value, { sort: sort.value, desc: desc.value, hidden: hidden.value, filter: filter.value }));
@@ -417,8 +417,8 @@ defineExpose({ current: () => (error.value || !path.value ? null : ref_(path.val
     @pointerdown.capture="emit('activate')"
     @focusin="emit('activate')"
   >
-    <div class="flex h-[34px] touch:h-11 shrink-0 items-center gap-0.5 border-b border-line px-1.5" :class="active ? 'bg-panel' : ''">
-      <UiSelect v-model="place" quiet class="w-auto! min-w-0 max-w-[190px] shrink font-semibold" :options="places" :label="t('files.place')" />
+    <div class="flex h-10 touch:h-11 shrink-0 items-center gap-0.5 px-2">
+      <UiSelect v-model="place" quiet class="w-auto! min-w-0 max-w-[190px] shrink font-semibold" :class="!active && 'text-muted!'" :options="places" :label="t('files.place')" />
       <EnvBadge :env="env" />
       <span class="flex-1" />
       <IconButton v-if="isAndroid" :icon="Upload" :size="14" :label="t('device.bring')" @click="bringHere(false).catch(ui.fail)" />
@@ -429,25 +429,26 @@ defineExpose({ current: () => (error.value || !path.value ? null : ref_(path.val
       <IconButton :icon="FolderPlus" :size="14" :label="t('files.newFolder')" combo="F7" @click="create('dir')" />
       <IconButton v-if="hasTerminal" :icon="SquareTerminal" :size="14" :label="t('files.terminalHere')" @click="terminalHere(path)" />
     </div>
-    <div class="flex h-[30px] touch:h-10 shrink-0 items-center border-b border-line px-1.5">
-      <IconButton :icon="ArrowUp" :size="14" :label="t('files.up')" combo="Backspace" :disabled="path === '/' || !path" @click="up" />
+    <!-- The panel in use has its path outlined. -->
+    <div class="mx-2 mb-1.5 flex h-[30px] touch:h-10 shrink-0 items-center rounded-full border px-0.5" :class="active ? 'border-edge bg-raised' : 'border-line'">
+      <IconButton :icon="ArrowUp" :size="14" class="rounded-full!" :label="t('files.up')" combo="Backspace" :disabled="path === '/' || !path" @click="up" />
       <form v-if="editingPath !== null" class="flex-1" @submit.prevent="submitPath">
-        <input ref="pathInput" v-model="editingPath" type="text" class="field h-6 font-mono text-xs" spellcheck="false" :aria-label="t('files.path')" @blur="editingPath = null" @keydown.esc.stop="editingPath = null" />
+        <input ref="pathInput" v-model="editingPath" type="text" class="field h-6! rounded-full! border-transparent! bg-transparent! font-mono text-xs" spellcheck="false" :aria-label="t('files.path')" @blur="editingPath = null" @keydown.esc.stop="editingPath = null" />
       </form>
       <nav v-else class="flex min-w-0 flex-1 items-center overflow-hidden font-mono text-xs" :aria-label="t('files.path')" @dblclick="editPath">
         <!-- If it fits, it sits on the left; without room, it cuts the start and keeps the current folder visible. -->
         <span class="flex min-w-0 flex-1 justify-end overflow-hidden"><span class="mr-auto flex shrink-0 items-center">
           <template v-for="(c, i) in crumbs(path)" :key="c.path"><span v-if="i > 1" class="text-faint">/</span><button type="button" class="rounded-sm px-1 py-0.5 text-muted last:text-text hover:bg-hover" @click="go(c.path)">{{ c.label }}</button></template>
         </span></span>
-        <button type="button" class="ml-1 rounded-sm px-1.5 py-0.5 text-faint hover:bg-hover hover:text-text" @click="editPath">{{ t("files.editPath") }}</button>
+        <button type="button" class="ml-1 mr-1 rounded-full px-2 py-0.5 font-sans text-faint hover:bg-hover hover:text-text" @click="editPath">{{ t("files.editPath") }}</button>
       </nav>
       <UiSpinner v-if="loading" class="mx-1.5 text-muted" />
     </div>
-    <div v-if="found" role="status" class="flex shrink-0 items-center gap-2 border-b border-line bg-accent-soft px-3 py-1">
+    <div v-if="found" role="status" class="flex shrink-0 items-center gap-2 bg-accent-soft px-4 py-1">
       <UiSpinner v-if="searching" /><span class="flex-1">{{ t("files.found", { n: formatNumber(found.length) }, found.length) }}</span>
       <button type="button" class="btn h-[22px]! text-xs" @click="stopSearch">{{ t(searching ? "common.cancel" : "files.closeSearch") }}</button>
     </div>
-    <div class="flex h-[24px] shrink-0 items-center gap-2 border-b border-line pl-[30px] pr-3 text-xs text-muted">
+    <div class="flex h-[24px] shrink-0 items-center gap-2 border-b border-line pl-[34px] pr-4 text-xs text-muted">
       <button v-for="c in columns" :key="c.id" type="button" class="flex items-center gap-0.5 hover:text-text" :class="c.cls" @click="sortBy(c.id)">
         {{ t(`files.column.${c.id}`) }}<ChevronDown v-if="sort === c.id" :size="11" :class="!desc && 'rotate-180'" :aria-label="t(desc ? 'common.descending' : 'common.ascending')" />
       </button>
@@ -479,7 +480,7 @@ defineExpose({ current: () => (error.value || !path.value ? null : ref_(path.val
           :aria-posinset="index + 1"
           :aria-setsize="view.length"
           :data-drop-dir="isDir(entry) ? entry.path : undefined"
-          class="absolute inset-x-0 flex h-6 touch:h-10 items-center gap-2 px-3"
+          class="absolute inset-x-1.5 flex h-[26px] touch:h-10 items-center gap-2 rounded-sm px-2.5"
           :class="[
             selected.has(entry.path) ? 'bg-accent-soft' : 'hover:bg-hover',
             index === cursor && active && 'shadow-[inset_0_0_0_1px_var(--edge)]',
@@ -493,7 +494,7 @@ defineExpose({ current: () => (error.value || !path.value ? null : ref_(path.val
           @dblclick="!isAndroid && activate(entry)"
         >
           <span class="flex min-w-0 flex-1 items-center gap-1.5">
-            <Folder v-if="entry.kind === 'dir'" :size="14" class="shrink-0 text-accent" fill="currentColor" fill-opacity="0.18" aria-hidden="true" />
+            <Folder v-if="entry.kind === 'dir'" :size="14" class="shrink-0 text-muted" fill="currentColor" fill-opacity="0.3" aria-hidden="true" />
             <FileSymlink v-else-if="entry.kind === 'symlink'" :size="14" class="shrink-0 text-muted" :aria-label="t('files.symlink')" />
             <File v-else :size="14" class="shrink-0 text-faint" aria-hidden="true" />
             <span class="truncate" :title="found ? entry.path : entry.name">{{ found ? entry.path : entry.name }}</span>
@@ -505,7 +506,7 @@ defineExpose({ current: () => (error.value || !path.value ? null : ref_(path.val
         <UiEmpty v-if="!view.length && !loading && !searching" small class="pointer-events-none" :title="t(filter || found ? 'files.noMatch' : 'files.empty')" :body="filter || found || isAndroid ? undefined : t('files.emptyBody')" />
       </div>
     </UiContextMenu>
-    <footer class="flex h-[26px] shrink-0 items-center gap-2 border-t border-line px-3 text-xs text-muted">
+    <footer class="flex h-7 shrink-0 items-center gap-2 px-4 text-xs text-muted">
       <template v-if="filtering">
         <input ref="filterInput" v-model="filter" type="text" class="field h-5 max-w-52 text-xs" :placeholder="t('files.filter')" :aria-label="t('files.filter')" @keydown.esc.stop="closeFilter" @keydown.down.prevent="scroller?.focus()" />
         <button type="button" class="icon-btn size-5!" :aria-label="t('common.close')" @click="closeFilter"><X :size="12" aria-hidden="true" /></button>

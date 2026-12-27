@@ -96,9 +96,9 @@ function traceOfLog(id: string) {
     <UiEmpty v-if="!known" class="pt-16" :title="t('observe.source.missing')" :body="t('observe.explore.missingBody')" />
     <UiError v-else-if="setup" :error="setup" :on-retry="load" />
     <div v-else class="@container h-full overflow-y-auto">
-      <div class="px-4 pb-8 pt-3">
+      <div class="px-6 pb-8 pt-1 @max-2xl:px-4">
         <header class="mb-3 flex flex-wrap items-center gap-2">
-          <h1 class="selectable min-w-0 truncate text-lg font-semibold">{{ name }}</h1>
+          <h1 class="selectable min-w-0 truncate text-xl font-semibold">{{ name }}</h1>
           <span v-if="environment" class="text-muted">{{ environment }}</span>
           <button v-if="source.type === 'source'" type="button" class="icon-btn" :class="favorite && 'text-accent!'" :aria-label="t(favorite ? 'common.unfavorite' : 'common.favorite')" :title="t(favorite ? 'common.unfavorite' : 'common.favorite')" @click="toggleFavorite"><Star :size="15" :fill="favorite ? 'currentColor' : 'none'" aria-hidden="true" /></button>
           <span class="flex-1" />
@@ -109,25 +109,25 @@ function traceOfLog(id: string) {
         <HostLink v-if="source.type === 'source'" class="mb-4" :source="source" :service="service" :name="name" :environment="environment" />
 
         <UiError v-if="overview.error.value" class="mb-4" :error="overview.error.value" inline :on-retry="readOverview" />
-        <div v-if="capabilities?.services && (overview.data.value || overview.busy.value)" class="mb-5 grid gap-x-6 gap-y-4 @3xl:grid-cols-3" :class="overview.busy.value && overview.data.value && 'opacity-60'">
-          <section v-for="c in charts" :key="c.key" class="min-w-0">
-            <h2 class="mb-1 font-semibold">{{ t(`observe.explore.overview.${c.key}`) }}</h2>
+        <div v-if="capabilities?.services && (overview.data.value || overview.busy.value)" class="mb-5 grid gap-3 @3xl:grid-cols-3" :class="overview.busy.value && overview.data.value && 'opacity-60'">
+          <section v-for="c in charts" :key="c.key" class="min-w-0 rounded-card border border-line bg-raised px-2 pb-2 pt-3">
+            <h2 class="mb-1 px-2 font-semibold">{{ t(`observe.explore.overview.${c.key}`) }}</h2>
             <div class="h-44">
               <SeriesChart v-if="c.series.length && overview.data.value" :series="c.series" :range="overview.data.value.range" :label="t('observe.explore.overview.label', { measure: t(`observe.explore.overview.${c.key}`), name })" />
-              <p v-else class="pt-4 text-muted">{{ t(overview.data.value ? "observe.explore.nothingPeriod" : "common.loading") }}</p>
+              <p v-else class="px-2 pt-4 text-muted">{{ t(overview.data.value ? "observe.explore.nothingPeriod" : "common.loading") }}</p>
             </div>
           </section>
         </div>
 
-        <section v-for="s in sections" :key="s" class="mb-5">
-          <div class="flex items-center gap-2 border-b border-line pb-1">
+        <section v-for="s in sections" :key="s" class="box mb-4">
+          <div class="box-head">
             <h2 class="flex-1 font-semibold">{{ t(`observe.explore.recent.${s}`) }}</h2>
-            <button type="button" class="btn btn-quiet h-6! px-2! text-xs" :aria-label="t(`observe.explore.seeAll.${s}`)" @click="seeAll(s)">{{ t("observe.explore.inExplore") }}<ArrowRight :size="13" aria-hidden="true" /></button>
+            <button type="button" class="btn btn-quiet -mr-1.5 h-6! px-2! text-xs" :aria-label="t(`observe.explore.seeAll.${s}`)" @click="seeAll(s)">{{ t("observe.explore.inExplore") }}<ArrowRight :size="13" aria-hidden="true" /></button>
           </div>
-          <UiError v-if="recent[s].error.value" class="mt-2" :error="recent[s].error.value!" inline :on-retry="() => readList(s)" />
-          <p v-else-if="!recent[s].data.value" class="px-3 py-3 text-muted">{{ t("common.loading") }}</p>
-          <p v-else-if="!sizeOf(recent[s].data.value!)" class="px-3 py-3 text-muted">{{ t(`observe.explore.nothing.${s}`) }}</p>
-          <div v-else :style="{ height: `${s === 'logs' ? 232 : Math.min(sizeOf(recent[s].data.value!) * (s === 'errors' ? 46 : 30) + 1, 232)}px` }">
+          <UiError v-if="recent[s].error.value" class="m-3" :error="recent[s].error.value!" inline :on-retry="() => readList(s)" />
+          <p v-else-if="!recent[s].data.value" class="px-3.5 py-3 text-muted">{{ t("common.loading") }}</p>
+          <p v-else-if="!sizeOf(recent[s].data.value!)" class="px-3.5 py-3 text-muted">{{ t(`observe.explore.nothing.${s}`) }}</p>
+          <div v-else class="-mb-0.5" :style="{ height: `${s === 'logs' ? 232 : Math.min(sizeOf(recent[s].data.value!) * (s === 'errors' ? 46 : 30) + 1, 232)}px` }">
             <ErrorList v-if="s === 'errors'" :groups="errors" @open="root?.openError(source, $event, range)" />
             <LogList v-else-if="s === 'logs'" :lines="logs" @trace="traceOfLog" />
             <TraceList v-else :traces="traces" @open="root?.openTrace(source, $event.traceId, around($event.startMs, $event.startMs + $event.durationMs, 30), $event.service ?? '')" />
