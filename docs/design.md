@@ -57,6 +57,9 @@ and of its empty state. Names of hosts and other data are never in Fredoka. All 
 - Radii: 6 px on badges, 9 px on fields, 16 px on dialogs and on the sheet, 18 px on cards. Buttons and filters are pills. 4 px step.
 - The window is the ground (`panel`): rail, side bar, tabs and status bar lie on it without dividers. The work is a sheet (`bg`) over it.
 - Heights: 28 px on controls, 24 to 28 px on list rows, 44 px on the tab bar, 34 px on tool bars, 28 px on the status bar.
+- The transfers are a second sheet, under the first. The panel of the terminal, its input and its messages (`.strip`) lie on the sheet with a
+  margin of 8 px, and rows inside a panel have no dividers.
+- Folders and paused progress are neutral: coral would say that there is something to do.
 - Separation by line and tone. The shadow (`--shadow`) only exists in menus and dialogs. No cards inside cards, no glass
   effects or decorative gradients, and no emojis as icons. The icons are Lucide; the only exception are
   the logos of operating systems and databases, on a tile of the brand's colour (`BrandIcon.vue`).
@@ -66,7 +69,9 @@ and of its empty state. Names of hosts and other data are never in Fredoka. All 
 - Every page uses `ViewPage.vue`: a tool bar with the search or one sentence on the left and the actions on the right, the main
   one last. Lists use the whole width; forms and settings (`layout="text"`) stay in a 760 px column in the middle.
 - Parts of a page use `ViewSection.vue`, with their own actions in the title.
-- `heading` shows the title in the page, over the tool bar, without a divider. For now only the deck uses it.
+- `heading` shows the title in the page, over the tool bar, without a divider. The deck and Terminal use it; the other pages will follow. With
+  `under`, and in `HEADED` of `PaneFrame.vue`, the pane header above does not repeat the title.
+- Rows that open something go in one `.list-card`, each with its icon in a `.list-icon`.
 - The logo of a host carries its port (`HostMark.vue`): lit in `live` while connected, turning while it connects, absent when it is off.
 - An empty page has no tool bar: `UiEmpty` with `fill`, in the middle, says what the page is for and carries the actions.
 - The order of the rail is in `src/lib/nav.ts`, and the icon of each page in `src/lib/pane-info.ts`.

@@ -14,11 +14,13 @@ withDefaults(defineProps<{
   empty?: boolean;
   /** The title is seen, over the tool bar. */
   heading?: boolean;
+  /** There is a pane header above, which already leaves some air. */
+  under?: boolean;
 }>(), { body: undefined, layout: "list" });
 </script>
 <template>
-  <div class="@container flex h-full min-h-0 flex-col">
-    <div v-if="heading && !empty" class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 px-6 pt-5 @max-2xl:px-4">
+  <div class="@container group/page flex h-full min-h-0 flex-col" :data-heading="heading || undefined">
+    <div v-if="heading && !empty" class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 px-6 @max-2xl:px-4" :class="under ? 'pt-1' : 'pt-5'">
       <h1 class="min-w-0 flex-1 truncate font-display text-title">{{ title }}</h1>
       <slot name="actions" />
     </div>

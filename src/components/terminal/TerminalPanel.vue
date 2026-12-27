@@ -32,8 +32,8 @@ function move(e: KeyboardEvent, at: number) {
 }
 </script>
 <template>
-  <aside class="flex shrink-0 flex-col border-l border-line bg-panel" :class="compact ? 'absolute inset-y-0 right-0 z-20 w-[min(88%,340px)] shadow-pop' : 'w-[300px] max-w-[65%]'" :aria-label="t('terminal.panel')" @keydown.esc="emit('close')">
-    <div class="flex items-center gap-1 border-b border-line p-1.5">
+  <aside class="flex shrink-0 flex-col border border-line bg-raised" :class="compact ? 'absolute inset-y-0 right-0 z-20 w-[min(88%,340px)] shadow-pop' : 'my-2 mr-2 w-[300px] max-w-[65%] overflow-hidden rounded-md'" :aria-label="t('terminal.panel')" @keydown.esc="emit('close')">
+    <div class="flex items-center gap-1 p-1.5 pb-0.5">
       <div role="tablist" class="flex flex-1 gap-0.5" :aria-label="t('terminal.panel')">
         <button
           v-for="(x, i) in TABS"

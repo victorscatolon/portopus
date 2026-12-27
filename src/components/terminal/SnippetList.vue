@@ -35,8 +35,8 @@ async function send(s: Snippet, how: "insert" | "run") {
     </div>
     <UiEmpty v-if="!entities.lists.snippet.length" small :title="t('snippet.empty')" :body="t('terminal.noSnippetsBody')" />
     <p v-else-if="!list.length" class="px-3 py-4 text-muted">{{ t("sidebar.nothing") }}</p>
-    <ul v-else class="min-h-0 flex-1 overflow-y-auto border-t border-line">
-      <li v-for="s in list" :key="s.id" class="group flex items-start border-b border-line pr-1 hover:bg-hover">
+    <ul v-else class="min-h-0 flex-1 overflow-y-auto px-1.5 pb-1.5">
+      <li v-for="s in list" :key="s.id" class="group flex items-start rounded-md pr-1 hover:bg-hover">
         <button type="button" class="min-w-0 flex-1 px-2.5 py-1.5 text-left focus-visible:-outline-offset-2" :disabled="disabled" :aria-label="t('terminal.insertNamed', { name: s.name })" :title="s.description || t('snippet.insert')" @click="send(s, 'insert')">
           <span class="block truncate font-medium">{{ s.name }}</span>
           <span class="block truncate font-mono text-xs text-muted">{{ s.body }}</span>

@@ -207,7 +207,7 @@
   .icon-btn[aria-pressed="true"],
   .icon-btn[data-on="true"] {
     background: var(--accent-soft);
-    color: var(--text);
+    color: var(--accent);
   }
   .field {
     width: 100%;
@@ -287,6 +287,63 @@
   .deck-card:hover {
     border-color: var(--edge);
     translate: 0 -2px;
+  }
+  /* Rows that open something, in one card. */
+  .list-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--raised);
+  }
+  .list-card > li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 54px;
+    padding-right: 14px;
+  }
+  .list-card > li + li {
+    border-top: 1px solid var(--line);
+  }
+  .list-card > li:hover {
+    background: color-mix(in srgb, var(--hover) 45%, transparent);
+  }
+  .list-open {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+    min-width: 0;
+    padding: 8px 6px 8px 14px;
+    text-align: left;
+  }
+  .list-open:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--radius-card);
+  }
+  .list-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--hover);
+    color: var(--muted);
+  }
+  /* A message or a tool that lies over the sheet of a pane. */
+  .strip {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 8px 0;
+    padding: 4px 6px 4px 12px;
+    min-height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--raised);
   }
   /* What is chosen is the opposite of the page; coral is left for actions. */
   .chip {

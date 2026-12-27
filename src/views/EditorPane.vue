@@ -130,7 +130,7 @@ onBeforeUnmount(() => {
       <button v-if="/\.sql$/i.test(name)" type="button" class="btn btn-quiet h-6! text-xs" :disabled="loading" @click="runSql"><Database :size="13" aria-hidden="true" />{{ t("runSql.menu") }}</button>
       <IconButton :icon="Save" :size="14" :label="t('common.save')" :combo="displayCombo('Mod+S')" :disabled="!dirty || saving" @click="save()" />
     </Teleport>
-    <div v-if="stale" role="alert" class="flex items-center gap-2 border-b border-line bg-danger-soft px-3 py-2">
+    <div v-if="stale" role="alert" class="strip mb-2 border-danger! bg-danger-soft! py-2!">
       <div class="flex-1"><p class="font-semibold">{{ t("editor.staleTitle") }}</p><p class="text-muted">{{ t("editor.staleBody") }}</p></div>
       <button type="button" class="btn" @click="load">{{ t("editor.reload") }}</button>
       <button type="button" class="btn btn-danger" :disabled="saving" @click="save(true)">{{ t("editor.overwrite") }}</button>
@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
     <p v-if="loading" class="flex items-center gap-2 p-4 text-muted"><UiSpinner />{{ t("common.loading") }}</p>
     <UiError v-if="error" :error="error" @retry="load" />
     <div v-show="!loading && !error" ref="box" class="min-h-0 flex-1" />
-    <footer v-if="!error" class="flex h-6 items-center gap-4 border-t border-line px-3 text-xs text-muted">
+    <footer v-if="!error" class="flex h-7 items-center gap-4 px-4 text-xs text-muted">
       <span role="status" :class="dirty && 'font-semibold text-text'">{{ status }}</span><span class="flex-1" />
       <span class="tabular-nums">{{ t("editor.position", cursor) }}</span><span>{{ eol === "\n" ? "LF" : "CRLF" }}</span><span v-if="version" class="tabular-nums">{{ formatBytes(version.size) }}</span>
     </footer>

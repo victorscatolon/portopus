@@ -127,9 +127,9 @@ onBeforeUnmount(() => removeEventListener("keydown", onKey, { capture: true }));
     <div class="flex min-h-0" :class="[!compact && 'col-start-3 row-start-1 pr-2', !compact && prefs.value.verticalTabs ? 'flex-row' : 'flex-col']">
       <CompactBar v-if="compact" />
       <TabBar v-else :vertical="prefs.value.verticalTabs" />
-      <!-- The work is a sheet over the window, as the screens of portopus.dev. -->
-      <div class="flex min-h-0 min-w-0 flex-1 flex-col" :class="!compact && ['overflow-hidden rounded-lg border border-line bg-bg', prefs.value.verticalTabs && 'mt-2']">
-        <PaneArea />
+      <!-- The work is a sheet over the window, as the screens of portopus.dev; the transfers are another. -->
+      <div class="flex min-h-0 min-w-0 flex-1 flex-col" :class="!compact && ['gap-2', prefs.value.verticalTabs && 'mt-2']">
+        <div class="flex min-h-0 flex-1 flex-col" :class="!compact && 'overflow-hidden rounded-lg border border-line bg-bg'"><PaneArea /></div>
         <TransferDock v-if="ui.dockOpen" />
       </div>
     </div>

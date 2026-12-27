@@ -60,6 +60,9 @@ const shown = computed(() => vault.ready || !["noteGraph", "noteFile", "apis", "
 /** Only one pane fits: the others of the tab are one tap away. */
 const others = computed(() => (compact.value ? leaves(tabs.tabs.find((x) => leaves(x.root).some((l) => l.id === props.leaf.id))?.root ?? tabs.active.root) : []));
 const at = computed(() => others.value.findIndex((l) => l.id === props.leaf.id));
+/** These say their title in the page. */
+const HEADED = new Set<PaneKind>(["terminals"]);
+const headed = computed(() => HEADED.has(props.leaf.pane.kind));
 const isDeck = computed(() => props.leaf.pane.kind === "deck");
 </script>
 <template>
@@ -69,9 +72,9 @@ const isDeck = computed(() => props.leaf.pane.kind === "deck");
     @pointerdown.capture="tabs.focusLeaf(leaf.id)"
     @focusin="visible && !active && tabs.focusLeaf(leaf.id)"
   >
-    <header v-if="!isDeck" class="flex h-[30px] touch:h-10 shrink-0 items-center gap-2 border-b border-line pl-3 pr-1" :class="!active && !alone && 'text-muted'">
+    <header v-if="!isDeck" class="flex h-9 touch:h-10 shrink-0 items-center gap-2 pl-4 pr-1.5" :class="[!active && !alone && 'text-muted', !headed && info.env !== 'production' && 'border-b border-line']">
       <StateDot v-if="info.hostId" :state="connections.stateOf(info.hostId)" />
-      <span v-if="!compact" class="shrink-0 font-semibold">{{ info.title }}</span>
+      <span v-if="!compact && !headed" class="shrink-0 font-semibold">{{ info.title }}</span>
       <span class="min-w-0 truncate font-mono text-xs text-muted">{{ info.subtitle }}</span>
       <EnvBadge :env="info.env" />
       <div class="min-w-0 flex-1" />
