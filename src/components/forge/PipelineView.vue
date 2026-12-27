@@ -103,7 +103,7 @@ watch(logData, async (_, before) => {
   <UiError v-if="error && !data" :error="error" :on-retry="() => run.load()" />
   <p v-else-if="!data" role="status" class="flex items-center gap-2 p-4 text-muted"><UiSpinner />{{ t("common.loading") }}</p>
   <div v-else class="flex h-full min-h-0 flex-col">
-    <header class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-4 py-2">
+    <header class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 pb-1.5 pt-1">
       <IconButton v-if="trail.length" :icon="ArrowLeft" :size="14" :label="t('forge.pipeline.back')" @click="trail = trail.slice(0, -1)" />
       <RunMark :state="data.state" text />
       <span class="font-mono text-xs text-muted">#{{ data.reference.id }} · {{ data.sha.slice(0, 8) }}</span>
@@ -113,7 +113,7 @@ watch(logData, async (_, before) => {
       <IconButton class="ml-auto" :icon="ExternalLink" :size="14" :label="t('forge.openInBrowser')" @click="openWeb(data.url)" />
     </header>
     <div class="flex min-h-0 flex-1 flex-col @2xl:flex-row">
-      <nav ref="jobList" class="max-h-[40%] shrink-0 overflow-y-auto border-b border-line px-2 py-2 @2xl:max-h-none @2xl:w-64 @2xl:border-b-0 @2xl:border-r" :aria-label="t('forge.pipeline.jobs')">
+      <nav ref="jobList" class="side-card mr-2 max-h-[40%] shrink-0 overflow-y-auto p-2 @2xl:mr-0 @2xl:max-h-none @2xl:w-64" :aria-label="t('forge.pipeline.jobs')">
         <section v-for="s in data.stages" :key="s.name" class="mb-3" :aria-label="s.name">
           <h3 class="flex items-center gap-1.5 px-2 pb-1 text-xs font-medium text-muted"><RunMark :state="s.state" />{{ s.name }}</h3>
           <button v-for="j in s.jobs" :key="j.id" type="button" class="flex min-h-7 w-full items-center gap-2 rounded-sm px-2 text-left hover:bg-hover" :class="j.id === jobId && 'bg-accent-soft'" :aria-pressed="j.id === jobId" @click="pick(j)">
@@ -124,7 +124,7 @@ watch(logData, async (_, before) => {
         </section>
       </nav>
       <div class="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div v-if="job" class="flex flex-wrap items-center gap-3 border-b border-line px-4 py-1.5">
+        <div v-if="job" class="flex flex-wrap items-center gap-3 px-4 py-1.5">
           <RunMark :state="job.state" text /><span class="min-w-0 flex-1 truncate font-medium">{{ job.name }}</span>
           <button v-if="jobAction" type="button" class="btn" :disabled="acting.busy.value" @click="act(jobAction, job)"><UiSpinner v-if="acting.busy.value" :size="12" /><component :is="JOB_ICONS[jobAction]" v-else :size="13" aria-hidden="true" />{{ t(`forge.pipeline.${jobAction}`) }}</button>
           <IconButton v-if="job.url" :icon="ExternalLink" :size="14" :label="t('forge.openInBrowser')" @click="openWeb(job.url)" />
@@ -134,7 +134,7 @@ watch(logData, async (_, before) => {
         <UiError v-else-if="logError && !logData" :error="logError" :on-retry="() => log.load()" />
         <p v-else-if="!logData" role="status" class="flex items-center gap-2 p-4 text-muted"><UiSpinner v-if="logBusy" />{{ t("common.loading") }}</p>
         <template v-else>
-          <p v-if="logData.truncated" class="border-b border-line px-4 py-1.5 text-xs text-muted">{{ t("forge.pipeline.truncated") }}</p>
+          <p v-if="logData.truncated" class="px-4 pb-1.5 text-xs text-muted">{{ t("forge.pipeline.truncated") }}</p>
           <pre ref="box" tabindex="0" class="selectable min-h-0 flex-1 overflow-auto whitespace-pre-wrap px-4 py-2 font-mono text-xs [overflow-wrap:anywhere]" :aria-label="t('forge.pipeline.log', { name: job?.name ?? '' })">{{ logData.text || t("forge.pipeline.noLog") }}</pre>
         </template>
       </div>

@@ -73,9 +73,21 @@ and of its empty state. Names of hosts and other data are never in Fredoka. All 
 - Every page uses `ViewPage.vue`: a tool bar with the search or one sentence on the left and the actions on the right, the main
   one last. Lists use the whole width; forms and settings (`layout="text"`) stay in a 760 px column in the middle.
 - Parts of a page use `ViewSection.vue`, with their own actions in the title.
-- `heading` shows the title in the page, over the tool bar, without a divider. The deck, Terminal and APIs use it; the other pages will follow. With
+- `heading` shows the title in the page, over the tool bar, without a divider. The deck, Terminal, APIs, Containers, Git and Boards use it; the other pages will follow. With
   `under`, and in `HEADED` of `PaneFrame.vue`, the pane header above does not repeat the title.
+- The title of a pull request or an issue is data: it is large, but in the font of the interface. Its pane is in `HEADED` too.
+- Dense tables (containers, images) keep rows of 30 px without dividers, in one card for each group, under a header that stays.
+- The columns of a board are wells (`panel`) in the sheet, and the cards are `raised`.
 - Rows that open something go in one `.list-card`, each with its icon in a `.list-icon`.
+- Content under a bar that says what it is (a list with its filters, a comment, a file of a diff) is a `.box` with a `.box-head`. Rows whose text may
+  take two lines are `.list-line`. The parts of one thing, as in a pull request or a project, are `SegmentedTabs` with `line`.
+- **Git is laid out like GitHub**, so that nobody has to learn it again: the state is a coloured icon before the title (`StateMark`), the title has its
+  labels and the check of the pipeline, and a pull request is a conversation on a line (`.timeline`), with reviewers, assignees and labels at the side
+  and what is missing to merge at the end (`MergeBox`). Approving stays at the top, since it is also done from the changes.
+- **Boards are laid out like Jira**: columns named in small capitals, cards with the title first and type, key, priority and person below, faces to filter
+  by person, and a card with its fields in "Details". Types and priorities get their icon from their name (`typeKind`, `priorityKind`): each team writes its own.
+- Labels are `UiTag`, people are `UiAvatar` (letters only: asking the site for the picture would tell it what is being seen) and the status of a card is a
+  `.status-tag` with `.tone-toDo`, `.tone-doing` or `.tone-done`. Their text is always `--text`; the colour is only in the background.
 - The logo of a host carries its port (`HostMark.vue`): lit in `live` while connected, turning while it connects, absent when it is off.
 - An empty page has no tool bar: `UiEmpty` with `fill`, in the middle, says what the page is for and carries the actions.
 - The order of the rail is in `src/lib/nav.ts`, and the icon of each page in `src/lib/pane-info.ts`.

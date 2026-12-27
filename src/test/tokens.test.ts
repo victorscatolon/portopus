@@ -19,6 +19,8 @@ const text: [string, string[]][] = [
   ["faint", ["bg", "panel", "raised", "hover"]],
   ["accent", ["bg", "panel", "raised"]],
   ["live", ["bg", "panel", "raised"]],
+  // The other way round: the pill of what was merged.
+  ["tag-indigo", ["bg"]],
   ["on-cta", ["cta", "cta-hover"]],
   ["danger", ["bg", "panel", "raised", "danger-soft"]],
   ["prod", ["bg", "panel", "raised", "prod-soft"]],

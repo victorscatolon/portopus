@@ -25,7 +25,7 @@ const name = computed(() => props.item.service ?? props.item.name);
 const off = computed(() => props.disabled || !!props.busy);
 </script>
 <template>
-  <li class="c-row group h-7 touch:h-11 border-b border-line pl-4 pr-2 hover:bg-hover" :class="selected && 'bg-accent-soft! '" :data-container="item.id" :aria-busy="!!busy">
+  <li class="c-row group h-[30px] touch:h-11 pl-4 pr-2 hover:bg-hover" :class="selected && 'bg-accent-soft! '" :data-container="item.id" :aria-busy="!!busy">
     <button type="button" data-row class="flex h-full min-w-0 items-center gap-2 text-left focus-visible:-outline-offset-2" :aria-label="t('containers.detailsOf', { name: item.name })" :aria-expanded="selected" :title="item.name" @click="emit('open')">
       <StateMark class="c-dot" :item="item" compact />
       <span class="truncate font-medium">{{ name }}</span>
@@ -38,7 +38,7 @@ const off = computed(() => props.disabled || !!props.busy);
     </span>
     <span class="c-ports flex min-w-0 items-center gap-2 overflow-hidden font-mono text-xs" :title="ports.map((p) => p.label).join('  ')">
       <template v-for="p in ports" :key="p.key">
-        <button v-if="p.url && alive" type="button" class="shrink-0 rounded-sm text-accent hover:underline focus-visible:-outline-offset-2" :title="t('containers.openPort', { url: p.url })" :aria-label="t('containers.openPort', { url: p.url })" @click="openUrl(p.url).catch(ui.fail)">{{ p.label }}</button>
+        <button v-if="p.url && alive" type="button" class="shrink-0 rounded-sm underline decoration-edge underline-offset-[3px] hover:decoration-current focus-visible:-outline-offset-2" :title="t('containers.openPort', { url: p.url })" :aria-label="t('containers.openPort', { url: p.url })" @click="openUrl(p.url).catch(ui.fail)">{{ p.label }}</button>
         <span v-else class="shrink-0" :class="p.published ? 'text-muted' : 'text-faint'">{{ p.label }}</span>
       </template>
     </span>

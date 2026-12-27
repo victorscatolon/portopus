@@ -12,7 +12,7 @@ import { newId } from "@/lib/layout";
 
 /** Chooses people or labels from a list the tool searches. With `many`, it answers when the list closes. */
 const model = defineModel<NamedItem[]>({ required: true });
-const props = defineProps<{ label: string; load: (text: string, opId: string) => Promise<NamedItem[]>; many?: boolean; /** Accepts what is typed. */ free?: boolean; placeholder?: string; id?: string; disabled?: boolean; invalid?: boolean }>();
+const props = defineProps<{ label: string; load: (text: string, opId: string) => Promise<NamedItem[]>; many?: boolean; /** Accepts what is typed. */ free?: boolean; placeholder?: string; id?: string; disabled?: boolean; invalid?: boolean; /** Looks like text until it is pointed at. */ quiet?: boolean }>();
 const { t } = useI18n();
 const listId = useId();
 const open = ref(false);
@@ -113,10 +113,10 @@ onBeforeUnmount(cancel);
 </script>
 <template>
   <PopoverRoot :open="open" @update:open="change">
-    <PopoverTrigger :id="id" type="button" class="field flex h-auto min-h-7 items-center gap-1.5 py-[3px] text-left" :disabled="disabled" :aria-invalid="invalid" :aria-label="`${label}: ${model.map((m) => m.name).join(', ') || placeholder || t('boards.field.choose')}`">
+    <PopoverTrigger :id="id" type="button" class="field group/pick flex h-auto min-h-7 items-center gap-1.5 py-[3px] text-left" :class="quiet && 'border-transparent bg-transparent hover:bg-hover'" :disabled="disabled" :aria-invalid="invalid" :aria-label="`${label}: ${model.map((m) => m.name).join(', ') || placeholder || t('boards.field.choose')}`">
       <span class="flex min-w-0 flex-1 flex-wrap gap-1" :class="!model.length && 'text-faint'">
-        <template v-if="many"><span v-for="m in model" :key="m.id" class="max-w-full truncate rounded-sm bg-hover px-1.5 text-xs">{{ m.name }}</span></template>
-        <span v-else-if="model.length" class="truncate">{{ model[0].name }}</span>
+        <template v-if="many"><slot v-for="m in model" :key="m.id" name="item" :item="m"><span class="max-w-full truncate rounded-sm bg-hover px-1.5 text-xs">{{ m.name }}</span></slot></template>
+        <slot v-else-if="model.length" name="item" :item="model[0]"><span class="truncate">{{ model[0].name }}</span></slot>
         <template v-if="!model.length">{{ placeholder ?? t("boards.field.choose") }}</template>
       </span>
       <ChevronDown :size="14" class="shrink-0 text-muted" aria-hidden="true" />

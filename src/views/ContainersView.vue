@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <ViewPage :title="t('nav.containers')" flush :empty="!source">
+  <ViewPage heading under :title="t('nav.containers')" flush :empty="!source">
     <template #empty>
       <p v-if="!store.loaded" class="flex items-center gap-2 p-5 text-muted" role="status"><UiSpinner />{{ t("common.loading") }}</p>
       <UiEmpty v-else fill :icon="Container" :title="t('containers.none')" :body="t('containers.noneBody')">
@@ -207,32 +207,32 @@ onBeforeUnmount(() => {
       </template>
     </template>
     <template v-if="usable" #actions>
-      <button v-if="view === 'containers'" type="button" class="btn" :class="onlyRunning && 'border-accent! bg-accent-soft!'" :aria-pressed="onlyRunning" @click="onlyRunning = !onlyRunning">{{ t("containers.onlyRunning") }}</button>
+      <button v-if="view === 'containers'" type="button" class="chip h-7!" :aria-pressed="onlyRunning" @click="onlyRunning = !onlyRunning">{{ t("containers.onlyRunning") }}</button>
       <button v-else type="button" class="btn" :disabled="!live || !resources.all.value" @click="clean"><BrushCleaning :size="14" aria-hidden="true" />{{ t("containers.clean") }}</button>
     </template>
 
     <div v-if="source && usable" class="flex min-h-0 flex-1 flex-col">
-      <div v-if="!live" role="status" class="flex shrink-0 items-center gap-2 border-b border-line bg-panel px-4 py-1.5">
+      <div v-if="!live" role="status" class="strip mx-6 mt-1! @max-2xl:mx-4">
         <UiSpinner v-if="phase === 'opening'" /><Unplug v-else :size="14" class="text-danger" aria-hidden="true" />
         <span class="min-w-0 flex-1">{{ t("containers.lost") }}</span>
         <span v-if="retrying || phase === 'opening'" class="text-xs text-muted">{{ t("containers.retrying") }}</span>
         <button type="button" class="btn h-6! text-xs" :disabled="phase === 'opening'" @click="open">{{ t("common.retry") }}</button>
       </div>
       <FailureList v-if="failures.length" :failures="failures" @close="failures = []" />
-      <div v-show="view === 'containers'" ref="area" class="flex min-h-0 flex-1" :class="wide ? 'flex-row' : 'flex-col'">
+      <div v-show="view === 'containers'" ref="area" class="flex min-h-0 flex-1 pt-1" :class="wide ? 'flex-row' : 'flex-col'">
         <div class="min-h-0 min-w-0 flex-1">
           <UiEmpty v-if="!items?.length" fill :icon="Container" :title="t('containers.empty')" :body="t('containers.emptyBody', { name: sourceName(source) })" />
           <UiEmpty v-else-if="!groups.length" small :title="t(search.trim() ? 'containers.noMatch' : 'containers.noneRunning')"><button type="button" class="btn" @click="(search = ''), (onlyRunning = false)">{{ t("containers.showAll") }}</button></UiEmpty>
           <ContainerList v-else ref="list" :source="source" :groups="groups" :stats="stats" :selected="picked?.id ?? null" :disabled="!live" @open="show" @act="act" @terminal="openContainerTerminal(source!, $event)" />
         </div>
         <template v-if="picked">
-          <div role="separator" tabindex="0" :aria-label="t('containers.detail.resize')" :aria-orientation="wide ? 'vertical' : 'horizontal'" :aria-valuenow="Math.round(share)" aria-valuemin="20" aria-valuemax="80" class="z-20 shrink-0 bg-line bg-clip-content hover:bg-accent focus-visible:bg-accent" :class="wide ? '-mx-[3px] w-[7px] cursor-col-resize px-[3px]' : '-my-[3px] h-[7px] cursor-row-resize py-[3px]'" @pointerdown.prevent="drag" @keydown="nudge" />
-          <div ref="panel" class="min-h-0 min-w-0 shrink-0" :style="{ flexBasis: `${share}%` }" @keydown.esc="onEscape">
+          <div role="separator" tabindex="0" :aria-label="t('containers.detail.resize')" :aria-orientation="wide ? 'vertical' : 'horizontal'" :aria-valuenow="Math.round(share)" aria-valuemin="20" aria-valuemax="80" class="z-20 shrink-0 bg-clip-content hover:bg-accent focus-visible:bg-accent" :class="wide ? '-mx-[3px] w-[7px] cursor-col-resize px-[3px]' : '-my-[3px] h-[7px] cursor-row-resize py-[3px]'" @pointerdown.prevent="drag" @keydown="nudge" />
+          <div ref="panel" class="min-h-0 min-w-0 shrink-0 pb-2 pr-2" :class="!wide && 'pl-2'" :style="{ flexBasis: `${share}%` }" @keydown.esc="onEscape">
             <ContainerDetail ref="detail" :key="picked.id" v-model:tab="tab" :source="source" :item="picked" :gone="live && !present" :active="shown && live && view === 'containers'" @close="closeDetail" @terminal="openContainerTerminal(source!, picked!)" />
           </div>
         </template>
       </div>
-      <div v-if="view !== 'containers'" class="min-h-0 flex-1">
+      <div v-if="view !== 'containers'" class="min-h-0 flex-1 pt-1">
         <UiError v-if="resources.error.value && live" class="m-4" :error="resources.error.value" inline @retry="resources.load" />
         <p v-else-if="!resources.all.value" class="flex items-center gap-2 p-5 text-muted" role="status"><UiSpinner />{{ t("common.loading") }}</p>
         <UiEmpty v-else-if="!rows.length" fill :icon="Container" :title="t(`containers.resource.${view}.empty`)" :body="t(`containers.resource.${view}.emptyBody`, { name: sourceName(source) })" />

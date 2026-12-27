@@ -17,7 +17,7 @@ const health = computed(() => healthOf(props.error));
 const icon = computed(() => (health.value === "offline" ? CloudOff : health.value === "refused" ? KeyRound : TriangleAlert));
 </script>
 <template>
-  <div role="status" class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md px-3 py-2" :class="health === 'offline' ? 'bg-panel' : 'bg-danger-soft'">
+  <div role="status" class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border px-3 py-2" :class="health === 'offline' ? 'border-line bg-raised' : 'border-danger bg-danger-soft'">
     <component :is="icon" :size="15" class="shrink-0" :class="health === 'offline' ? 'text-muted' : 'text-danger'" aria-hidden="true" />
     <p class="min-w-40 flex-1">
       <span class="font-semibold">{{ account.name }}: {{ health === "failed" ? t(`errors.${error.code}.title`) : t(`forge.health.${health}`) }}</span>

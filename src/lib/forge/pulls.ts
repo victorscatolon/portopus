@@ -29,6 +29,13 @@ export function mergeKind({ summary, canMerge, blockers }: PullDetail, autoMerge
   return autoMerge && blockers.every((b) => PASSING.includes(b)) ? "later" : null;
 }
 
+/** What the reviews say together, or nothing when nobody was asked. */
+export function reviewOf({ approved, reviewers }: Pick<PullSummary, "approved" | "reviewers">): "approved" | "changes" | "required" | null {
+  if (reviewers.some((r) => r.state === "changesRequested")) return "changes";
+  if (approved) return "approved";
+  return reviewers.length ? "required" : null;
+}
+
 /** `!12` in GitLab, `#12` in the others. */
 export const numberOf = (kind: ForgeKind, number: number) => `${kind === "gitlab" ? "!" : "#"}${number}`;
 

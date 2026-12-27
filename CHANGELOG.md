@@ -15,6 +15,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Databases and APIs follow it too: the structure and the requests are a card beside the work, queries and requests are round tabs, and the
   collections are listed like the terminals. Tabs that only choose a part of a page are neutral, so coral is left for actions. In a narrow
   window the list of environments goes above the form, which was cut.
+- Containers follow it too: each project is a card, with the details beside it.
+- **Git is now laid out like GitHub:** the lists have the states and filters on top of the rows, with labels, checks, reviewers and comments in each one. A
+  pull request is a conversation on a line, with reviewers, assignees and labels at the side and, at the end, what is still missing to merge.
+- **Boards are now laid out like Jira:** cards show type, key, priority and person as icons, clicking a face filters by person, and a new card starts at the
+  foot of its column. An open card has its fields in "Details" and, in a tab of its own, in a column at the side. Comments come newest first, next to the
+  box to write, and the history is a tab beside them. A finished subtask has its colour again.
 
 ## [0.6.1] - 2026-12-26
 

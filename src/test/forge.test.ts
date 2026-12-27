@@ -13,7 +13,7 @@ import type { PullThread } from "@/ipc/bindings/PullThread";
 import { healthOf, newAccount, sendsInClear, tidyAccount, tokenPage, tutorial } from "@/lib/forge/accounts";
 import { patchRows, placeThreads, saveViewed, viewKey } from "@/lib/forge/diff";
 import { useLoad } from "@/lib/forge/load";
-import { groupInboxes, initials, mergeKind, numberOf } from "@/lib/forge/pulls";
+import { groupInboxes, initials, mergeKind, numberOf, reviewOf } from "@/lib/forge/pulls";
 import { changeOf, titleFrom } from "@/lib/forge/projects";
 import { newsOf } from "@/lib/forge/notices";
 import { useEntities } from "@/stores/entities";
@@ -93,6 +93,13 @@ describe("merge", () => {
   it("is for now, for later or not offered", () => {
     expect([mergeKind(detail([]), true), mergeKind(detail(["approvals", "pipelineRunning"]), true), mergeKind(detail(["approvals"]), false)]).toEqual(["now", "later", null]);
     expect([mergeKind(detail(["approvals", "conflicts"]), true), mergeKind(detail([], false), true)]).toEqual([null, null]);
+  });
+  it("says in one word where the reviews stand", () => {
+    const by = (...states: ("pending" | "approved" | "changesRequested")[]) => states.map((state) => ({ state, user: { username: "x", name: "", avatarUrl: null } }));
+    expect(reviewOf({ approved: false, reviewers: [] })).toBeNull();
+    expect(reviewOf({ approved: false, reviewers: by("pending", "approved") })).toBe("required");
+    expect(reviewOf({ approved: true, reviewers: by("approved") })).toBe("approved");
+    expect(reviewOf({ approved: true, reviewers: by("approved", "changesRequested") })).toBe("changes");
   });
 });
 

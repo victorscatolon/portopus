@@ -17,11 +17,11 @@ defineExpose({ refresh });
 </script>
 <template>
   <PagedList :account="account" :error="error" :at="items && at" :busy="busy" :count="items?.length ?? null" :empty="t('forge.project.noPipelines')" @retry="refresh">
-    <li v-for="p in items" :key="p.reference.id" class="border-b border-line">
-      <button type="button" class="flex w-full items-center gap-3 rounded-sm px-1.5 py-2 text-left hover:bg-hover focus-visible:-outline-offset-2" @click="emit('open', p)">
-        <span class="w-24 shrink-0 text-xs"><RunMark :state="p.state" text /></span>
-        <span class="min-w-0 flex-1"><span v-if="p.title" class="block truncate font-semibold">{{ p.title }}</span><span class="block truncate font-mono text-xs text-muted">{{ p.branch }} · {{ p.sha.slice(0, 8) }}</span></span>
-        <span class="shrink-0 text-xs text-muted">{{ timeAgo(p.createdAt) }}</span>
+    <li v-for="p in items" :key="p.reference.id">
+      <button type="button" class="list-line group" @click="emit('open', p)">
+        <RunMark class="mt-0.5" :state="p.state" />
+        <span class="min-w-0 flex-1"><span v-if="p.title" class="block text-base font-semibold [overflow-wrap:anywhere] group-hover:text-accent">{{ p.title }}</span><span class="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted">{{ t(`forge.run.${p.state}`) }} · <span class="font-mono">{{ p.sha.slice(0, 8) }}</span><span class="ref">{{ p.branch }}</span></span></span>
+        <span class="mt-0.5 shrink-0 text-xs text-muted">{{ timeAgo(p.createdAt) }}</span>
       </button>
     </li>
   </PagedList>

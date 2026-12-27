@@ -97,8 +97,8 @@ const label = (line: PatchLine) => t(line.now === null ? "forge.diff.commentOld"
   <UiError v-if="error && !data" :error="error" :on-retry="() => load()" />
   <p v-else-if="!data" role="status" class="flex items-center gap-2 p-4 text-muted"><UiSpinner />{{ t("common.loading") }}</p>
   <p v-else-if="!file" class="p-4 text-muted">{{ t("forge.diff.none") }}</p>
-  <div v-else class="flex h-full min-h-0 flex-col @2xl:flex-row">
-    <nav class="max-h-[30%] shrink-0 overflow-y-auto border-b border-line px-2 py-2 @2xl:max-h-none @2xl:w-72 @2xl:border-b-0 @2xl:border-r" :aria-label="t('forge.diff.files')">
+  <div v-else class="flex h-full min-h-0 flex-col pt-3 @2xl:flex-row">
+    <nav class="side-card mr-2 max-h-[30%] shrink-0 overflow-y-auto p-2 @2xl:mr-0 @2xl:max-h-none @2xl:w-72" :aria-label="t('forge.diff.files')">
       <p class="px-2 pb-1 text-xs text-muted">{{ t("forge.diff.progress", { done, total: data.files.length }) }}</p>
       <button v-for="f in data.files" :key="f.path" type="button" class="flex min-h-7 w-full items-center gap-2 rounded-sm px-2 text-left hover:bg-hover" :class="f === file && 'bg-accent-soft'" :aria-pressed="f === file" @click="path = f.path">
         <Check v-if="isViewed(f)" :size="12" class="shrink-0 text-live" :aria-label="t('forge.diff.viewed')" />
@@ -108,17 +108,17 @@ const label = (line: PatchLine) => t(line.now === null ? "forge.diff.commentOld"
       </button>
       <p v-if="data.truncated" class="px-2 pt-2 text-xs text-muted">{{ t("forge.diff.truncated") }}</p>
     </nav>
-    <section class="flex min-h-0 min-w-0 flex-1 flex-col" :aria-label="file.path">
-      <header class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-3 py-1.5">
-        <h2 class="selectable min-w-0 flex-1 font-mono text-xs [overflow-wrap:anywhere]"><template v-if="file.oldPath !== file.path">{{ file.oldPath }} → </template>{{ file.path }}</h2>
+    <section class="box mx-2 mb-2 mt-0.5 flex min-h-0 min-w-0 flex-1 flex-col" :aria-label="file.path">
+      <header class="box-head flex-wrap gap-x-3">
+        <h2 class="selectable min-w-0 flex-1 font-mono text-xs font-semibold [overflow-wrap:anywhere]"><template v-if="file.oldPath !== file.path">{{ file.oldPath }} → </template>{{ file.path }}</h2>
         <span v-if="file.change !== 'modified'" class="text-xs text-muted">{{ t(`forge.diff.${file.change}`) }}</span>
         <UiSpinner v-if="busy" :size="12" />
         <UiCheck v-model="seen" class="text-xs" :label="t('forge.diff.viewed')" />
         <IconButton :icon="ExternalLink" :size="14" :label="t('forge.openInBrowser')" @click="openWeb(url)" />
       </header>
-      <p v-if="headSha && headSha !== data.headSha" role="status" class="flex items-center gap-3 border-b border-line bg-panel px-3 py-1.5 text-xs">{{ t("forge.diff.newCommits") }}<button type="button" class="btn" :disabled="busy" @click="load()">{{ t("forge.refresh") }}</button></p>
+      <p v-if="headSha && headSha !== data.headSha" role="status" class="strip mb-2 mt-0! text-xs">{{ t("forge.diff.newCommits") }}<button type="button" class="btn" :disabled="busy" @click="load()">{{ t("forge.refresh") }}</button></p>
       <div ref="body" class="min-h-0 flex-1 overflow-y-auto">
-        <div v-if="lost.length" role="status" class="flex flex-col gap-2 border-b border-line px-3 py-2">
+        <div v-if="lost.length" role="status" class="flex flex-col gap-2 px-3 pb-3">
           <p class="text-xs text-muted">{{ t("forge.diff.lost") }}</p>
           <article v-for="d in lost" :key="d.key" class="rounded-md border border-line bg-raised px-3 py-2">
             <p class="truncate font-mono text-xs text-muted">{{ d.path === file.path ? "" : `${d.path}: ` }}{{ d.line.trim() }}</p>
@@ -126,7 +126,7 @@ const label = (line: PatchLine) => t(line.now === null ? "forge.diff.commentOld"
             <div class="mt-2 flex gap-2"><button type="button" class="btn" @click="copy(d.text)">{{ t("common.copy") }}</button><button type="button" class="btn" @click="delete drafts[d.key]">{{ t("forge.detail.discardConfirm") }}</button></div>
           </article>
         </div>
-        <ul v-if="placed.loose.length" class="border-b border-line px-3 pb-1 pt-2">
+        <ul v-if="placed.loose.length" class="px-3 pb-1">
           <li class="text-xs text-muted">{{ t("forge.diff.loose") }}</li>
           <ThreadView v-for="x in placed.loose" :key="x.id" v-model:draft="drafts[x.id]" :thread="x" :can-resolve="canResolve" :act="act" />
         </ul>
@@ -143,7 +143,7 @@ const label = (line: PatchLine) => t(line.now === null ? "forge.diff.commentOld"
                   <td class="code selectable"><span class="mr-2 inline-block w-2 select-none text-muted">{{ SIGNS[r.kind] }}</span>{{ r.text }}</td>
                 </tr>
                 <tr v-if="placed.byLine.has(lineKey(r)) || isWriting(r)">
-                  <td colspan="3" class="border-y border-line bg-panel px-3 py-1 font-sans text-sm" :data-line="lineKey(r)">
+                  <td colspan="3" class="border-y border-line bg-bg px-3 py-1 font-sans text-sm" :data-line="lineKey(r)">
                     <ul><ThreadView v-for="x in placed.byLine.get(lineKey(r))" :key="x.id" v-model:draft="drafts[x.id]" :thread="x" :can-resolve="canResolve" :act="act" /></ul>
                     <CommentBox v-if="isWriting(r)" v-model="drafts[draftKey(r)]" class="my-2" :label="label(r)" :button="t('forge.thread.comment')" :send="(text) => send(r, text)" @sent="delete drafts[draftKey(r)]"><button type="button" class="btn ml-auto" @click="delete drafts[draftKey(r)]">{{ t("common.cancel") }}</button></CommentBox>
                   </td>

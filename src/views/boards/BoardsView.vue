@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <ViewPage :title="t('nav.boards')" :body="news.view === 'boards' ? t('boards.page.body') : undefined" :empty="entities.loaded && !accounts.length">
+  <ViewPage heading under :title="t('nav.boards')" :body="news.view === 'boards' ? t('boards.page.body') : undefined" :empty="entities.loaded && !accounts.length">
     <template #empty>
       <UiEmpty fill :icon="SquareKanban" :title="t('boards.page.none')" :body="t('boards.page.noneBody')">
         <button ref="first" type="button" class="btn btn-primary" @click="ui.open('boardAccount', {})"><Plus :size="14" aria-hidden="true" />{{ t("boards.account.new") }}</button>
@@ -111,20 +111,23 @@ onBeforeUnmount(() => {
         <UiMenu v-else-if="accounts.length" :items="choices" align="end"><button type="button" class="btn"><ListChecks :size="14" aria-hidden="true" />{{ t("boards.page.choose") }}</button></UiMenu>
       </template>
       <UiEmpty v-if="entities.loaded && !links.length" small class="max-w-none! rounded-md border border-dashed border-line" :title="t('boards.page.noBoards')" :body="t('boards.page.noBoardsBody')" />
-      <ul v-else class="border-t border-line">
-        <li v-for="l in links" :key="l.id" class="flex items-center gap-1 border-b border-line py-1.5">
+      <ul v-else class="list-card">
+        <li v-for="l in links" :key="l.id">
+          <button type="button" class="list-open" @click="openBoard(l.id)">
+            <span class="list-icon"><SquareKanban :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
+            <span class="min-w-0"><span class="block truncate text-base font-semibold">{{ l.name }}</span> <span class="block truncate text-xs text-muted">{{ about(l) }}</span></span>
+          </button>
           <IconButton :icon="Star" :size="14" :class="l.favorite && 'text-accent! [&_svg]:fill-current'" :aria-pressed="l.favorite" class="bg-transparent!" :label="t(l.favorite ? 'boards.page.unfavorite' : 'boards.page.favorite', { name: l.name })" @click="favorite(l)" />
-          <button type="button" class="group flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 rounded-sm px-1.5 py-1 text-left" @click="openBoard(l.id)"><span class="min-w-0 truncate font-semibold group-hover:underline">{{ l.name }}</span><span class="text-xs text-muted">{{ about(l) }}</span></button>
           <UiMenu :items="menuOf(l)" align="end"><IconButton :icon="EllipsisVertical" :size="14" :label="t('boards.page.menuOf', { name: l.name })" /></UiMenu>
         </li>
       </ul>
     </ViewSection>
     <ViewSection :title="t('boards.page.accounts')" :body="t('boards.page.accountsBody')">
       <template #actions><button ref="first" type="button" class="btn" @click="ui.open('boardAccount', {})"><Plus :size="14" aria-hidden="true" />{{ t("boards.account.new") }}</button></template>
-      <ul class="border-t border-line">
-        <li v-for="a in accounts" :key="a.id" class="border-b border-line py-2">
+      <ul class="list-card">
+        <li v-for="a in accounts" :key="a.id" class="flex-col items-stretch! justify-center gap-0! py-2.5 pl-3.5">
           <div class="flex items-center gap-3">
-            <SquareKanban :size="18" :stroke-width="1.5" class="shrink-0 text-muted" aria-hidden="true" />
+            <span class="list-icon"><SquareKanban :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
             <div class="min-w-0 flex-1">
               <p class="flex flex-wrap items-baseline gap-x-2"><span class="truncate font-semibold">{{ a.name }}</span><span class="shrink-0 text-xs text-muted">{{ TOOL_NAMES[a.tool] }}</span><TokenExpiry class="text-xs" :date="a.expiresAt" /></p>
               <p v-if="a.url" class="truncate font-mono text-xs text-muted">{{ a.url }}</p>
@@ -137,8 +140,8 @@ onBeforeUnmount(() => {
               <IconButton :icon="Trash2" :size="14" :label="t('boards.account.deleteOf', { name: a.name })" @click="attempt(deleteAccount(a))" />
             </div>
           </div>
-          <p v-if="tests.get(a.id)?.ok !== undefined" role="status" class="mt-1 pl-[30px] text-xs text-live">{{ t("accounts.connectedAs", { user: tests.get(a.id)!.ok }) }}</p>
-          <p v-else-if="tests.get(a.id)?.error" role="alert" class="selectable mt-1 pl-[30px] text-xs [overflow-wrap:anywhere]"><span class="font-medium text-danger">{{ t(`errors.${tests.get(a.id)!.error!.code}.title`) }}</span> <span class="text-muted">{{ t(`errors.${tests.get(a.id)!.error!.code}.action`) }} {{ tests.get(a.id)!.error!.message }}</span></p>
+          <p v-if="tests.get(a.id)?.ok !== undefined" role="status" class="mt-1 pl-[46px] text-xs text-live">{{ t("accounts.connectedAs", { user: tests.get(a.id)!.ok }) }}</p>
+          <p v-else-if="tests.get(a.id)?.error" role="alert" class="selectable mt-1 pl-[46px] text-xs [overflow-wrap:anywhere]"><span class="font-medium text-danger">{{ t(`errors.${tests.get(a.id)!.error!.code}.title`) }}</span> <span class="text-muted">{{ t(`errors.${tests.get(a.id)!.error!.code}.action`) }} {{ tests.get(a.id)!.error!.message }}</span></p>
         </li>
       </ul>
     </ViewSection>

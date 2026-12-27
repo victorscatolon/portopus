@@ -1723,7 +1723,7 @@ const flows = {
     assert.deepEqual(sent.map((a) => a.type), ["reply", "resolve", "approve", "merge"]);
     assert.equal(sent[2].headSha, headSha);
     assert.deepEqual(sent[3], { type: "merge", headSha, squash: false, removeBranch: true, whenReady: false });
-    await p.getByText(/^Merged ·/).waitFor();
+    await p.locator("header").getByText("Merged", { exact: true }).waitFor();
   },
   async "git: a comment on a line of the changes stays under it"(p) {
     await rail(p, /^Git/);

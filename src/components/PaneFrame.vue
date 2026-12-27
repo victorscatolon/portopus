@@ -61,9 +61,9 @@ const shown = computed(() => vault.ready || !["noteGraph", "noteFile", "apis", "
 const others = computed(() => (compact.value ? leaves(tabs.tabs.find((x) => leaves(x.root).some((l) => l.id === props.leaf.id))?.root ?? tabs.active.root) : []));
 const at = computed(() => others.value.findIndex((l) => l.id === props.leaf.id));
 /** These say their title in the page. */
-const HEADED = new Set<PaneKind>(["terminals", "apis"]);
+const HEADED = new Set<PaneKind>(["terminals", "apis", "containers", "git", "pull", "issue", "boards"]);
 /** The work begins right under the header, without a divider. */
-const OPEN = new Set<PaneKind>(["database", "api", "apiRun"]);
+const OPEN = new Set<PaneKind>(["database", "api", "apiRun", "board", "card"]);
 const headed = computed(() => HEADED.has(props.leaf.pane.kind));
 const isDeck = computed(() => props.leaf.pane.kind === "deck");
 </script>
@@ -87,7 +87,7 @@ const isDeck = computed(() => props.leaf.pane.kind === "deck");
       <IconButton :icon="X" :size="14" :label="$t('tabs.closePane')" :combo="displayCombo(keymap.combos.closePane)" @click="tabs.closeLeaf(leaf.id)" />
     </header>
     <div v-if="info.env === 'production'" class="prod-strip" role="note" :aria-label="$t('env.productionNote')" />
-    <div class="relative min-h-0 flex-1" :class="OPEN.has(leaf.pane.kind) && info.env === 'production' && 'pt-1.5'">
+    <div class="relative min-h-0 flex-1" :class="(headed || OPEN.has(leaf.pane.kind)) && info.env === 'production' && 'pt-1.5'">
       <component :is="VIEWS[leaf.pane.kind]" v-if="shown" :leaf-id="leaf.id" :pane="leaf.pane" :visible="visible" :active="active && visible" />
     </div>
   </section>
