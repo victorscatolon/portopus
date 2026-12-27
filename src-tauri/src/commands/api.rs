@@ -276,6 +276,8 @@ pub async fn api_oauth2_token(
     op_id: String,
 ) -> Result<ApiAuth> {
     let op = app.begin(&op_id);
+    #[cfg(target_os = "android")]
+    let _login = crate::mobile::Login::start(&app).await;
     let open = |url: &str| {
         // The address comes from the collection, which may be from someone else.
         if !url.starts_with("https://") && !url.starts_with("http://") {

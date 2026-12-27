@@ -4,6 +4,7 @@
     <string name="unlock_password">Usar a senha</string>
     <string name="channel_open">Conexões abertas</string>
     <string name="channel_news">Avisos</string>
+    <string name="keep_login">Esperando o login no navegador</string>
     <plurals name="keep_sessions">
         <item quantity="one">%d conexão aberta</item>
         <item quantity="many">%d conexões abertas</item>
