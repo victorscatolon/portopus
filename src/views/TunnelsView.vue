@@ -40,7 +40,7 @@ async function remove(f: Forward) {
     <ul class="-mt-2">
       <li v-for="r in rows" :key="r.id" class="grid items-center gap-4 max-md:gap-1.5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_140px_164px] border-b border-line py-2.5">
         <div class="min-w-0">
-          <p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full" :class="r.live ? (r.live.error ? 'bg-danger' : 'bg-accent') : 'border-[1.5px] border-edge'" /><span class="truncate font-semibold">{{ r.name }}</span><EnvBadge :env="entities.hostEnv(r.hostId)" /></p>
+          <p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full" :class="r.live ? (r.live.error ? 'bg-danger' : 'bg-live') : 'border-[1.5px] border-edge'" /><span class="truncate font-semibold">{{ r.name }}</span><EnvBadge :env="entities.hostEnv(r.hostId)" /></p>
           <p class="truncate pl-4 text-xs text-muted">{{ t(`tunnel.kind.${r.kind}`) }} · {{ entities.hostById.get(r.hostId)?.name ?? t("host.missing") }}<template v-if="!r.saved"> · {{ t("tunnel.automatic") }}</template></p>
         </div>
         <div class="min-w-0 font-mono text-xs max-md:pl-4">

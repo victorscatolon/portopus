@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
               <IconButton :icon="Trash2" :size="14" :label="t('boards.account.deleteOf', { name: a.name })" @click="attempt(deleteAccount(a))" />
             </div>
           </div>
-          <p v-if="tests.get(a.id)?.ok !== undefined" role="status" class="mt-1 pl-[30px] text-xs text-accent">{{ t("accounts.connectedAs", { user: tests.get(a.id)!.ok }) }}</p>
+          <p v-if="tests.get(a.id)?.ok !== undefined" role="status" class="mt-1 pl-[30px] text-xs text-live">{{ t("accounts.connectedAs", { user: tests.get(a.id)!.ok }) }}</p>
           <p v-else-if="tests.get(a.id)?.error" role="alert" class="selectable mt-1 pl-[30px] text-xs [overflow-wrap:anywhere]"><span class="font-medium text-danger">{{ t(`errors.${tests.get(a.id)!.error!.code}.title`) }}</span> <span class="text-muted">{{ t(`errors.${tests.get(a.id)!.error!.code}.action`) }} {{ tests.get(a.id)!.error!.message }}</span></p>
         </li>
       </ul>

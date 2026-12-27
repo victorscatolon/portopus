@@ -47,7 +47,7 @@ watch(() => props.running, (on) => {
   if (!on && !chosen.value && bad.value.length) chosen.value = bad.value[0];
 }, { immediate: true });
 const ICON: Record<StepState, typeof CircleX> = { passed: CircleCheck, failed: CircleX, error: TriangleAlert, skipped: CircleMinus, plain: CircleDashed };
-const TONE: Record<StepState, string> = { passed: "text-accent", failed: "text-danger", error: "text-danger", skipped: "text-faint", plain: "text-faint" };
+const TONE: Record<StepState, string> = { passed: "text-live", failed: "text-danger", error: "text-danger", skipped: "text-faint", plain: "text-faint" };
 function byKey(e: KeyboardEvent) {
   const step = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
   if (!step) return;

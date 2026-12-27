@@ -88,7 +88,7 @@ const name = (b: Block) => b.command.split("\n")[0] || t("blocks.unknown");
       >
         <span
           class="absolute inset-y-0 left-0.5 w-[3px] rounded-full group-hover:w-[5px]"
-          :class="failed(d.block) ? 'bg-danger' : d.block.finishedAt === null ? 'bg-accent' : d.block === selected ? 'bg-accent' : 'bg-edge/50'"
+          :class="failed(d.block) ? 'bg-danger' : d.block.finishedAt === null ? 'bg-live' : d.block === selected ? 'bg-accent' : 'bg-edge/50'"
         />
         <Bookmark v-if="d.block.bookmarked && d.starts" :size="10" class="absolute left-0 top-0.5 fill-accent text-accent" aria-hidden="true" />
       </button>

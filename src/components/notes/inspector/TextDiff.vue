@@ -30,9 +30,9 @@ watch([() => props.old, () => props.now], () => (limit.value = STEP));
             <td class="no">{{ r.old?.no }}</td>
             <td class="text" :class="r.kind === 'change' && (r.old ? 'bg-danger-soft' : 'bg-panel')"><span v-if="r.kind === 'change' && r.old" class="sr-only">{{ $t("notes.shell.history.removed") }}: </span>{{ r.old?.text }}</td>
             <td class="no border-l border-line">{{ r.now?.no }}</td>
-            <td class="text" :class="r.kind === 'change' && (r.now ? 'bg-accent-soft' : 'bg-panel')"><span v-if="r.kind === 'change' && r.now" class="sr-only">{{ $t("notes.shell.history.added") }}: </span>{{ r.now?.text }}</td>
+            <td class="text" :class="r.kind === 'change' && (r.now ? 'bg-live-soft' : 'bg-panel')"><span v-if="r.kind === 'change' && r.now" class="sr-only">{{ $t("notes.shell.history.added") }}: </span>{{ r.now?.text }}</td>
           </tr>
-          <tr v-else class="align-top" :class="r.kind === 'change' && (r.old ? 'bg-danger-soft' : 'bg-accent-soft')">
+          <tr v-else class="align-top" :class="r.kind === 'change' && (r.old ? 'bg-danger-soft' : 'bg-live-soft')">
             <td class="no">{{ r.old?.no }}</td>
             <td class="no">{{ r.now?.no }}</td>
             <td class="text"><span class="mr-2 inline-block w-2 text-muted">{{ r.kind === "same" ? "" : r.old ? "-" : "+" }}</span>{{ (r.now ?? r.old)?.text }}</td>

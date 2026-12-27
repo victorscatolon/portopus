@@ -112,7 +112,7 @@ async function remove(p: TerminalProfile) {
             <span class="shrink-0 font-medium">{{ o.info.title }}</span>
             <span class="min-w-0 flex-1 truncate font-mono text-xs text-muted">{{ o.live?.running ?? o.live?.cwd ?? o.info.subtitle }}</span>
             <span v-if="o.live?.branch" class="flex shrink-0 items-center gap-1 text-xs text-muted"><GitBranch :size="12" aria-hidden="true" />{{ o.live.branch }}</span>
-            <span v-if="o.live?.running" class="shrink-0 text-xs text-accent">{{ t("blocks.running") }}</span>
+            <span v-if="o.live?.running" class="shrink-0 text-xs text-live">{{ t("blocks.running") }}</span>
           </button>
         </li>
       </ul>

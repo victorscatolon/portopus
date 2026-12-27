@@ -5,8 +5,8 @@ defineProps<{ env: Environment }>();
 <template>
   <span
     v-if="env !== 'none'"
-    class="shrink-0 rounded-sm px-1 text-[10px] font-semibold uppercase leading-[15px] tracking-wide"
-    :class="env === 'production' ? 'bg-prod-mark text-[#1f1300]' : 'border border-edge text-muted leading-[13px]'"
+    class="shrink-0 rounded-[5px] px-1.5 text-[10px] font-semibold uppercase leading-[15px] tracking-wide"
+    :class="env === 'production' ? 'bg-prod-mark text-[#1f1300]' : 'bg-hover text-muted'"
     >{{ $t(`env.short.${env}`) }}</span
   >
 </template>

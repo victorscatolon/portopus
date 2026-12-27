@@ -78,7 +78,7 @@ function startResize(e: PointerEvent) {
 }
 </script>
 <template>
-  <aside class="relative flex min-h-0 flex-col border-r border-line bg-panel" :style="{ width: compact ? 'auto' : `${width}px` }" :aria-label="t('notes.shell.title')">
+  <aside class="relative flex min-h-0 flex-col bg-panel" :style="{ width: compact ? 'auto' : `${width}px` }" :aria-label="t('notes.shell.title')">
     <UiEmpty v-if="notes.loaded && !notes.current" fill class="px-4!" :icon="NotebookText" :title="t('notes.shell.notebook.emptyTitle')" :body="t('notes.shell.notebook.emptyBody')">
       <button type="button" class="btn btn-primary" @click="newNotebook()"><Plus :size="14" aria-hidden="true" />{{ t("notes.shell.notebook.new") }}</button>
       <button type="button" class="btn" @click="ui.open('import', { areas: ['notes'] })"><FileInput :size="14" aria-hidden="true" />{{ t("import.action") }}</button>

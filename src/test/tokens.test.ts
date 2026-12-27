@@ -14,10 +14,12 @@ function ratio(a: string, b: string) {
 }
 
 const text: [string, string[]][] = [
-  ["text", ["bg", "panel", "raised", "hover", "accent-soft", "danger-soft", "prod-soft"]],
+  ["text", ["bg", "panel", "raised", "hover", "accent-soft", "live-soft", "danger-soft", "prod-soft"]],
   ["muted", ["bg", "panel", "raised", "hover", "accent-soft", "danger-soft"]],
   ["faint", ["bg", "panel", "raised", "hover"]],
   ["accent", ["bg", "panel", "raised"]],
+  ["live", ["bg", "panel", "raised"]],
+  ["on-cta", ["cta", "cta-hover"]],
   ["danger", ["bg", "panel", "raised", "danger-soft"]],
   ["prod", ["bg", "panel", "raised", "prod-soft"]],
   ["on-accent", ["accent", "accent-hover"]],

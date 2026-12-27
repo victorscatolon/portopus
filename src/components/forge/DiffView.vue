@@ -101,10 +101,10 @@ const label = (line: PatchLine) => t(line.now === null ? "forge.diff.commentOld"
     <nav class="max-h-[30%] shrink-0 overflow-y-auto border-b border-line px-2 py-2 @2xl:max-h-none @2xl:w-72 @2xl:border-b-0 @2xl:border-r" :aria-label="t('forge.diff.files')">
       <p class="px-2 pb-1 text-xs text-muted">{{ t("forge.diff.progress", { done, total: data.files.length }) }}</p>
       <button v-for="f in data.files" :key="f.path" type="button" class="flex min-h-7 w-full items-center gap-2 rounded-sm px-2 text-left hover:bg-hover" :class="f === file && 'bg-accent-soft'" :aria-pressed="f === file" @click="path = f.path">
-        <Check v-if="isViewed(f)" :size="12" class="shrink-0 text-accent" :aria-label="t('forge.diff.viewed')" />
+        <Check v-if="isViewed(f)" :size="12" class="shrink-0 text-live" :aria-label="t('forge.diff.viewed')" />
         <span class="min-w-0 flex-1 truncate" :class="isViewed(f) && 'text-muted'">{{ f.path.split("/").at(-1) }}<span class="ml-1.5 text-xs text-faint">{{ f.path.split("/").slice(0, -1).join("/") }}</span></span>
         <span v-if="openThreadsOf(f, threads)" class="flex shrink-0 items-center gap-0.5 text-xs"><MessageSquare :size="12" aria-hidden="true" /><span class="sr-only">{{ t("forge.pull.comments") }}</span>{{ openThreadsOf(f, threads) }}</span>
-        <span v-if="f.additions || f.deletions" class="shrink-0 text-xs tabular-nums"><span class="text-accent">+{{ f.additions }}</span> <span class="text-danger">-{{ f.deletions }}</span></span>
+        <span v-if="f.additions || f.deletions" class="shrink-0 text-xs tabular-nums"><span class="text-live">+{{ f.additions }}</span> <span class="text-danger">-{{ f.deletions }}</span></span>
       </button>
       <p v-if="data.truncated" class="px-2 pt-2 text-xs text-muted">{{ t("forge.diff.truncated") }}</p>
     </nav>
@@ -137,7 +137,7 @@ const label = (line: PatchLine) => t(line.now === null ? "forge.diff.commentOld"
             <template v-for="(r, i) in rows.slice(0, drawn)" :key="i">
               <tr v-if="r.kind === 'hunk'"><td colspan="3" class="border-y border-line bg-panel px-3 py-0.5 text-faint">{{ r.text }}</td></tr>
               <template v-else>
-                <tr class="group align-top" :class="r.kind === 'added' ? 'bg-accent-soft' : r.kind === 'removed' && 'bg-danger-soft'">
+                <tr class="group align-top" :class="r.kind === 'added' ? 'bg-live-soft' : r.kind === 'removed' && 'bg-danger-soft'">
                   <td class="no">{{ r.old }}</td>
                   <td class="no relative">{{ r.now }}<button type="button" class="absolute inset-0 grid place-items-center bg-accent text-on-accent opacity-0 focus-visible:opacity-100 group-hover:opacity-100" :aria-label="label(r)" :aria-expanded="isWriting(r)" :data-row="i" :tabindex="i === stop ? 0 : -1" @focus="active = i" @click="write(r)"><MessageSquare :size="12" aria-hidden="true" /></button></td>
                   <td class="code selectable"><span class="mr-2 inline-block w-2 select-none text-muted">{{ SIGNS[r.kind] }}</span>{{ r.text }}</td>

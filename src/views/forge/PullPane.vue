@@ -94,7 +94,7 @@ onBeforeUnmount(unregister);
           <span v-if="detail.approvalsRequired || detail.approvedBy.length">{{ detail.approvalsLeft ? t("forge.detail.approvalsLeft", { n: detail.approvalsLeft }, detail.approvalsLeft) : t("forge.detail.approved") }}</span>
           <span v-for="r in pull.reviewers" :key="r.user.username"><span class="font-medium">{{ r.user.name || r.user.username }}</span>: {{ t(`forge.review.${r.state}`) }}</span>
         </div>
-        <p v-if="pull.state === 'open'" class="mt-2 text-xs" :class="detail.blockers.length ? 'text-muted' : 'text-accent'">{{ detail.blockers.length ? t("forge.detail.blocked", { why: detail.blockers.map((b) => t(`forge.blocker.${b}`)).join(", ") }) : t("forge.detail.mergeable") }}</p>
+        <p v-if="pull.state === 'open'" class="mt-2 text-xs" :class="detail.blockers.length ? 'text-muted' : 'text-live'">{{ detail.blockers.length ? t("forge.detail.blocked", { why: detail.blockers.map((b) => t(`forge.blocker.${b}`)).join(", ") }) : t("forge.detail.mergeable") }}</p>
         <PullActions class="mt-3" :kind="account.kind" :able="able" :detail="detail" :act="act" />
       </header>
       <div class="flex shrink-0 items-center gap-3 border-b border-line px-3 py-1.5">

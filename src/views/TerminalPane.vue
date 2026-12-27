@@ -393,7 +393,7 @@ function findOptions(): ISearchOptions {
   return {
     caseSensitive: caseSensitive.value,
     regex: regex.value,
-    decorations: { matchBackground: "#7a5a16", matchOverviewRuler: "#d98a12", activeMatchBackground: own?.selectionBackground ?? "#1f7a6d", activeMatchColorOverviewRuler: own?.cursor ?? "#4dbdab" },
+    decorations: { matchBackground: "#7a5a16", matchOverviewRuler: "#d98a12", activeMatchBackground: own?.selectionBackground ?? "#4b6175", activeMatchColorOverviewRuler: own?.cursor ?? "#ff6f4f" },
   };
 }
 function find(back = false, incremental = false) {

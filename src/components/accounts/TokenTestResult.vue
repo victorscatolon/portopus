@@ -7,7 +7,7 @@ defineProps<{ user: string; expires: string | null; missing: string[] }>();
 const { t } = useI18n();
 </script>
 <template>
-  <div role="status" class="rounded-md bg-accent-soft px-3 py-2">
+  <div role="status" class="rounded-md bg-live-soft px-3 py-2">
     <p>{{ t("accounts.connectedAs", { user }) }} <TokenExpiry :date="expires" /></p>
     <template v-if="missing.length">
       <p class="mt-1.5 font-medium">{{ t("accounts.notAllowed") }}</p>

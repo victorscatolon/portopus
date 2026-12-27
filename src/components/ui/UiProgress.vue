@@ -12,6 +12,6 @@ const ratio = computed(() => (props.total ? Math.min(1, props.done / props.total
     aria-valuemax="100"
     class="h-1 overflow-hidden rounded-full bg-hover"
   >
-    <div class="h-full origin-left bg-accent transition-transform duration-200" :class="ratio === null && 'opacity-50'" :style="{ transform: `scaleX(${ratio ?? 1})` }" />
+    <div class="h-full origin-left bg-cta transition-transform duration-200" :class="ratio === null && 'opacity-50'" :style="{ transform: `scaleX(${ratio ?? 1})` }" />
   </div>
 </template>

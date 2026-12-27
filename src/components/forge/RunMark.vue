@@ -9,7 +9,7 @@ const { t } = useI18n();
 const label = computed(() => t(`forge.run.${props.state}`));
 </script>
 <template>
-  <span class="inline-flex shrink-0 items-center gap-1" :class="state === 'failed' ? 'text-danger' : state === 'success' || state === 'running' ? 'text-accent' : 'text-muted'">
+  <span class="inline-flex shrink-0 items-center gap-1" :class="state === 'failed' ? 'text-danger' : state === 'success' || state === 'running' ? 'text-live' : 'text-muted'">
     <component :is="RUN_ICONS[state]" :size="14" aria-hidden="true" /><span :class="!text && 'sr-only'">{{ label }}</span>
   </span>
 </template>

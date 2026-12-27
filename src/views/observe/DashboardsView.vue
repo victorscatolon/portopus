@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
               <IconButton :icon="Trash2" :size="14" :label="t('observe.source.deleteOf', { name: s.name })" @click="attempt(deleteSource(s))" />
             </div>
           </div>
-          <p v-if="tests.get(s.id)?.ok !== undefined" role="status" class="mt-1 pl-[30px] text-xs text-accent">{{ t("observe.source.testOk") }} <span class="text-muted">{{ tests.get(s.id)!.ok }}</span></p>
+          <p v-if="tests.get(s.id)?.ok !== undefined" role="status" class="mt-1 pl-[30px] text-xs text-live">{{ t("observe.source.testOk") }} <span class="text-muted">{{ tests.get(s.id)!.ok }}</span></p>
           <p v-else-if="tests.get(s.id)?.error" role="alert" class="selectable mt-1 pl-[30px] text-xs [overflow-wrap:anywhere]"><span class="font-medium text-danger">{{ t(`errors.${tests.get(s.id)!.error!.code}.title`) }}</span> <span class="text-muted">{{ t(`errors.${tests.get(s.id)!.error!.code}.action`) }} {{ tests.get(s.id)!.error!.message }}</span></p>
         </li>
       </ul>

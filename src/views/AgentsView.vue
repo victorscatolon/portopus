@@ -48,7 +48,7 @@ onBeforeUnmount(useTabs().register(props.leafId, { focus: () => page.value?.quer
   <ViewPage :title="t('agents.title')" flush>
     <template #start>
       <div class="flex min-w-0 items-center gap-2" role="status">
-        <span class="size-2 shrink-0 rounded-full" :class="running ? 'bg-accent' : 'border border-edge'" aria-hidden="true" />
+        <span class="size-2 shrink-0 rounded-full" :class="running ? 'bg-live' : 'border border-edge'" aria-hidden="true" />
         <span class="min-w-0 truncate">{{ running ? t("agents.on", { address: `127.0.0.1:${mcp.status?.port}` }) : t("agents.off") }}</span>
       </div>
       <SegmentedTabs v-model="view" :items="views" :label="t('agents.views')" />

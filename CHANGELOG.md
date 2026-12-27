@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- The light and dark themes have the colours of portopus.dev, and the window is lighter: fewer dividers, the work on a sheet, and rounder
+  buttons, fields and cards. The other themes keep their colours.
+- The deck has new cards: the logo of a host lights up while it is connected, and files, databases and screens are icons beside the terminal.
+
 ## [0.6.1] - 2026-12-26
 
 ### Fixed

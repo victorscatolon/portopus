@@ -17,7 +17,7 @@ const title = computed(() => [t(`containers.state.${props.item.state}`), props.i
   <span class="inline-flex min-w-0 items-center gap-2" :title="title">
     <span
       class="size-2 shrink-0 rounded-full"
-      :class="moving ? 'spinner border-[1.5px] border-accent border-t-transparent' : bad ? 'bg-danger' : item.state === 'running' ? 'bg-accent' : item.state === 'paused' ? 'border-2 border-accent' : 'border-[1.5px] border-edge'"
+      :class="moving ? 'spinner border-[1.5px] border-live border-t-transparent' : bad ? 'bg-danger' : item.state === 'running' ? 'bg-live' : item.state === 'paused' ? 'border-2 border-live' : 'border-[1.5px] border-edge'"
       aria-hidden="true"
     />
     <span :class="compact ? 'sr-only' : ['truncate', bad ? 'text-danger' : 'text-muted']">{{ text }}</span>

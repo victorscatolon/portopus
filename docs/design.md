@@ -8,23 +8,27 @@ appears when it means something. The values are in `src/styles/tokens.css` and A
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#f5f8f8` | `#0f1516` | Work area |
-| `panel` | `#ebf0f0` | `#141c1d` | Side, tab and status bars, footers |
-| `raised` | `#ffffff` | `#1a2425` | Cards, fields, menus |
-| `hover` | `#dfe7e7` | `#233031` | Pointer over an item, neutral selection |
-| `line` | `#d0dada` | `#29383a` | Decorative dividers |
-| `edge` | `#76878a` | `#647a7d` | Outline of controls (3:1) |
-| `text` | `#152022` | `#e2eaea` | Main text |
-| `muted` | `#435356` | `#a5b5b7` | Secondary text |
-| `faint` | `#55666a` | `#84989b` | Metadata, still at 4.5:1 |
-| `accent` | `#0a6e61` | `#4dbdab` | Main action, focus, selection, connected |
-| `danger` | `#b0261f` | `#f08279` | Error and destructive action |
+| `bg` | `#fafbfa` | `#17212b` | Work area |
+| `panel` | `#edf1f0` | `#10171e` | Side, tab and status bars, footers |
+| `raised` | `#ffffff` | `#1e2a35` | Cards, fields, menus |
+| `hover` | `#e2e8e7` | `#283643` | Pointer over an item, neutral selection |
+| `line` | `#dae1e0` | `#2a3844` | Decorative dividers |
+| `edge` | `#74838e` | `#6f8294` | Outline of controls (3:1) |
+| `text` | `#17212b` | `#f1f4f3` | Main text |
+| `muted` | `#4a5864` | `#a9b6c1` | Secondary text |
+| `faint` | `#5a6873` | `#92a1af` | Metadata, still at 4.5:1 |
+| `accent` | `#c2391b` | `#ff6f4f` | Links, focus, selection. The coral that is readable as text |
+| `cta` | `#ff6f4f` | `#ff6f4f` | Main action, always with `on-cta` text; switches, progress |
+| `live` | `#0b7a63` | `#7df0cf` | Connected, running, passed, added. Never an action |
+| `danger` | `#b01446` | `#ff93a8` | Error and destructive action |
 | `prod-mark` | `#d98a12` | `#d98a12` | Production |
 | `scrim` | dark at 50% | black at 65% | Behind dialogs |
 
 - Only these colours exist: `main.css` removes the palette of Tailwind, so a class such as `bg-black/45` has no effect. A test
   looks for them.
-- Each theme has a single accent colour: teal in light and dark. Red only for danger; amber only for production.
+- The light and dark themes are the ones of [portopus.dev](https://portopus.dev): ink, paper, coral and mint. Coral is what you can do, mint
+  (`live`) is what is working: never one for the other. Danger is a pinker red, away from coral; amber is only for production.
+- What is chosen in the rail and in the filters is inverted (`text` behind, `bg` in front), so that coral stays rare.
 - Claude, GitHub Dark, Dracula and Ayu Dark are listed in `src/lib/app-themes.ts`, with the terminal's colours, and have their
   own block in `tokens.css`. They define every token and pass the same contrast test, so some colours are lighter than in the
   original palette. Where the accent comes close to a colour with a meaning, that colour moves away: danger is pinker in Claude
@@ -36,7 +40,8 @@ appears when it means something. The values are in `src/styles/tokens.css` and A
 
 ## Typography
 
-IBM Plex Sans in the UI and JetBrains Mono for code, addresses and paths. Both are embedded.
+IBM Plex Sans in the UI, JetBrains Mono for code, addresses and paths, and Fredoka (`font-display`) only for the title of a page, of its groups
+and of its empty state. Names of hosts and other data are never in Fredoka. All are embedded.
 
 | Token | Size/line | Use |
 |---|---|---|
@@ -44,12 +49,14 @@ IBM Plex Sans in the UI and JetBrains Mono for code, addresses and paths. Both a
 | `xs` | 12/16 | Metadata, hints |
 | `sm` | 13/18 | UI default |
 | `base` | 14/20 | Dialog and section titles |
-| `lg`, `xl` | 17/24, 22/28 | Vault screens |
+| `lg`, `xl` | 17/24, 22/28 | Groups of a page, vault screens |
+| `title` | 28/34 | Title of a page |
 
 ## Shape and space
 
-- Radii: 3 px on badges, 5 px on controls, 8 px on dialogs. 4 px step.
-- Heights: 28 px on controls, 24 to 28 px on list rows, 34 px on tab and tool bars, 26 px on the status bar.
+- Radii: 6 px on badges, 9 px on fields, 16 px on dialogs and on the sheet, 18 px on cards. Buttons and filters are pills. 4 px step.
+- The window is the ground (`panel`): rail, side bar, tabs and status bar lie on it without dividers. The work is a sheet (`bg`) over it.
+- Heights: 28 px on controls, 24 to 28 px on list rows, 44 px on the tab bar, 34 px on tool bars, 28 px on the status bar.
 - Separation by line and tone. The shadow (`--shadow`) only exists in menus and dialogs. No cards inside cards, no glass
   effects or decorative gradients, and no emojis as icons. The icons are Lucide; the only exception are
   the logos of operating systems and databases, on a tile of the brand's colour (`BrandIcon.vue`).
@@ -59,6 +66,8 @@ IBM Plex Sans in the UI and JetBrains Mono for code, addresses and paths. Both a
 - Every page uses `ViewPage.vue`: a tool bar with the search or one sentence on the left and the actions on the right, the main
   one last. Lists use the whole width; forms and settings (`layout="text"`) stay in a 760 px column in the middle.
 - Parts of a page use `ViewSection.vue`, with their own actions in the title.
+- `heading` shows the title in the page, over the tool bar, without a divider. For now only the deck uses it.
+- The logo of a host carries its port (`HostMark.vue`): lit in `live` while connected, turning while it connects, absent when it is off.
 - An empty page has no tool bar: `UiEmpty` with `fill`, in the middle, says what the page is for and carries the actions.
 - The order of the rail is in `src/lib/nav.ts`, and the icon of each page in `src/lib/pane-info.ts`.
 - Buttons that import only say "Import" and open `ImportHub.vue`, where the source is chosen. A new source goes into

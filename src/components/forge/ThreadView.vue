@@ -38,7 +38,7 @@ const place = computed(() => {
   <li v-else class="my-2 rounded-md border border-line bg-raised">
     <button v-if="thread.resolvable" type="button" class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-muted hover:bg-hover" :aria-expanded="open" @click="open = !open">
       <span class="min-w-0 flex-1 truncate font-mono">{{ place ?? t("forge.thread.general") }}</span>
-      <span class="flex shrink-0 items-center gap-1" :class="!thread.resolved && 'font-medium text-text'"><CircleCheck v-if="thread.resolved" :size="13" class="text-accent" aria-hidden="true" />{{ t(thread.resolved ? "forge.thread.resolved" : "forge.thread.open") }}</span>
+      <span class="flex shrink-0 items-center gap-1" :class="!thread.resolved && 'font-medium text-text'"><CircleCheck v-if="thread.resolved" :size="13" class="text-live" aria-hidden="true" />{{ t(thread.resolved ? "forge.thread.resolved" : "forge.thread.open") }}</span>
     </button>
     <template v-if="open">
       <article v-for="c in thread.comments" :key="c.id" class="flex gap-2.5 border-t border-line px-3 py-2.5 first:border-t-0">

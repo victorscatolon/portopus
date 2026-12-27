@@ -166,7 +166,7 @@ const save = () => {
         <UiField v-slot="{ id }" class="col-span-3" :label="t('common.tags')" optional><UiTags :id="id" v-model="form.tags" :suggestions="entities.allTags" /></UiField>
       </div>
       <UiSwitch v-model="form.readOnly" class="border-t border-line pt-4" :label="t('db.readOnly')" :hint="t('db.readOnlyHint')" />
-      <p v-if="tested !== null" role="status" class="rounded-md bg-accent-soft px-3 py-2">{{ t("db.testOk") }}<span v-if="tested" class="font-mono text-xs"> {{ tested }}</span></p>
+      <p v-if="tested !== null" role="status" class="rounded-md bg-live-soft px-3 py-2">{{ t("db.testOk") }}<span v-if="tested" class="font-mono text-xs"> {{ tested }}</span></p>
       <UiError v-if="saving.error.value ?? testing.error.value" :error="(saving.error.value ?? testing.error.value)!" inline />
     </form>
     <template #footer>
