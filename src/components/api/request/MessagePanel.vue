@@ -37,6 +37,6 @@ function format() {
       <IconButton v-if="template" :icon="FileJson2" :size="14" :label="t('api.pane.grpc.template')" @click="text = template" />
       <IconButton v-if="language === 'json' && text.trim()" :icon="WandSparkles" :size="14" :label="t('api.pane.body.format')" @click="format" />
     </div>
-    <div class="min-h-0 flex-1 border-t border-line"><LazyCodeEditor v-model="text" :language="language" :variables="variables" :label="t('api.pane.message.compose')" @send="open && streaming ? send() : emit('send')" @save="emit('save')" /></div>
+    <div class="min-h-0 flex-1"><LazyCodeEditor v-model="text" :language="language" :variables="variables" :label="t('api.pane.message.compose')" @send="open && streaming ? send() : emit('send')" @save="emit('save')" /></div>
   </div>
 </template>

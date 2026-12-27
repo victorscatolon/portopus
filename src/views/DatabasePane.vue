@@ -186,31 +186,31 @@ onBeforeUnmount(() => {
   <div v-else-if="sessionId" class="relative flex h-full">
     <div v-if="compact && sideOpen" class="absolute inset-0 z-20 bg-scrim" @click="sideOpen = false" />
     <Teleport defer :to="`#pane-tools-${leafId}`"><IconButton :icon="PanelLeft" :size="14" :label="t('db.toggleSide')" :aria-expanded="sideOpen" @click="sideOpen = !sideOpen" /></Teleport>
-    <aside v-show="sideOpen" class="flex shrink-0 flex-col border-r border-line bg-panel" :class="compact ? 'absolute inset-y-0 left-0 z-20 min-w-[80%] max-w-[90%] shadow-pop' : 'relative max-w-[60%]'" :style="{ width: `${sideWidth}px` }" :aria-label="t('tree.label')">
-      <div role="tablist" class="flex h-[34px] shrink-0 items-center gap-0.5 border-b border-line px-1.5">
-        <button v-for="s in (['tree', 'saved', 'history'] as const)" :key="s" type="button" role="tab" :aria-selected="side === s" class="h-6 min-w-0 truncate rounded-sm px-2 text-xs text-muted hover:bg-hover aria-selected:bg-accent-soft aria-selected:font-semibold aria-selected:text-text" @click="side = s">{{ t(`db.side.${s}`) }}</button>
+    <aside v-show="sideOpen" class="flex shrink-0 flex-col" :class="compact ? 'absolute inset-y-0 left-0 z-20 min-w-[80%] max-w-[90%] border-r border-line bg-raised shadow-pop' : 'side-card relative max-w-[60%]'" :style="{ width: `${sideWidth}px` }" :aria-label="t('tree.label')">
+      <div role="tablist" class="flex h-9 shrink-0 items-center gap-0.5 px-1.5 pt-1">
+        <button v-for="s in (['tree', 'saved', 'history'] as const)" :key="s" type="button" role="tab" :aria-selected="side === s" class="seg min-w-0 shrink!" @click="side = s"><span class="truncate">{{ t(`db.side.${s}`) }}</span></button>
       </div>
       <div class="min-h-0 flex-1">
         <SchemaTree v-show="side === 'tree'" :session-id="sessionId" :driver="connection.driver" :read-only="connection.readOnly" @open-table="openTable" @ddl="openDdl" @export="exporting = $event" @import-csv="importCsv" @refresh="loadCompletion" />
         <template v-if="side === 'saved'">
           <UiEmpty v-if="!savedQueries.length" small :title="t('query.noneSaved')" :body="t('query.noneSavedBody')" />
-          <ul v-else class="h-full overflow-y-auto p-1">
+          <ul v-else class="h-full overflow-y-auto px-1.5 pb-1.5">
             <li v-for="s in savedQueries" :key="s.id" class="group flex items-center rounded-sm hover:bg-hover"><button type="button" class="min-w-0 flex-1 truncate px-2 py-1 text-left" :title="s.sql" @click="openSaved(s)">{{ s.name }}</button><IconButton class="size-[22px]! opacity-0 focus-visible:opacity-100 group-hover:opacity-100" :icon="Trash2" :size="12" :label="t('common.delete')" @click="deleteSaved(s)" /></li>
           </ul>
         </template>
         <HistoryPanel v-if="side === 'history'" :connection-id="connection.id" :stamp="historyStamp" @use="add(make('', $event))" />
       </div>
-      <div class="absolute inset-y-0 -right-[3px] z-10 w-[6px] cursor-col-resize hover:bg-accent/40" @pointerdown.prevent="resize" />
+      <div class="absolute inset-y-0 -right-[5px] z-10 w-[8px] cursor-col-resize rounded-full hover:bg-accent/40" @pointerdown.prevent="resize" />
     </aside>
     <div class="flex min-w-0 flex-1 flex-col">
-      <div class="flex h-[30px] shrink-0 items-stretch border-b border-line bg-panel">
-        <div role="tablist" :aria-label="t('query.tabs')" class="flex min-w-0 overflow-x-auto [scrollbar-width:none]">
-          <div v-for="q in queries" :key="q.id" class="group flex shrink-0 items-center border-r border-line pr-1" :class="q.id === activeQuery ? 'bg-bg shadow-[inset_0_2px_0_var(--accent)]' : 'text-muted hover:bg-hover'" @auxclick="$event.button === 1 && closeQuery(q.id)">
+      <div class="flex h-9 shrink-0 items-center px-2">
+        <div role="tablist" :aria-label="t('query.tabs')" class="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]">
+          <div v-for="q in queries" :key="q.id" class="work-tab group" :data-current="q.id === activeQuery" @auxclick="$event.button === 1 && closeQuery(q.id)">
             <button type="button" role="tab" :aria-selected="q.id === activeQuery" class="h-full max-w-44 truncate pl-3 pr-1 focus-visible:-outline-offset-2" @click="activeQuery = q.id">{{ q.title }}</button>
             <button type="button" class="icon-btn size-[18px]!" :aria-label="t('tabs.closeNamed', { name: q.title })" @click="closeQuery(q.id)"><X :size="11" aria-hidden="true" /></button>
           </div>
         </div>
-        <IconButton class="ml-0.5 self-center" :icon="Plus" :size="14" :label="t('query.new')" @click="add()" />
+        <IconButton class="ml-1" :icon="Plus" :size="14" :label="t('query.new')" @click="add()" />
       </div>
       <div class="relative min-h-0 flex-1">
         <QueryTab v-for="q in queries" v-show="q.id === activeQuery" :key="q.id" :ref="(el) => setRef(q.id, el)" class="absolute inset-0" :connection="connection" :tables="tables" :initial="q.initial" :title="q.title" :auto-run="q.autoRun" :shown="q === current" @change="q.sql = $event" @save="saveQuery(q, $event)" @executed="historyStamp++" />

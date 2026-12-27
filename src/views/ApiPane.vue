@@ -203,7 +203,7 @@ const sideOpen = ref(true);
 watch(narrow, (on) => (sideOpen.value = !on));
 const beside = ref(localStorage.getItem("api.beside") === "1");
 watch(beside, (on) => localStorage.setItem("api.beside", on ? "1" : "0"));
-const roomBeside = computed(() => width.value - (sideOpen.value && !narrow.value ? sideWidth.value : 0) >= 620);
+const roomBeside = computed(() => width.value - (sideOpen.value && !narrow.value ? sideWidth.value + 8 : 0) >= 620);
 let observer: ResizeObserver | undefined;
 watch(box, (el) => {
   observer?.disconnect();
@@ -279,27 +279,27 @@ onBeforeUnmount(() => {
       <IconButton :icon="Cookie" :size="14" :label="t('api.pane.cookies.title')" @click="dialog = { type: 'cookies' }" />
     </Teleport>
     <div v-if="narrow && sideOpen" class="absolute inset-0 z-20 bg-scrim" @click="sideOpen = false" />
-    <aside v-show="sideOpen" class="flex max-w-[85%] shrink-0 flex-col border-r border-line bg-panel" :class="narrow ? 'absolute inset-y-0 left-0 z-20 shadow-pop' : 'relative'" :style="{ width: `${sideWidth}px` }" :aria-label="t('api.pane.tree.label')" @keydown.esc="narrow && (sideOpen = false)">
-      <div role="tablist" class="flex h-[34px] shrink-0 items-center gap-0.5 border-b border-line px-1.5">
-        <button v-for="s in (['requests', 'history'] as const)" :key="s" type="button" role="tab" :aria-selected="side === s" class="h-6 min-w-0 truncate rounded-sm px-2 text-xs text-muted hover:bg-hover aria-selected:bg-accent-soft aria-selected:font-semibold aria-selected:text-text" @click="side = s">{{ t(`api.pane.side.${s}`) }}</button>
+    <aside v-show="sideOpen" class="flex max-w-[85%] shrink-0 flex-col" :class="narrow ? 'absolute inset-y-0 left-0 z-20 border-r border-line bg-raised shadow-pop' : 'side-card relative'" :style="{ width: `${sideWidth}px` }" :aria-label="t('api.pane.tree.label')" @keydown.esc="narrow && (sideOpen = false)">
+      <div role="tablist" class="flex h-9 shrink-0 items-center gap-0.5 px-1.5 pt-1">
+        <button v-for="s in (['requests', 'history'] as const)" :key="s" type="button" role="tab" :aria-selected="side === s" class="seg min-w-0 shrink!" @click="side = s"><span class="truncate">{{ t(`api.pane.side.${s}`) }}</span></button>
       </div>
       <div class="min-h-0 flex-1">
         <TreePanel v-show="side === 'requests'" :collection-id="id" :current="current?.state.requestId ?? null" @open="openRequest" @create="create" @example="openExample" @removed="onRemoved" />
         <HistoryPanel v-if="side === 'history'" :collection-id="id" :stamp="historyStamp" @open="openHistory" />
       </div>
-      <div class="absolute inset-y-0 -right-[3px] z-10 w-[6px] cursor-col-resize hover:bg-accent/40" @pointerdown.prevent="resize" />
+      <div class="absolute inset-y-0 -right-[5px] z-10 w-[8px] cursor-col-resize rounded-full hover:bg-accent/40" @pointerdown.prevent="resize" />
     </aside>
     <div class="flex min-w-0 flex-1 flex-col">
-      <div class="flex h-[30px] shrink-0 items-stretch border-b border-line bg-panel">
-        <IconButton class="mx-0.5 self-center" :icon="PanelLeft" :size="14" :label="t('api.pane.layout.side')" :aria-expanded="sideOpen" @click="sideOpen = !sideOpen" />
-        <div ref="strip" role="tablist" :aria-label="t('api.pane.request.tabs')" class="flex min-w-0 overflow-x-auto [scrollbar-width:none]" @keydown="onStripKey">
-          <div v-for="x in requests" :key="x.key" class="group flex shrink-0 items-center border-r border-line pr-1" :class="x.key === activeKey ? 'bg-bg shadow-[inset_0_2px_0_var(--accent)]' : 'text-muted hover:bg-hover'" @auxclick="$event.button === 1 && close(x)" @mousedown.middle.prevent>
+      <div class="flex h-9 shrink-0 items-center px-2">
+        <IconButton class="mr-1" :icon="PanelLeft" :size="14" :label="t('api.pane.layout.side')" :aria-expanded="sideOpen" @click="sideOpen = !sideOpen" />
+        <div ref="strip" role="tablist" :aria-label="t('api.pane.request.tabs')" class="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]" @keydown="onStripKey">
+          <div v-for="x in requests" :key="x.key" class="work-tab group" :data-current="x.key === activeKey" @auxclick="$event.button === 1 && close(x)" @mousedown.middle.prevent>
             <button type="button" role="tab" :aria-selected="x.key === activeKey" :tabindex="x.key === activeKey ? 0 : -1" class="flex h-full items-center gap-1.5 pl-3 pr-1 focus-visible:-outline-offset-2" :title="`${x.state.request.method} ${x.state.request.url}`" @click="select(x)"><span class="font-mono text-2xs font-semibold" :class="methodClass(x.state.request.method, x.state.request.kind)">{{ methodLabel(x.state.request.method, x.state.request.kind) }}</span><span class="max-w-44 truncate">{{ nameOf(x) }}</span><span v-if="x.dirty.value" class="size-1.5 shrink-0 rounded-full bg-accent" role="img" :aria-label="t('api.pane.request.unsaved')" :title="t('api.pane.request.unsaved')" /></button>
             <button type="button" tabindex="-1" class="icon-btn size-[18px]!" :aria-label="t('tabs.closeNamed', { name: nameOf(x) })" @click="close(x)"><X :size="11" aria-hidden="true" /></button>
           </div>
         </div>
-        <IconButton class="ml-0.5 self-center" :icon="Plus" :size="14" :label="t('api.pane.tree.newRequest')" @click="create()" />
-        <IconButton v-if="roomBeside && requests.length" class="ml-auto mr-1 self-center" :icon="beside ? Rows2 : Columns2" :size="14" :label="t(beside ? 'api.pane.layout.below' : 'api.pane.layout.beside')" @click="beside = !beside" />
+        <IconButton class="ml-1" :icon="Plus" :size="14" :label="t('api.pane.tree.newRequest')" @click="create()" />
+        <IconButton v-if="roomBeside && requests.length" class="ml-auto" :icon="beside ? Rows2 : Columns2" :size="14" :label="t(beside ? 'api.pane.layout.below' : 'api.pane.layout.beside')" @click="beside = !beside" />
       </div>
       <div class="relative min-h-0 flex-1">
         <template v-for="x in requests" :key="x.key"><RequestView v-if="visited.has(x.key)" v-show="x.key === activeKey" :ref="(el) => setView(x.key, el)" class="absolute inset-0" :tab="x" :beside="beside && roomBeside" :shown="visible && x.key === activeKey" @save="save(x)" @conflict="dialog = { type: 'conflict', tab: x }" @sent="historyStamp++" /></template>

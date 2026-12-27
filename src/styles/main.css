@@ -367,6 +367,60 @@
     border-color: var(--text);
     color: var(--bg);
   }
+  /* The parts of a panel or of a page. Neutral, since choosing one is not an action. */
+  .seg {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background-color 0.15s;
+  }
+  .seg:hover {
+    color: var(--text);
+  }
+  .seg:is([aria-selected="true"], [aria-pressed="true"]) {
+    background: var(--hover);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .seg:focus-visible {
+    outline-offset: -2px;
+  }
+  /* What is open inside a pane: queries and requests. */
+  .work-tab {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 28px;
+    padding-right: 4px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--muted);
+  }
+  .work-tab:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+  .work-tab[data-current="true"] {
+    background: var(--raised);
+    border-color: var(--line);
+    color: var(--text);
+    font-weight: 500;
+  }
+  /* A panel at the side of the work, as a card on the sheet. */
+  .side-card {
+    margin: 2px 0 8px 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--raised);
+    --sheet: var(--raised);
+  }
   /* Production stripe: a pattern besides the colour, so as not to depend on it alone. */
   .prod-strip {
     display: block;

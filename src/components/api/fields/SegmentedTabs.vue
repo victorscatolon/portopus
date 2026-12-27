@@ -14,8 +14,8 @@ function onKey(e: KeyboardEvent) {
 </script>
 <template>
   <div role="tablist" :aria-label="label" class="flex min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none]" @keydown="onKey">
-    <button v-for="i in items" :key="i.id" type="button" role="tab" :aria-selected="i.id === model" :aria-controls="panel" :tabindex="i.id === model ? 0 : -1" class="flex h-6 shrink-0 items-center gap-1 rounded-sm px-2 text-xs text-muted hover:bg-hover focus-visible:-outline-offset-2 aria-selected:bg-accent-soft aria-selected:font-semibold aria-selected:text-text" @click="model = i.id">
-      {{ i.label }}<span v-if="i.mark" class="font-normal tabular-nums text-muted">{{ i.mark }}</span><span v-else-if="i.dot" class="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+    <button v-for="i in items" :key="i.id" type="button" role="tab" :aria-selected="i.id === model" :aria-controls="panel" :tabindex="i.id === model ? 0 : -1" class="seg" @click="model = i.id">
+      {{ i.label }}<span v-if="i.mark" class="font-normal tabular-nums text-muted">{{ i.mark }}</span><span v-else-if="i.dot" class="size-1.5 rounded-full bg-faint" aria-hidden="true" />
     </button>
   </div>
 </template>

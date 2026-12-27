@@ -135,8 +135,8 @@ const dirty = computed(() => drafts.size > 0);
 defineExpose({ canClose: async () => !dirty.value || (await mayDiscard()) });
 </script>
 <template>
-  <div class="@container flex h-full min-h-0">
-    <nav class="flex w-48 shrink-0 flex-col border-r border-line bg-panel" :aria-label="t('api.shell.environment.list')">
+  <div class="@container h-full min-h-0"><div class="flex h-full min-h-0 flex-col @xl:flex-row">
+    <nav class="side-card mr-2 mt-2! flex max-h-[40%] shrink-0 flex-col @xl:mr-0 @xl:max-h-none @xl:w-48" :aria-label="t('api.shell.environment.list')">
       <div class="flex h-9 shrink-0 items-center pl-3 pr-1.5">
         <h2 class="flex-1 text-xs font-semibold text-muted">{{ t("api.shell.environment.list") }}</h2>
         <IconButton :icon="FileInput" :size="14" :label="t('api.shell.import.environments')" @click="bring" />
@@ -160,8 +160,8 @@ defineExpose({ canClose: async () => !dirty.value || (await mayDiscard()) });
         </button>
       </div>
     </nav>
-    <form v-if="current" class="flex min-w-0 flex-1 flex-col" @submit.prevent="store">
-      <div v-if="current.value.environment === 'production'" class="prod-strip" />
+    <form v-if="current" class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="store">
+      <div v-if="current.value.environment === 'production'" class="prod-strip mx-4 mt-2 rounded-full" />
       <div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">
         <div v-if="current.value.global" class="mb-3">
           <h2 class="font-semibold">{{ t("api.shell.environment.globals") }}</h2>
@@ -188,7 +188,7 @@ defineExpose({ canClose: async () => !dirty.value || (await mayDiscard()) });
         </div>
         <ApiError v-if="error" class="mt-3" :error="error" />
       </div>
-      <footer class="flex h-11 shrink-0 items-center gap-1 border-t border-line px-3">
+      <footer class="flex h-11 shrink-0 items-center gap-1 px-4">
         <template v-if="saved && chosen !== NEW">
           <IconButton v-if="!saved.global" :icon="Copy" :size="14" :label="t('common.duplicate')" @click="duplicate(saved)" />
           <UiMenu :items="exportItems(saved)"><IconButton :icon="Download" :size="14" :label="t('api.shell.menu.export')" /></UiMenu>
@@ -200,7 +200,7 @@ defineExpose({ canClose: async () => !dirty.value || (await mayDiscard()) });
       </footer>
     </form>
     <UiEmpty v-else :icon="Globe" :title="t('api.shell.environment.empty')" />
-  </div>
+  </div></div>
 </template>
 <style scoped>
 .env-row {
@@ -210,7 +210,7 @@ defineExpose({ canClose: async () => !dirty.value || (await mayDiscard()) });
   width: 100%;
   height: 28px;
   padding: 0 6px;
-  border-radius: 3px;
+  border-radius: 8px;
   text-align: left;
 }
 .env-row:hover {

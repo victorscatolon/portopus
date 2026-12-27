@@ -68,7 +68,7 @@ function press() {
 defineExpose({ focus: () => field.value?.focus() });
 </script>
 <template>
-  <div class="flex shrink-0 items-center gap-1.5 px-2 py-1.5">
+  <div class="flex shrink-0 items-center gap-1.5 px-2 pb-1 pt-1">
     <MethodPicker v-if="request.kind === 'http'" v-model="request.method" />
     <span v-else class="shrink-0 px-1 font-mono text-xs font-semibold text-[var(--syn-type)]">{{ request.kind === "grpc" ? "gRPC" : "WS" }}</span>
     <VarInput ref="field" class="flex-1" :model-value="text" :variables="variables" :label="t('api.pane.request.address')" :placeholder="t(`api.pane.request.placeholder.${request.kind}`)" @update:model-value="onType" @enter="!busy && emit('send')" @paste="onPaste" />

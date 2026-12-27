@@ -86,7 +86,7 @@ const target = (e: Event) => (e.target as HTMLInputElement).value;
       <p class="mt-1 text-xs text-faint">{{ t("api.shell.variables.bulkHint") }}</p>
     </template>
     <div v-else role="table" :aria-label="label" class="rounded-md border border-line" :class="local ? 'with-local' : ''">
-      <div role="row" class="vars-row bg-panel text-xs text-muted">
+      <div role="row" class="vars-row text-xs text-muted">
         <span role="columnheader"><span class="sr-only">{{ t("api.shell.variables.enabled") }}</span></span>
         <span role="columnheader">{{ t("common.name") }}</span>
         <span role="columnheader">{{ t(local ? "api.shell.variables.shared" : "api.shell.variables.value") }}</span>
@@ -119,7 +119,7 @@ const target = (e: Event) => (e.target as HTMLInputElement).value;
         </span>
       </div>
       <!-- A secret has more controls than a cell can hold. -->
-      <div v-if="opened === i && (v.secret || isStored(v.value))" role="row" class="border-t border-line bg-panel">
+      <div v-if="opened === i && (v.secret || isStored(v.value))" role="row" class="border-t border-line">
         <div role="cell" class="grid grid-cols-1 gap-3 py-2.5 pl-9 pr-3 @lg:grid-cols-2">
           <UiField v-slot="{ id }" :label="t(local ? 'api.shell.variables.shared' : 'api.shell.variables.value')"><SecretField :id="id" :model-value="v.value" @update:model-value="update(i, { value: $event })" /></UiField>
           <UiField v-if="local && v.key.trim()" v-slot="{ id }" :label="t('api.shell.variables.local')"><SecretField :id="id" :model-value="local[v.key] ?? newApiValue()" :placeholder="t('api.shell.variables.sameAsShared')" @update:model-value="setLocal(v.key, filled($event) ? $event : null)" /></UiField>

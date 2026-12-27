@@ -64,7 +64,7 @@ onMounted(() => props.active && input.value?.focus());
 onBeforeUnmount(() => offs.forEach((off) => off()));
 </script>
 <template>
-  <ViewPage :title="t('nav.apis')" flush>
+  <ViewPage heading under :title="t('nav.apis')" flush>
     <template #start>
       <SegmentedTabs :model-value="part" :items="parts" :label="t('api.shell.page.tabs')" @update:model-value="show" />
       <UiSearch v-if="part === 'collections' && api.collections.length" ref="input" v-model="search" :label="t('api.shell.page.search')" />
@@ -74,7 +74,7 @@ onBeforeUnmount(() => offs.forEach((off) => off()));
       <button type="button" class="btn" @click="importApis()"><FileInput :size="14" aria-hidden="true" />{{ t("import.action") }}</button>
       <button type="button" class="btn btn-primary" @click="newCollection()"><Plus :size="14" aria-hidden="true" />{{ t("api.shell.collection.new") }}</button>
     </template>
-    <EnvironmentsEditor v-if="part === 'environments'" ref="editor" class="min-h-0 flex-1" :collection-id="null" />
+    <EnvironmentsEditor v-if="part === 'environments'" ref="editor" class="min-h-0 flex-1 px-4 pb-2 @max-2xl:px-2" :collection-id="null" />
     <div v-else :data-drop-panel="id" class="min-h-0 flex-1 overflow-y-auto" :class="drag.overPanel === id && 'bg-accent-soft'">
       <UiEmpty v-if="api.loaded && !api.collections.length" fill :icon="Braces" :title="t('api.shell.page.empty')" :body="`${t('api.shell.page.emptyBody')} ${t('api.shell.page.dropHint')}`">
         <button type="button" class="btn btn-primary" @click="newCollection()"><Plus :size="14" aria-hidden="true" />{{ t("api.shell.collection.new") }}</button>
@@ -82,32 +82,32 @@ onBeforeUnmount(() => offs.forEach((off) => off()));
         <button v-if="!isAndroid" type="button" class="btn" @click="openLinkedFolder()"><FolderGit2 :size="14" aria-hidden="true" />{{ t("api.shell.link.open") }}</button>
       </UiEmpty>
       <UiEmpty v-else-if="api.loaded && !found.length" small :title="t('api.shell.page.noMatch')" />
-      <section v-for="s in sections" v-else :key="s.id" class="px-4 pb-2 pt-3">
-        <h2 v-if="s.label" class="mb-1 truncate text-xs font-semibold text-muted">{{ s.label }}</h2>
-        <ul>
-          <li v-for="c in s.items" :key="c.id" class="border-b border-line last:border-0">
-            <UiContextMenu :items="collectionMenu(c)">
-              <div class="group flex min-h-11 items-center gap-2 rounded-sm px-2 hover:bg-hover">
-                <Braces :size="15" class="shrink-0" :style="{ color: tagColor(c.color) ?? 'var(--faint)' }" aria-hidden="true" />
-                <button type="button" class="min-w-0 flex-1 py-1 text-left focus-visible:-outline-offset-2" @click="openApi(c.id)">
+      <section v-for="s in sections" v-else :key="s.id" class="px-6 pb-4 pt-3 @max-2xl:px-4">
+        <h2 v-if="s.label" class="mb-2.5 truncate font-display text-lg">{{ s.label }}</h2>
+        <ul class="list-card">
+          <UiContextMenu v-for="c in s.items" :key="c.id" :items="collectionMenu(c)">
+            <li>
+              <button type="button" class="list-open" @click="openApi(c.id)">
+                <span class="list-icon" :style="{ color: tagColor(c.color) ?? undefined }"><Braces :size="17" :stroke-width="1.75" aria-hidden="true" /></span>
+                <span class="min-w-0">
                   <span class="flex min-w-0 items-center gap-1.5">
-                    <span class="truncate font-medium">{{ c.name }}</span>
+                    <span class="truncate text-base font-semibold">{{ c.name }}</span>
                     <Star v-if="c.favorite" :size="12" class="shrink-0 fill-current text-faint" role="img" :aria-label="t('deck.favorites')" />
                     <TriangleAlert v-if="c.link?.error" :size="13" class="shrink-0 text-danger" role="img" :aria-label="t('api.shell.link.missing')" />
                     <FolderGit2 v-else-if="c.link" :size="13" class="shrink-0 text-faint" role="img" :aria-label="t('api.shell.link.linked')" />
                     <EnvBadge :env="api.envOf(c.id)" />
                   </span>
                   <span v-if="detail(c)" class="block truncate text-xs text-muted" :class="c.link && 'font-mono'">{{ detail(c) }}</span>
-                </button>
+                </span>
+              </button>
                 <span v-if="api.hostOf(c.id)" class="hidden max-w-40 truncate text-xs text-muted @2xl:block">{{ t("api.shell.page.through", { name: api.hostOf(c.id)!.name }) }}</span>
                 <UiMenu :items="environmentMenu(c.id)" align="end">
                   <button type="button" class="btn btn-quiet hidden max-w-44 px-2! @lg:flex" :disabled="!!c.link?.error" :aria-label="t('api.shell.page.environmentOf', { name: c.name })"><span class="truncate" :class="!api.activeEnvironment(c.id) && 'text-muted'">{{ api.activeEnvironment(c.id)?.name ?? t("api.shell.environment.none") }}</span><ChevronDown :size="13" class="shrink-0 text-faint" aria-hidden="true" /></button>
                 </UiMenu>
                 <IconButton :icon="ListChecks" :label="t('api.shell.page.runNamed', { name: c.name })" :disabled="!!c.link?.error" @click="openRunner(c.id)" />
                 <UiMenu :items="collectionMenu(c)" align="end"><IconButton :icon="Ellipsis" :label="t('api.shell.page.moreFor', { name: c.name })" /></UiMenu>
-              </div>
-            </UiContextMenu>
-          </li>
+            </li>
+          </UiContextMenu>
         </ul>
       </section>
     </div>

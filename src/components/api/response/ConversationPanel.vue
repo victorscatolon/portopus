@@ -59,7 +59,7 @@ const finish = () => props.tab.talk.finish().catch(failApi);
     <UiEmpty v-if="s.phase === 'idle'" small :title="t(grpc ? 'api.pane.grpc.idle' : 'api.pane.message.idle')" :body="t(grpc ? 'api.pane.grpc.idleBody' : 'api.pane.message.idleBody', { send: displayCombo('Mod+Enter') })" />
     <ApiError v-else-if="s.error" class="m-3" :error="s.error" @retry="emit('send')" @choose="emit('choose')" />
     <template v-else>
-      <div class="flex h-[32px] shrink-0 items-center gap-2 border-b border-line px-2">
+      <div class="flex h-9 shrink-0 items-center gap-2 px-2">
         <SegmentedTabs v-model="view" :items="views" :label="t('api.pane.view.label')" :panel="panelId" />
         <span class="flex-1" />
         <UiSpinner v-if="s.phase === 'opening'" :size="12" class="text-muted" />

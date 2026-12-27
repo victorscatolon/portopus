@@ -12,6 +12,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The deck has new cards: the logo of a host lights up while it is connected, and files, databases and screens are icons beside the terminal.
 - The terminal, its panel and input, the file panels and the transfers follow the same look. A paused transfer no longer has the colour of a
   running one, and the file panel in use has its path outlined.
+- Databases and APIs follow it too: the structure and the requests are a card beside the work, queries and requests are round tabs, and the
+  collections are listed like the terminals. Tabs that only choose a part of a page are neutral, so coral is left for actions. In a narrow
+  window the list of environments goes above the form, which was cut.
 
 ## [0.6.1] - 2026-12-26
 

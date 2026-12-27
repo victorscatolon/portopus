@@ -59,6 +59,10 @@ and of its empty state. Names of hosts and other data are never in Fredoka. All 
 - Heights: 28 px on controls, 24 to 28 px on list rows, 44 px on the tab bar, 34 px on tool bars, 28 px on the status bar.
 - The transfers are a second sheet, under the first. The panel of the terminal, its input and its messages (`.strip`) lie on the sheet with a
   margin of 8 px, and rows inside a panel have no dividers.
+- A panel beside the work (structure, requests, environments, options of a run) is a `.side-card`, and what is inside it reads its background
+  from `--sheet`. In a narrow pane it is a drawer. A pane listed in `OPEN` of `PaneFrame.vue` has no divider under its header.
+- Two kinds of tab inside a pane: `.work-tab` for what is open (queries, requests) and `.seg` for the parts of something (`SegmentedTabs.vue`).
+  Both are neutral. A dot in coral means unsaved; a neutral one, that the part has content.
 - Folders and paused progress are neutral: coral would say that there is something to do.
 - Separation by line and tone. The shadow (`--shadow`) only exists in menus and dialogs. No cards inside cards, no glass
   effects or decorative gradients, and no emojis as icons. The icons are Lucide; the only exception are
@@ -69,7 +73,7 @@ and of its empty state. Names of hosts and other data are never in Fredoka. All 
 - Every page uses `ViewPage.vue`: a tool bar with the search or one sentence on the left and the actions on the right, the main
   one last. Lists use the whole width; forms and settings (`layout="text"`) stay in a 760 px column in the middle.
 - Parts of a page use `ViewSection.vue`, with their own actions in the title.
-- `heading` shows the title in the page, over the tool bar, without a divider. The deck and Terminal use it; the other pages will follow. With
+- `heading` shows the title in the page, over the tool bar, without a divider. The deck, Terminal and APIs use it; the other pages will follow. With
   `under`, and in `HEADED` of `PaneFrame.vue`, the pane header above does not repeat the title.
 - Rows that open something go in one `.list-card`, each with its icon in a `.list-icon`.
 - The logo of a host carries its port (`HostMark.vue`): lit in `live` while connected, turning while it connects, absent when it is off.

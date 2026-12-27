@@ -61,7 +61,9 @@ const shown = computed(() => vault.ready || !["noteGraph", "noteFile", "apis", "
 const others = computed(() => (compact.value ? leaves(tabs.tabs.find((x) => leaves(x.root).some((l) => l.id === props.leaf.id))?.root ?? tabs.active.root) : []));
 const at = computed(() => others.value.findIndex((l) => l.id === props.leaf.id));
 /** These say their title in the page. */
-const HEADED = new Set<PaneKind>(["terminals"]);
+const HEADED = new Set<PaneKind>(["terminals", "apis"]);
+/** The work begins right under the header, without a divider. */
+const OPEN = new Set<PaneKind>(["database", "api", "apiRun"]);
 const headed = computed(() => HEADED.has(props.leaf.pane.kind));
 const isDeck = computed(() => props.leaf.pane.kind === "deck");
 </script>
@@ -72,7 +74,7 @@ const isDeck = computed(() => props.leaf.pane.kind === "deck");
     @pointerdown.capture="tabs.focusLeaf(leaf.id)"
     @focusin="visible && !active && tabs.focusLeaf(leaf.id)"
   >
-    <header v-if="!isDeck" class="flex h-9 touch:h-10 shrink-0 items-center gap-2 pl-4 pr-1.5" :class="[!active && !alone && 'text-muted', !headed && info.env !== 'production' && 'border-b border-line']">
+    <header v-if="!isDeck" class="flex h-9 touch:h-10 shrink-0 items-center gap-2 pl-4 pr-1.5" :class="[!active && !alone && 'text-muted', !headed && !OPEN.has(leaf.pane.kind) && info.env !== 'production' && 'border-b border-line']">
       <StateDot v-if="info.hostId" :state="connections.stateOf(info.hostId)" />
       <span v-if="!compact && !headed" class="shrink-0 font-semibold">{{ info.title }}</span>
       <span class="min-w-0 truncate font-mono text-xs text-muted">{{ info.subtitle }}</span>
@@ -85,7 +87,7 @@ const isDeck = computed(() => props.leaf.pane.kind === "deck");
       <IconButton :icon="X" :size="14" :label="$t('tabs.closePane')" :combo="displayCombo(keymap.combos.closePane)" @click="tabs.closeLeaf(leaf.id)" />
     </header>
     <div v-if="info.env === 'production'" class="prod-strip" role="note" :aria-label="$t('env.productionNote')" />
-    <div class="relative min-h-0 flex-1">
+    <div class="relative min-h-0 flex-1" :class="OPEN.has(leaf.pane.kind) && info.env === 'production' && 'pt-1.5'">
       <component :is="VIEWS[leaf.pane.kind]" v-if="shown" :leaf-id="leaf.id" :pane="leaf.pane" :visible="visible" :active="active && visible" />
     </div>
   </section>

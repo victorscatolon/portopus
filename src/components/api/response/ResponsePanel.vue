@@ -133,7 +133,7 @@ defineExpose({ find });
 <template>
   <section class="flex h-full min-h-0 flex-col" :aria-label="t('api.pane.response.title')">
     <template v-if="s.running && !s.stream">
-      <div class="flex h-[30px] shrink-0 items-center border-b border-line px-3 text-xs text-muted">{{ t("api.pane.response.title") }}</div>
+      <div class="flex h-9 shrink-0 items-center px-3 text-xs text-muted">{{ t("api.pane.response.title") }}</div>
       <div class="max-w-[360px] px-5 py-6" role="status" aria-live="polite">
         <p class="flex items-center gap-2"><UiSpinner />{{ t(s.cancelling ? "api.pane.phase.cancelling" : `api.pane.phase.${s.phase}`, { host: host ?? "" }) }}<span class="ml-auto tabular-nums text-muted" aria-hidden="true">{{ elapsed }}</span></p>
         <template v-if="s.phase === 'download'"><UiProgress class="mt-3" :done="s.received" :total="s.total" :label="t('api.pane.phase.download')" /><p class="mt-1.5 text-xs tabular-nums text-muted">{{ formatBytes(s.received) }}{{ s.total ? ` / ${formatBytes(s.total)}` : "" }}</p></template>
@@ -142,10 +142,10 @@ defineExpose({ find });
     <ApiError v-else-if="s.error && s.error.code !== 'cancelled'" class="m-3" :error="s.error" @choose="emit('choose')" />
     <UiEmpty v-else-if="s.error && !s.events.length" small :title="t('api.pane.response.cancelled')" :body="t('api.pane.response.cancelledBody')" />
     <template v-else-if="result || response">
-      <div v-if="example" class="flex h-[30px] shrink-0 items-center gap-2 border-b border-line bg-accent-soft pl-3 pr-1 text-xs"><span class="min-w-0 flex-1 truncate">{{ t("api.pane.example.showing", { name: example.name }) }}</span><IconButton class="size-6!" :icon="X" :size="13" :label="t('api.pane.example.close')" @click="closeExample" /></div>
-      <div class="@container shrink-0 border-b border-line">
-        <div class="flex min-h-[32px] flex-wrap items-center gap-x-3 px-2 @[760px]:flex-nowrap">
-          <SegmentedTabs v-model="view" class="h-[32px]" :items="views" :label="t('api.pane.view.label')" :panel="panelId" />
+      <div v-if="example" class="strip text-xs"><span class="min-w-0 flex-1 truncate">{{ t("api.pane.example.showing", { name: example.name }) }}</span><IconButton class="size-6!" :icon="X" :size="13" :label="t('api.pane.example.close')" @click="closeExample" /></div>
+      <div class="@container shrink-0">
+        <div class="flex min-h-9 flex-wrap items-center gap-x-3 px-2 @[760px]:flex-nowrap">
+          <SegmentedTabs v-model="view" class="h-9" :items="views" :label="t('api.pane.view.label')" :panel="panelId" />
           <span class="hidden flex-1 @[760px]:block" />
           <div class="flex h-[28px] min-w-0 items-center gap-1 pl-1">
             <UiSpinner v-if="s.running" :size="12" class="text-muted" />
@@ -155,9 +155,9 @@ defineExpose({ find });
           </div>
         </div>
       </div>
-      <div v-if="result?.scriptsBlocked" role="note" class="flex shrink-0 items-center gap-2 border-b border-line px-3 py-1 text-xs"><ShieldAlert :size="13" class="shrink-0 text-muted" aria-hidden="true" /><span class="min-w-0 flex-1">{{ t("api.pane.scripts.blocked") }}</span><button type="button" class="btn h-[22px]! px-2! text-xs" @click="review">{{ t("api.pane.scripts.review") }}</button></div>
-      <p v-if="result?.unresolved.length" role="note" class="shrink-0 border-b border-line px-3 py-1 text-xs text-danger">{{ t("api.pane.response.unresolved", { names: result.unresolved.join(", ") }, result.unresolved.length) }}</p>
-      <p v-if="result?.skipped" role="note" class="shrink-0 border-b border-line px-3 py-1 text-xs text-muted">{{ t("api.pane.response.skipped") }}</p>
+      <div v-if="result?.scriptsBlocked" role="note" class="strip mb-1 mt-0! text-xs"><ShieldAlert :size="13" class="shrink-0 text-muted" aria-hidden="true" /><span class="min-w-0 flex-1">{{ t("api.pane.scripts.blocked") }}</span><button type="button" class="btn h-[22px]! px-2! text-xs" @click="review">{{ t("api.pane.scripts.review") }}</button></div>
+      <p v-if="result?.unresolved.length" role="note" class="strip mb-1 mt-0! text-xs text-danger">{{ t("api.pane.response.unresolved", { names: result.unresolved.join(", ") }, result.unresolved.length) }}</p>
+      <p v-if="result?.skipped" role="note" class="strip mb-1 mt-0! text-xs text-muted">{{ t("api.pane.response.skipped") }}</p>
       <div :id="panelId" role="tabpanel" class="min-h-0 flex-1" :class="!['body', 'events'].includes(view) && 'overflow-y-auto'">
         <FailureView v-if="view === 'failure' && result?.failure" :failure="result.failure" :host="host" :trusting="trusting" @retry="emit('send')" @trust="trust" @choose="emit('choose')" />
         <MessageList v-else-if="view === 'events'" :items="events" :dropped="s.dropped" :label="t('api.pane.view.events')" />

@@ -64,8 +64,8 @@ defineExpose({ chooseFile });
       <IconButton v-if="formattable" :icon="WandSparkles" :size="14" :label="t('api.pane.body.format')" @click="format" />
     </div>
     <UiEmpty v-if="body.mode === 'none'" small :title="t('api.pane.body.none')" :body="t('api.pane.body.noneBody')" />
-    <div v-else-if="body.mode === 'raw'" class="min-h-0 flex-1 border-t border-line"><LazyCodeEditor v-model="body.raw" :language="body.language" :variables="variables" :label="t('api.pane.body.label')" @send="emit('send')" @save="emit('save')" /></div>
-    <div v-else-if="body.mode === 'graphql'" class="flex min-h-0 flex-1 border-t border-line">
+    <div v-else-if="body.mode === 'raw'" class="min-h-0 flex-1"><LazyCodeEditor v-model="body.raw" :language="body.language" :variables="variables" :label="t('api.pane.body.label')" @send="emit('send')" @save="emit('save')" /></div>
+    <div v-else-if="body.mode === 'graphql'" class="flex min-h-0 flex-1">
       <div class="flex min-w-0 flex-[3] flex-col"><h3 class="px-3 py-1 text-xs font-semibold text-muted">{{ t("api.pane.body.query") }}</h3><div class="min-h-0 flex-1"><LazyCodeEditor v-model="body.graphqlQuery" language="graphql" :variables="variables" :label="t('api.pane.body.query')" @send="emit('send')" @save="emit('save')" /></div></div>
       <div class="flex min-w-0 flex-[2] flex-col border-l border-line"><h3 class="px-3 py-1 text-xs font-semibold text-muted">{{ t("api.pane.body.variables") }}</h3><div class="min-h-0 flex-1"><LazyCodeEditor v-model="body.graphqlVariables" language="json" :variables="variables" :label="t('api.pane.body.variables')" @send="emit('send')" @save="emit('save')" /></div></div>
     </div>
@@ -83,7 +83,7 @@ defineExpose({ chooseFile });
         </template>
       </KeyValueTable>
     </div>
-    <div v-else class="flex items-center gap-2 border-t border-line p-3">
+    <div v-else class="flex items-center gap-2 p-3">
       <button type="button" class="btn" @click="chooseFile"><FileText :size="13" aria-hidden="true" />{{ t("api.pane.body.chooseFile") }}</button>
       <span class="selectable min-w-0 truncate font-mono text-xs" :class="!body.filePath && 'text-muted'" :title="body.filePath ?? ''">{{ body.filePath ?? t("api.pane.body.noFile") }}</span>
       <IconButton v-if="body.filePath" :icon="X" :size="13" :label="t('api.pane.body.clearFiles')" @click="body.filePath = null" />
