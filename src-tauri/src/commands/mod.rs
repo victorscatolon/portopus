@@ -169,6 +169,7 @@ fn commands() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         credentials::credential_totp_copy,
         credentials::credential_totp_check,
         credentials::password_generate,
+        credentials::password_copy,
         entities::preferences_get,
         entities::preferences_set,
         entities::keymap_get,

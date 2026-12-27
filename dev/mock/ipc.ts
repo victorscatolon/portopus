@@ -289,6 +289,7 @@ export function install() {
     credential_totp: (a) => totp(a.secretId),
     credential_totp_copy: (a) => void totp(a.secretId),
     credential_totp_check: (a) => !/^(otpauth:\/\/totp[/?].*secret=[a-z2-7]+|[a-z2-7\s-]{8,}=*$)/i.test(a.value) && fail("invalidInput", "not a valid one-time code key"),
+    password_copy: (a) => void (clipboard = a.value),
     password_generate: (a) => {
       const all = [a.options.lowercase && "abcdefghijklmnopqrstuvwxyz", a.options.uppercase && "ABCDEFGHIJKLMNOPQRSTUVWXYZ", a.options.digits && "0123456789", a.options.symbols && "!#$%&*+-.:;=?@^_~|"].filter(Boolean).join("");
       const chars = a.options.avoidAmbiguous ? all.replace(/[Il1|O0o]/g, "") : all;

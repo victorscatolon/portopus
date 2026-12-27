@@ -50,18 +50,19 @@ const VIEWS: Record<PaneKind, Component> = {
   service: defineAsyncComponent(() => import("@/views/observe/ServicePane.vue")),
   credentials: defineAsyncComponent(() => import("@/views/CredentialsView.vue")),
   identities: defineAsyncComponent(() => import("@/views/IdentitiesView.vue")),
+  tools: defineAsyncComponent(() => import("@/views/ToolsView.vue")),
   agents: defineAsyncComponent(() => import("@/views/AgentsView.vue")),
   sync: defineAsyncComponent(() => import("@/views/SyncView.vue")),
   settings: defineAsyncComponent(() => import("@/views/SettingsView.vue")),
 };
 const vault = useVault();
-/** These show content of the vault; `NotePane` takes care of the texts. */
-const shown = computed(() => vault.ready || !["noteGraph", "noteFile", "apis", "api", "apiRun", "containers", "agents", "dashboard", "board", "card", "explore", "service", "git", "pull", "issue"].includes(props.leaf.pane.kind));
+/** These show content of the vault, or what was typed in a tool; `NotePane` takes care of the texts. */
+const shown = computed(() => vault.ready || !["noteGraph", "noteFile", "apis", "api", "apiRun", "containers", "agents", "dashboard", "board", "card", "explore", "service", "git", "pull", "issue", "tools"].includes(props.leaf.pane.kind));
 /** Only one pane fits: the others of the tab are one tap away. */
 const others = computed(() => (compact.value ? leaves(tabs.tabs.find((x) => leaves(x.root).some((l) => l.id === props.leaf.id))?.root ?? tabs.active.root) : []));
 const at = computed(() => others.value.findIndex((l) => l.id === props.leaf.id));
 /** These say their title in the page. */
-const HEADED = new Set<PaneKind>(["terminals", "apis", "containers", "git", "pull", "issue", "boards", "dashboards", "service", "agents", "credentials", "identities", "snippets", "tunnels", "sync", "settings"]);
+const HEADED = new Set<PaneKind>(["terminals", "apis", "containers", "git", "pull", "issue", "boards", "dashboards", "service", "agents", "credentials", "identities", "tools", "snippets", "tunnels", "sync", "settings"]);
 /** The work begins right under the header, without a divider. */
 const OPEN = new Set<PaneKind>(["database", "api", "apiRun", "board", "card", "dashboard", "explore", "note", "noteGraph", "noteFile"]);
 const headed = computed(() => HEADED.has(props.leaf.pane.kind));

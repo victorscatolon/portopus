@@ -1,5 +1,6 @@
 import accounts from "./accounts/index.pt-BR";
 import agents from "./agents/index.pt-BR";
+import tools from "./tools/index.pt-BR";
 import api from "./api/index.pt-BR";
 import remote from "./desktop/forms.pt-BR";
 import desktopPane from "./desktop/pane.pt-BR";
@@ -18,12 +19,13 @@ export default {
     name: "Nome", optional: "opcional", removeItem: "Remover {name}", retry: "Tentar de novo", save: "Salvar",
     selectAll: "Selecionar tudo", tags: "Tags", unfavorite: "Tirar dos favoritos",
   },
-  nav: { git: "Git", label: "Navegação", deck: "Deck", terminals: "Terminal", apis: "APIs", tunnels: "Túneis", containers: "Containers", snippets: "Snippets", dashboards: "Painéis", boards: "Quadros", credentials: "Chaves", identities: "Identidades", agents: "Agentes de IA", sync: "Sincronização", settings: "Preferências" },
+  nav: { git: "Git", label: "Navegação", deck: "Deck", terminals: "Terminal", apis: "APIs", tunnels: "Túneis", containers: "Containers", snippets: "Snippets", dashboards: "Painéis", boards: "Quadros", credentials: "Chaves", identities: "Identidades", tools: "Ferramentas", agents: "Agentes de IA", sync: "Sincronização", settings: "Preferências" },
   accounts,
   notices: { open: "Abrir", system: "Notificações do sistema", systemHint: "Novidades do Git e dos quadros, com o Portopus aberto, desbloqueado e fora de vista.", titles: "Mostrar títulos nas notificações", titlesHint: "Eles podem aparecer na tela bloqueada. Desligado, aparece só o projeto ou a chave." },
   notes,
   api,
   agents,
+  tools,
   boards,
   observe,
   forge,

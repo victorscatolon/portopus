@@ -8,7 +8,7 @@ import { isAndroid } from "./platform";
  */
 export const NAV_GROUPS: (SingletonKind | "notes")[][] = [
   ["deck", "terminals", "tunnels", "containers", "apis", "dashboards", "boards", "git"],
-  ["notes", "snippets", "credentials", "identities"],
+  ["notes", "snippets", "credentials", "identities", "tools"],
 ];
 /** About the app itself and who else uses it, at the bottom of the rail. */
 export const NAV_SYSTEM: SingletonKind[] = ["agents", "sync", "settings"];

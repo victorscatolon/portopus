@@ -30,6 +30,7 @@ import { openExplore } from "@/lib/observe/explore-links";
 import { openWeb } from "@/lib/observe/explore-query";
 import { foundKey, mergeFound, MIN_TEXT, useSourceSearch } from "@/lib/observe/search";
 import { sourceEnv, sourceName } from "@/lib/observe/sources";
+import { openTool, TOOL_IDS, TOOLS } from "@/lib/tools/registry";
 import { openWorkspace, saveWorkspace } from "@/lib/workspaces";
 import { useApi } from "@/stores/api";
 import { useEntities } from "@/stores/entities";
@@ -340,6 +341,7 @@ const entries = computed<Entry[]>(() => onlyNotes.value ? noteEntries.value : [
     if (name) await saveWorkspace(name);
   }),
   ...NAV_PAGES.filter((k) => pageAvailable(k) && k !== "deck" && k !== "apis" && k !== "settings").map((k) => action(k, t("actions.goTo", { name: t(`nav.${k}`) }), () => tabs.openSingleton(k))),
+  ...TOOL_IDS.map((id) => action(`tool-${id}`, t(`tools.name.${id}`), () => openTool(id), undefined, TOOLS[id].icon)),
   ...apiActions.value,
   ...noteActions.value,
   action("settings", t("actions.openSettings"), () => tabs.openSingleton("settings"), "openSettings"),

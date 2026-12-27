@@ -63,6 +63,7 @@ function parsePane(v: unknown): PaneSpec | null {
     case "git":
     case "credentials":
     case "identities":
+    case "tools":
     case "agents":
     case "sync":
     case "settings":

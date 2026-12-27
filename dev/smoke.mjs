@@ -1884,6 +1884,38 @@ const flows = {
     const saved = (await until(p, "entity_save", before + 1)).slice(before).filter((s) => s.kind === "widget");
     assert.ok(saved.some((s) => s.value.title === "Orders today" && s.value.place.h === 3));
   },
+  async "tools: a token, an address and a password"(p) {
+    await rail(p, "Tools");
+    await p.getByRole("group", { name: "Generate password" }).getByRole("button", { name: "Copy" }).click();
+    assert.equal((await until(p, "password_copy"))[0].value.length, 24);
+    const pick = (name) => p.getByRole("navigation", { name: "List of tools" }).getByRole("button", { name }).click();
+    await pick("JWT viewer");
+    const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+    await p.getByLabel("Token", { exact: true }).fill(token);
+    await p.getByText("John Doe").waitFor();
+    await p.getByLabel(/^Secret/).fill("your-256-bit-secret");
+    await p.getByText("The signature matches this secret.").waitFor();
+    await shot(p, "tools-jwt");
+    await pick("URL parser");
+    await p.getByLabel("Address", { exact: true }).fill("https://shop.example.com/orders?status=paid#top");
+    await p.getByRole("group", { name: "status" }).getByText("paid").waitFor();
+    await shot(p, "tools-url");
+    // What was typed stays while the page is open, and goes away with the vault.
+    await pick("JWT viewer");
+    assert.equal(await p.getByLabel("Token", { exact: true }).inputValue(), token);
+    const vault = (state) => p.evaluate((s) => globalThis.__mock.emit("vault:changed", { state: s, keychainAvailable: true, keychainEnabled: false, autoUnlock: false }), state);
+    await vault("locked");
+    await p.getByRole("heading", { name: /unlock/i }).waitFor();
+    await vault("unlocked");
+    assert.equal(await p.getByLabel("Token", { exact: true }).inputValue(), "");
+  },
+  async "tools: found by name in the palette"(p) {
+    await p.keyboard.press("Control+K");
+    await p.keyboard.type("unix time");
+    await p.getByRole("option", { name: /Date and Unix time/ }).click();
+    await p.getByLabel("Date or Unix time").fill("1700000000");
+    await p.getByText("2023-11-14T22:13:20.000Z").waitFor();
+  },
   async "preferences: no password on this computer and the external editor"(p) {
     await rail(p, "Preferences");
     const idle = p.getByLabel("Lock after inactivity, in minutes");

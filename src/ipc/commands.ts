@@ -314,6 +314,8 @@ export const credentialTotpCopy = (secretId: string) => invoke<void>("credential
 /** Fails with `invalidInput` if it is neither a Base32 key nor an `otpauth://totp` address. */
 export const credentialTotpCheck = (value: string) => invoke<void>("credential_totp_check", { value });
 export const passwordGenerate = (options: PasswordOptions) => invoke<string>("password_generate", { options });
+/** Leaves the clipboard after the time in the preferences, like a saved one. */
+export const passwordCopy = (value: string) => invoke<void>("password_copy", { value });
 export const preferencesGet = () => invoke<Preferences>("preferences_get");
 export const preferencesSet = (value: Preferences) => invoke<void>("preferences_set", { value });
 export const keymapGet = () => invoke<Record<string, string>>("keymap_get");
