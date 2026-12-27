@@ -70,7 +70,7 @@ export function install() {
   };
 
   const db = entities(params.has("empty"));
-  const vault: VaultStatus = { state: (params.get("state") as VaultStatus["state"] | null) ?? "unlocked", keychainAvailable: true, keychainEnabled: true };
+  const vault: VaultStatus = { state: (params.get("state") as VaultStatus["state"] | null) ?? "unlocked", keychainAvailable: true, keychainEnabled: true, autoUnlock: params.has("auto") };
   let prefs: Preferences = { ...defaultPreferences(), theme: params.get("theme") ?? "dark", locale: params.get("locale") ?? "en", gpuAcceleration: !params.has("nogpu") };
   let keymap: Record<string, string> = {};
   const connections = new Map<string, ConnectionInfo>();
@@ -271,7 +271,8 @@ export function install() {
     vault_unlock_keychain: () => void (vault.state = "unlocked"),
     vault_lock: () => void (vault.state = "locked"),
     vault_change_password: (a) => a.current === "wrong" && fail("wrongPassword"),
-    vault_set_keychain: (a) => void (vault.keychainEnabled = a.enabled),
+    vault_set_keychain: (a) => void ((vault.keychainEnabled = a.enabled), (vault.autoUnlock &&= a.enabled)),
+    vault_set_auto_unlock: (a) => void ((vault.autoUnlock = a.enabled), (vault.keychainEnabled ||= a.enabled)),
     vault_touch: () => undefined,
     entity_list: (a) => structuredClone(db[a.kind as EditableKind]),
     entity_save: (a) => save(a.kind, a.value),

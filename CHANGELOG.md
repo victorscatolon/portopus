@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- A preference to stop asking for the password on this computer: the vault opens with the app, through the system keychain, and does not
+  lock when idle. It is off by default and is not synced.
+
 ### Changed
 
 - The light and dark themes have the colours of portopus.dev, and the window is lighter: fewer dividers, the work on a sheet, and rounder

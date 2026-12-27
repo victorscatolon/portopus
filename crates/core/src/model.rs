@@ -879,4 +879,6 @@ pub struct VaultStatus {
     pub state: VaultState,
     pub keychain_available: bool,
     pub keychain_enabled: bool,
+    /// Opens by itself through the keychain, on this device only, and does not lock when idle.
+    pub auto_unlock: bool,
 }

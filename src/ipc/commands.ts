@@ -290,6 +290,8 @@ export const vaultChangePassword = (current: string, next: string) =>
   invoke<void>("vault_change_password", { current, next });
 export const vaultSetKeychain = (enabled: boolean) => invoke<void>("vault_set_keychain", { enabled });
 /** Resets the inactivity counter. Call sparingly (at most every 15 s). */
+/** On this device only. Turning it on also turns on the keychain. */
+export const vaultSetAutoUnlock = (enabled: boolean) => invoke<void>("vault_set_auto_unlock", { enabled });
 export const vaultTouch = () => invoke<void>("vault_touch");
 
 // Entities

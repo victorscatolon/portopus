@@ -186,10 +186,11 @@ function follow(e: Event) {
       <section id="set-security" class="group-set">
         <h2>{{ t("settings.security") }}</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <UiField v-slot="{ id }" :label="t('settings.lockAfter')" :hint="t('settings.zeroOff')"><input :id="id" :value="p.lockAfterMinutes" type="number" min="0" max="1440" class="field" @change="setNumber('lockAfterMinutes', $event)" /></UiField>
+          <UiField v-slot="{ id }" :label="t('settings.lockAfter')" :hint="t(vault.status?.autoUnlock ? 'settings.lockAfterOff' : 'settings.zeroOff')"><input :id="id" :value="p.lockAfterMinutes" :disabled="vault.status?.autoUnlock" type="number" min="0" max="1440" class="field" @change="setNumber('lockAfterMinutes', $event)" /></UiField>
           <UiField v-slot="{ id }" :label="t('settings.clearClipboard')" :hint="t('settings.zeroOff')"><input :id="id" :value="p.clearClipboardSeconds" type="number" min="0" max="600" class="field" @change="setNumber('clearClipboardSeconds', $event)" /></UiField>
           <UiField v-slot="{ id }" :label="t('settings.syncInterval')" :hint="t('settings.zeroOff')"><input :id="id" :value="p.syncIntervalMinutes" type="number" min="0" max="1440" class="field" @change="setNumber('syncIntervalMinutes', $event)" /></UiField>
         </div>
+        <UiSwitch v-if="!isAndroid" :model-value="vault.status?.autoUnlock ?? false" :disabled="!vault.status?.keychainAvailable" :label="t('settings.autoUnlock')" :hint="t('settings.autoUnlockHint')" @update:model-value="vault.setAutoUnlock($event).catch(ui.fail)" />
         <UiSwitch :model-value="vault.status?.keychainEnabled ?? false" :disabled="!vault.status?.keychainAvailable" :label="t(isAndroid ? 'device.biometrics' : 'settings.keychain')" :hint="keychainHint" @update:model-value="vault.setKeychain($event).catch(ui.fail)" />
         <form class="border-t border-line pt-4" @submit.prevent="changePassword">
           <h3 class="mb-2 font-medium">{{ t("settings.changePassword") }}</h3>

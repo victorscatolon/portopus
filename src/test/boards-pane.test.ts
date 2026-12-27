@@ -48,7 +48,7 @@ beforeEach(() => {
   const entities = useEntities();
   Object.assign(entities.lists, boardEntities());
   entities.loaded = true;
-  useVault().status = { state: "unlocked", keychainAvailable: false, keychainEnabled: false };
+  useVault().status = { state: "unlocked", keychainAvailable: false, keychainEnabled: false, autoUnlock: false };
 });
 afterEach(() => {
   open.splice(0).forEach((close) => close());

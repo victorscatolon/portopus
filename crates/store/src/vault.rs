@@ -6,6 +6,9 @@ use std::sync::{Arc, PoisonError};
 
 use crate::{Store, StoreEvent, db};
 
+/// Key of `meta`.
+const AUTO_UNLOCK: &str = "auto_unlock";
+
 /// Argon2 and the keychain block: they run outside the async threads.
 async fn blocking<T: Send + 'static>(f: impl FnOnce() -> Result<T> + Send + 'static) -> Result<T> {
     tokio::task::spawn_blocking(f)
@@ -21,11 +24,46 @@ impl Store {
             Some(_) if self.is_unlocked() => VaultState::Unlocked,
             Some(_) => VaultState::Locked,
         };
+        let keychain_enabled = header.is_some_and(|h| h.keychain_enabled());
         Ok(VaultStatus {
             state,
             keychain_available: blocking(|| Ok(keychain::available())).await?,
-            keychain_enabled: header.is_some_and(|h| h.keychain_enabled()),
+            keychain_enabled,
+            auto_unlock: keychain_enabled && self.auto_unlock().await?,
         })
+    }
+
+    /// Whether the vault opens by itself on this device. Outside the records: it is not synced.
+    pub async fn auto_unlock(&self) -> Result<bool> {
+        Ok(sqlx::query("SELECT 1 FROM meta WHERE key = ?")
+            .bind(AUTO_UNLOCK)
+            .fetch_optional(&self.0.pool)
+            .await
+            .map_err(db)?
+            .is_some())
+    }
+
+    /// Turning it on also turns on the keychain, which it depends on.
+    pub async fn set_auto_unlock(&self, enabled: bool) -> Result<()> {
+        self.unlocked()?;
+        if enabled && !self.require_header().await?.keychain_enabled() {
+            self.set_keychain(true).await?;
+        }
+        self.write_auto_unlock(enabled).await
+    }
+
+    async fn write_auto_unlock(&self, enabled: bool) -> Result<()> {
+        let sql = if enabled {
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, x'01')"
+        } else {
+            "DELETE FROM meta WHERE key = ?"
+        };
+        sqlx::query(sql)
+            .bind(AUTO_UNLOCK)
+            .execute(&self.0.pool)
+            .await
+            .map_err(db)?;
+        Ok(())
     }
 
     pub fn is_unlocked(&self) -> bool {
@@ -121,6 +159,7 @@ impl Store {
             // The header first: without it, a key left in the keychain opens nothing.
             vault.disable_device_key();
             self.install(vault).await?;
+            self.write_auto_unlock(false).await?;
             blocking(move || keychain::delete(&id)).await
         }
     }

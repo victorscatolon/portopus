@@ -149,6 +149,7 @@ fn commands() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         vault::vault_lock,
         vault::vault_change_password,
         vault::vault_set_keychain,
+        vault::vault_set_auto_unlock,
         vault::vault_touch,
         device::device_pick,
         device::device_pick_save,

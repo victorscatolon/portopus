@@ -1884,6 +1884,19 @@ const flows = {
     const saved = (await until(p, "entity_save", before + 1)).slice(before).filter((s) => s.kind === "widget");
     assert.ok(saved.some((s) => s.value.title === "Orders today" && s.value.place.h === 3));
   },
+  async "preferences: no password on this computer"(p) {
+    await rail(p, "Preferences");
+    const idle = p.getByLabel("Lock after inactivity, in minutes");
+    assert.equal(await idle.isDisabled(), false);
+    await p.getByRole("switch", { name: "Don't ask for the password on this computer" }).click();
+    assert.deepEqual((await until(p, "vault_set_auto_unlock"))[0], { enabled: true });
+    await p.waitForFunction(() => document.querySelector("#set-security input[type=number]").disabled);
+    // The app opens without the vault screen, unless it was locked by hand.
+    await p.goto(`${BASE}?state=locked&auto`);
+    await p.locator("article").first().waitFor();
+    await p.keyboard.press("Control+Shift+X");
+    await p.getByRole("heading", { name: /unlock/i }).waitFor();
+  },
   async "agents: allow items, ask about production and start"(p) {
     await rail(p, "AI agents");
     await p.getByText("Nothing is allowed yet").waitFor();

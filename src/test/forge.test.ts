@@ -149,7 +149,7 @@ describe("inbox of every account", () => {
     clearMocks();
     vi.useRealTimers();
   });
-  const setVault = (state: "locked" | "unlocked") => (useVault().status = { state, keychainAvailable: false, keychainEnabled: false });
+  const setVault = (state: "locked" | "unlocked") => (useVault().status = { state, keychainAvailable: false, keychainEnabled: false, autoUnlock: false });
   const settle = () => vi.advanceTimersByTimeAsync(0);
 
   it("starts by itself without opening a connection, and is forgotten when the vault locks", async () => {
