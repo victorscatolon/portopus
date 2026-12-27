@@ -133,6 +133,7 @@ import type { ObsidianVault } from "./bindings/ObsidianVault";
 import type { OAuthService } from "./bindings/OAuthService";
 import type { OverwritePolicy } from "./bindings/OverwritePolicy";
 import type { PasswordOptions } from "./bindings/PasswordOptions";
+import type { Program } from "./bindings/Program";
 import type { Preferences } from "./bindings/Preferences";
 import type { QueryEvent } from "./bindings/QueryEvent";
 import type { QueryHistoryItem } from "./bindings/QueryHistoryItem";
@@ -451,6 +452,8 @@ export const fileReadText = (target: FileRef) => invoke<TextFile>("file_read_tex
 /** Fails with `remoteChanged` if `expected` does not match the server. `null` forces it. */
 export const fileWriteText = (target: FileRef, content: string, expected: FileVersion | null) =>
   invoke<FileVersion>("file_write_text", { target, content, expected });
+/** Text editors found on this computer. */
+export const fileEditors = () => invoke<Program[]>("file_editors");
 export const fileEditExternal = (target: FileRef) => invoke<void>("file_edit_external", { target });
 /** Answer to `remoteChanged` in an external edit: writes over what is on the server. */
 export const fileExternalOverwrite = (target: FileRef) => invoke<void>("file_external_overwrite", { target });

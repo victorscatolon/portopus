@@ -499,6 +499,10 @@ export function install() {
       return version(a.content);
     },
     file_edit_external: () => undefined,
+    file_editors: () => [
+      { name: "Visual Studio Code", path: "C:\\Users\\alex\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe" },
+      { name: "Notepad++", path: "C:\\Program Files\\Notepad++\\notepad++.exe" },
+    ],
     file_external_overwrite: () => undefined,
     updates_enabled: () => true,
     update_prepare: () => false,

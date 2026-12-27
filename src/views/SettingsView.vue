@@ -11,10 +11,12 @@ import UiSelect from "@/components/ui/UiSelect.vue";
 import UiSwitch from "@/components/ui/UiSwitch.vue";
 import ViewPage from "@/components/ViewPage.vue";
 import type { Preferences } from "@/ipc/bindings/Preferences";
-import { apiHistoryClear, vaultChangePassword } from "@/ipc/commands";
+import type { Program } from "@/ipc/bindings/Program";
+import { apiHistoryClear, fileEditors, vaultChangePassword } from "@/ipc/commands";
 import { APP_THEMES } from "@/lib/app-themes";
 import { comboFromEvent, displayCombo, isValidCombo } from "@/lib/combo";
 import { NOTE_SIZE } from "@/lib/notes/text-size";
+import { baseName } from "@/lib/paths";
 import { compact, isAndroid } from "@/lib/platform";
 import { TERMINAL_THEMES, terminalTheme, themeName } from "@/lib/terminal-themes";
 import { useSubmit } from "@/lib/use-form";
@@ -48,9 +50,22 @@ function setNumber(key: NumKey, e: Event) {
   if (value !== p.value[key]) void set({ [key]: value });
 }
 const text = (e: Event) => (e.target as HTMLInputElement).value.trim();
-async function pickEditor() {
-  const path = await open({ multiple: false, title: t("settings.externalEditor") });
-  if (path) await set({ externalEditor: path });
+/** No path is this. */
+const OTHER = "\u0001";
+const editors = ref<Program[]>([]);
+if (!isAndroid) void fileEditors().then((found) => (editors.value = found), () => undefined);
+const editorOptions = computed(() => {
+  const own = p.value.externalEditor;
+  return [
+    { value: "", label: t("settings.editorDefault") },
+    ...editors.value.map((e) => ({ value: e.path, label: e.name })),
+    ...(own && !editors.value.some((e) => e.path === own) ? [{ value: own, label: baseName(own) }] : []),
+    { value: OTHER, label: t("settings.editorOther") },
+  ];
+});
+async function chooseEditor(value: string) {
+  const path = value === OTHER ? await open({ multiple: false, title: t("settings.externalEditor") }) : value || null;
+  if (path || value !== OTHER) await set({ externalEditor: path });
 }
 
 async function clearApiHistory() {
@@ -167,7 +182,7 @@ function follow(e: Event) {
       <section id="set-files" class="group-set">
         <h2>{{ t("settings.files") }}</h2>
         <UiField v-slot="{ id }" class="max-w-64" :label="t('settings.parallel')"><input :id="id" :value="p.transferParallelism" type="number" min="1" max="16" class="field" @change="setNumber('transferParallelism', $event)" /></UiField>
-        <UiField v-if="!isAndroid" v-slot="{ id }" :label="t('settings.externalEditor')" optional :hint="t('settings.externalEditorHint')"><div class="flex gap-2"><input :id="id" :value="p.externalEditor ?? ''" type="text" class="field font-mono text-xs" spellcheck="false" @change="set({ externalEditor: text($event) || null })" /><button type="button" class="btn" @click="pickEditor">{{ t("common.browse") }}</button></div></UiField>
+        <UiField v-if="!isAndroid" v-slot="{ id }" class="max-w-96" :label="t('settings.externalEditor')" :hint="p.externalEditor || t('settings.externalEditorHint')"><UiSelect :id="id" :model-value="p.externalEditor ?? ''" :options="editorOptions" @update:model-value="chooseEditor" /></UiField>
       </section>
       <section id="set-databases" class="group-set"><h2>{{ t("settings.databases") }}</h2><UiField v-slot="{ id }" class="max-w-64" :label="t('settings.pageSize')" :hint="t('settings.pageSizeHint')"><input :id="id" :value="p.queryPageSize" type="number" min="50" max="10000" step="50" class="field" @change="setNumber('queryPageSize', $event)" /></UiField></section>
       <section id="set-apis" class="group-set">

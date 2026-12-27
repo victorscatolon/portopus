@@ -882,3 +882,12 @@ pub struct VaultStatus {
     /// Opens by itself through the keychain, on this device only, and does not lock when idle.
     pub auto_unlock: bool,
 }
+
+/// A program found on this computer.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct Program {
+    pub name: String,
+    pub path: String,
+}

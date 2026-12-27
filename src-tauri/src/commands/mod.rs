@@ -216,6 +216,7 @@ fn commands() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         files::file_read_text,
         files::file_write_text,
         files::file_edit_external,
+        files::file_editors,
         files::file_external_overwrite,
         files::folder_compare,
         files::folder_apply,

@@ -1884,13 +1884,20 @@ const flows = {
     const saved = (await until(p, "entity_save", before + 1)).slice(before).filter((s) => s.kind === "widget");
     assert.ok(saved.some((s) => s.value.title === "Orders today" && s.value.place.h === 3));
   },
-  async "preferences: no password on this computer"(p) {
+  async "preferences: no password on this computer and the external editor"(p) {
     await rail(p, "Preferences");
     const idle = p.getByLabel("Lock after inactivity, in minutes");
     assert.equal(await idle.isDisabled(), false);
     await p.getByRole("switch", { name: "Don't ask for the password on this computer" }).click();
     assert.deepEqual((await until(p, "vault_set_auto_unlock"))[0], { enabled: true });
     await p.waitForFunction(() => document.querySelector("#set-security input[type=number]").disabled);
+    const saved = async (n) => (await until(p, "preferences_set", n)).at(-1).value.externalEditor;
+    await p.getByRole("combobox", { name: "External editor" }).click();
+    await p.getByRole("option", { name: "Notepad++" }).click();
+    assert.match(await saved(1), /notepad\+\+\.exe$/);
+    await p.getByRole("combobox", { name: "External editor" }).click();
+    await p.getByRole("option", { name: "System default" }).click();
+    assert.equal(await saved(2), null);
     // The app opens without the vault screen, unless it was locked by hand.
     await p.goto(`${BASE}?state=locked&auto`);
     await p.locator("article").first().waitFor();

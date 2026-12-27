@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - A preference to stop asking for the password on this computer: the vault opens with the app, through the system keychain, and does not
   lock when idle. It is off by default and is not synced.
+- The external editor is chosen from the ones found on the computer, such as VS Code, Notepad++ or Sublime Text, or any other program.
 
 ### Changed
 
