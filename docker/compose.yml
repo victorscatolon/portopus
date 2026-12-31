@@ -57,7 +57,7 @@ services:
     ports: ["127.0.0.1:48080:8080"]
     mem_limit: 128m
   clickhouse:
-    image: clickhouse/clickhouse-server:25.8-alpine
+    image: clickhouse/clickhouse-server:25.12-alpine
     environment: { CLICKHOUSE_USER: deck, CLICKHOUSE_PASSWORD: deck-test, CLICKHOUSE_DB: portopus, CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1" }
     ports: ["127.0.0.1:48123:8123"]
     mem_limit: 1g
@@ -86,7 +86,7 @@ services:
     ports: ["127.0.0.1:49093:9093"]
     mem_limit: 64m
   loki:
-    image: grafana/loki:3.6.24
+    image: grafana/loki:3.7.11
     command: ["-config.file=/etc/loki/loki.yml"]
     volumes: ["./loki:/etc/loki:ro"]
     ports: ["127.0.0.1:43100:3100"]
@@ -119,7 +119,7 @@ services:
   # An engine of its own for `portopus-containers`, reached with `podman system dial-stdio` through
   # `docker exec`. Running containers inside a container needs the privileges.
   podman:
-    image: quay.io/podman/stable:v5.8.0
+    image: quay.io/podman/stable:v5.8.9
     command: ["sh", "-c", "mkdir -p /run/podman && exec podman system service --time=0 unix:///run/podman/podman.sock"]
     privileged: true
     # How the tests find it, whatever the name of the project.
@@ -135,7 +135,7 @@ services:
     mem_limit: 512m
   # The address they were configured with is not the one the tests use, as through an SSH host.
   gitea: &gitea
-    image: "${PORTOPUS_GITEA_IMAGE:-gitea/gitea:1.26.4-rootless}"
+    image: "${PORTOPUS_GITEA_IMAGE:-gitea/gitea:1.27.3-rootless}"
     environment:
       GITEA__database__DB_TYPE: sqlite3
       GITEA__security__INSTALL_LOCK: "true"
