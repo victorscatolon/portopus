@@ -63,8 +63,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/jetbrains-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/fredoka':
         specifier: ^6.0.0
         version: 6.0.0
@@ -340,8 +340,8 @@ packages:
   '@fontsource-variable/ibm-plex-sans@5.3.1':
     resolution: {integrity: sha512-q1+RXYULMId4Bi579nef8g5v1frmpfniMguOQrVzENha/xDrXlwP2WNl6hkZuNm0lLfHKHIaxVpZX85TKnaoyw==}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+  '@fontsource-variable/jetbrains-mono@6.0.1':
+    resolution: {integrity: sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg==}
 
   '@fontsource/fredoka@6.0.0':
     resolution: {integrity: sha512-OYOtrtNoKMv6pao70YRNjdgwv5Ad4Da8/5sEtrJaaWjmwCd54K88TDGnSx1ilsEYcmA74tqh/ho5+mf4+G8Zeg==}
@@ -2288,7 +2288,7 @@ snapshots:
 
   '@fontsource-variable/ibm-plex-sans@5.3.1': {}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+  '@fontsource-variable/jetbrains-mono@6.0.1': {}
 
   '@fontsource/fredoka@6.0.0': {}
 
