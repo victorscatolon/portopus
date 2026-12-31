@@ -15,7 +15,7 @@ serde.workspace = true
 serde_json.workspace = true
 # Checks responses against their schema. Without default features it has no network code.
 jsonschema = { version = "0.67", default-features = false }
-saphyr-parser = "0.4"
+saphyr-parser = "0.5"
 tracing.workspace = true
 uuid = { workspace = true, features = ["v5"] }
 
